@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-15T13:55:25.254349+01:00",
+  "summary": {
+    "n_resolved": 0,
+    "n_pending": 2
+  },
+  "rows": [
+    {
+      "generated_at": "2026-12-15T13:55:11.026075+01:00",
+      "window": "EU",
+      "t0": "2026-12-16T08:00:00+01:00",
+      "t_end": "2026-12-16T10:00:00+01:00",
+      "price_ref": 7111.0,
+      "p_up": 0.567118,
+      "q10": -0.005287,
+      "q50": 0.001054,
+      "q90": 0.004382,
+      "range": 0.006219,
+      "source": "live",
+      "model_version": "1.1.0",
+      "realized_ret": null,
+      "realized_up": null,
+      "realized_range": null,
+      "in_band": null,
+      "resolved_at": null,
+      "tier": 1,
+      "action": "NO_TRADE"
+    },
+    {
+      "generated_at": "2026-12-15T13:55:11.026075+01:00",
+      "window": "US",
+      "t0": "2026-12-15T14:00:00+01:00",
+      "t_end": "2026-12-15T16:00:00+01:00",
+      "price_ref": 7111.0,
+      "p_up": 0.557788,
+      "q10": -0.005787,
+      "q50": 0.0012,
+      "q90": 0.006334,
+      "range": 0.009358,
+      "source": "live",
+      "model_version": "1.1.0",
+      "realized_ret": null,
+      "realized_up": null,
+      "realized_range": null,
+      "in_band": null,
+      "resolved_at": null,
+      "tier": 1,
+      "action": "NO_TRADE"
+    }
+  ]
+}
