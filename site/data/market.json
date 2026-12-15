@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:17:29.554987+01:00",
+  "generated_at": "2026-12-16T00:16:41.301643+01:00",
   "is_demo": false,
   "options": null,
   "term": {
@@ -498,16 +498,16 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13741,
-      "asof": "15/12 23:00",
+      "rows": 13754,
+      "asof": "16/12 00:00",
       "fallback": null
     },
     {
       "id": "roll",
       "label": "Roulement du contrat continu",
       "status": "ok",
-      "detail": "2 saut(s) corrigé(s) sur l'historique",
-      "rows": 2,
+      "detail": "1 saut(s) corrigé(s) sur l'historique",
+      "rows": 1,
       "asof": null,
       "fallback": null
     },
@@ -516,8 +516,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 13488,
-      "asof": "15/12 23:00",
+      "rows": 13510,
+      "asof": "16/12 00:05",
       "fallback": null
     },
     {
@@ -542,8 +542,8 @@
       "id": "calendar",
       "label": "Calendrier économique",
       "status": "ok",
-      "detail": "5 événements à 21 jours (Yahoo)",
-      "rows": 5,
+      "detail": "4 événements à 21 jours (Yahoo)",
+      "rows": 9,
       "asof": null,
       "fallback": null
     },
