@@ -51,10 +51,12 @@ jobs:
         run: |
           git config user.name "esf-bot"
           git config user.email "esf-bot@users.noreply.github.com"
-          git add data/forecast_log.csv site/data
-          for f in data/options_history.csv data/calendar_cache.csv data/model_state.json; do [ -e "$f" ] && git add "$f"; done
+          # Chaque fichier n'est ajouté que s'il existe : `git add` d'un chemin absent donne le code 128.
+          for f in data/forecast_log.csv data/options_history.csv data/calendar_cache.csv data/model_state.json site/data; do
+            if [ -e "$f" ]; then git add -f "$f"; fi
+          done
           # Le cache d'historique pèse environ 1 Mo : une fois par jour suffit.
-          if [ "$(date -u +%H)" = "15" ]; then git add data/cache; fi
+          if [ "$(date -u +%H)" = "15" ] && [ -e data/cache ]; then git add -f data/cache; fi
           if git diff --cached --quiet; then
             echo "Rien de nouveau à enregistrer."
           else
