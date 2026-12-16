@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-16T16:56:46.659874+01:00",
+  "generated_at": "2026-12-16T17:20:15.560586+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.1.0",
@@ -10,18 +10,18 @@
     "label": "Niveau 1 « Socle »",
     "why": "niveau de départ"
   },
-  "data_through": "2026-12-16T16:00:00+01:00",
-  "data_age_hours": 0.943962,
+  "data_through": "2026-12-16T17:00:00+01:00",
+  "data_age_hours": 0.335632,
   "stale": false,
   "market_closed": false,
-  "price_ref": 6971.75,
+  "price_ref": 6958.25,
   "ref": {
-    "price": 6971.75,
-    "time": "2026-12-16T16:50:00+01:00",
+    "price": 6958.25,
+    "time": "2026-12-16T17:10:00+01:00",
     "source": "dernière barre 5 min",
-    "age_min": 6.637702,
-    "bar_price": 6964.0,
-    "gap_pts": 7.75,
+    "age_min": 10.137936,
+    "bar_price": 6972.25,
+    "gap_pts": -14.0,
     "fresh": true
   },
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
@@ -50,26 +50,26 @@
       "label": "08h-10h",
       "start": "2026-12-17T08:00:00+01:00",
       "end": "2026-12-17T10:00:00+01:00",
-      "price_ref": 6971.75,
+      "price_ref": 6958.25,
       "p_up": 0.572,
       "p_down": 0.428,
-      "p_up_model": 0.539331,
+      "p_up_model": 0.520706,
       "p_up_is_model": false,
       "base_rate_up": 0.572,
-      "median_target": 6979.860215,
-      "low80": 6916.583463,
-      "high80": 7005.157601,
-      "expected_range_pts": 50.773091,
-      "p_highvol": 0.997103,
+      "median_target": 6960.548955,
+      "low80": 6926.058404,
+      "high80": 6988.804056,
+      "expected_range_pts": 42.888137,
+      "p_highvol": 0.995733,
       "levels": {
-        "last": 6964.0,
-        "vwap": 7000.215046,
-        "pivot": 6983.083333,
-        "r1": 7043.916667,
-        "s1": 6903.166667,
+        "last": 6972.25,
+        "vwap": 6991.755121,
+        "pivot": 6979.166667,
+        "r1": 7036.083333,
+        "s1": 6915.333333,
         "poc": 7351.894792,
         "vah": 7430.051042,
-        "val": 7039.269792
+        "val": 6976.744792
       },
       "plan": {
         "action": "NO_TRADE",
@@ -82,30 +82,30 @@
         "reward_usd": 925.0,
         "cost_usd": 37.5,
         "breakeven_win_rate": 0.36036,
-        "tp_vs_band": 0.553766,
+        "tp_vs_band": 0.605484,
         "template": {
           "long": {
-            "stop": 6962.5,
-            "tp": 6990.25
+            "stop": 6949.0,
+            "tp": 6976.75
           },
           "short": {
-            "stop": 6981.0,
-            "tp": 6953.25
+            "stop": 6967.5,
+            "tp": 6939.75
           }
         },
-        "entry": 6971.75
+        "entry": 6958.25
       },
       "events": [],
       "context": {
         "vix": 25.4,
-        "vix_move_pts": 32.202132,
-        "realized_vol_pts": 27.825706,
+        "vix_move_pts": 32.139776,
+        "realized_vol_pts": 25.456908,
         "macro_in_window": false,
         "macro_today": true,
         "macro_hi_today": false,
         "fomc_day": false,
         "trend": "baissière",
-        "flow_imbalance_24h": -0.371075,
+        "flow_imbalance_24h": -0.162079,
         "ts_3m": 0.016929
       }
     },
@@ -114,26 +114,26 @@
       "label": "14h-16h",
       "start": "2026-12-17T14:00:00+01:00",
       "end": "2026-12-17T16:00:00+01:00",
-      "price_ref": 6971.75,
+      "price_ref": 6958.25,
       "p_up": 0.528,
       "p_down": 0.472,
-      "p_up_model": 0.527467,
+      "p_up_model": 0.508329,
       "p_up_is_model": false,
       "base_rate_up": 0.528,
-      "median_target": 6979.51518,
-      "low80": 6909.110283,
-      "high80": 7026.792736,
-      "expected_range_pts": 74.681471,
-      "p_highvol": 0.997103,
+      "median_target": 6960.204588,
+      "low80": 6910.373621,
+      "high80": 7004.406155,
+      "expected_range_pts": 64.316133,
+      "p_highvol": 0.995733,
       "levels": {
-        "last": 6964.0,
-        "vwap": 7000.215046,
-        "pivot": 6983.083333,
-        "r1": 7043.916667,
-        "s1": 6903.166667,
+        "last": 6972.25,
+        "vwap": 6991.755121,
+        "pivot": 6979.166667,
+        "r1": 7036.083333,
+        "s1": 6915.333333,
         "poc": 7351.894792,
         "vah": 7430.051042,
-        "val": 7039.269792
+        "val": 6976.744792
       },
       "plan": {
         "action": "NO_TRADE",
@@ -146,18 +146,18 @@
         "reward_usd": 925.0,
         "cost_usd": 37.5,
         "breakeven_win_rate": 0.36036,
-        "tp_vs_band": 0.336102,
+        "tp_vs_band": 0.400813,
         "template": {
           "long": {
-            "stop": 6962.5,
-            "tp": 6990.25
+            "stop": 6949.0,
+            "tp": 6976.75
           },
           "short": {
-            "stop": 6981.0,
-            "tp": 6953.25
+            "stop": 6967.5,
+            "tp": 6939.75
           }
         },
-        "entry": 6971.75
+        "entry": 6958.25
       },
       "events": [
         {
@@ -170,14 +170,14 @@
       ],
       "context": {
         "vix": 25.4,
-        "vix_move_pts": 32.202132,
-        "realized_vol_pts": 27.825706,
+        "vix_move_pts": 32.139776,
+        "realized_vol_pts": 25.456908,
         "macro_in_window": true,
         "macro_today": true,
         "macro_hi_today": false,
         "fomc_day": false,
         "trend": "baissière",
-        "flow_imbalance_24h": -0.371075,
+        "flow_imbalance_24h": -0.162079,
         "ts_3m": 0.016929
       }
     }
