@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:31:38.101085+01:00",
+  "generated_at": "2026-12-16T16:56:46.659874+01:00",
   "is_demo": false,
   "options": null,
   "term": {
@@ -8,30 +8,25 @@
       {
         "label": "VIX 9 jours",
         "days": 9,
-        "value": 25.27
+        "value": 26.040001
       },
       {
         "label": "VIX 30 jours",
         "days": 30,
-        "value": 24.610001
+        "value": 25.4
       },
       {
         "label": "VIX 3 mois",
         "days": 93,
-        "value": 25.059999
+        "value": 25.83
       },
       {
         "label": "VIX 6 mois",
         "days": 186,
-        "value": 25.540001
+        "value": 26.1
       }
     ],
     "history": [
-      {
-        "d": "2026-08-12",
-        "vix": 15.28,
-        "ts_3m": 0.237565
-      },
       {
         "d": "2026-08-13",
         "vix": 14.55,
@@ -473,14 +468,19 @@
         "ts_3m": 0.04172
       },
       {
-        "d": "2026-12-16",
+        "d": "2026-12-15",
         "vix": 24.610001,
         "ts_3m": 0.018285
+      },
+      {
+        "d": "2026-12-16",
+        "vix": 25.4,
+        "ts_3m": 0.016929
       }
     ],
-    "vvix": 105.089996,
-    "skew": 143.610001,
-    "slope_3m_1m": 0.018285,
+    "vvix": 105.82,
+    "skew": 135.630005,
+    "slope_3m_1m": 0.016929,
     "shape": "plate"
   },
   "events": [
@@ -498,8 +498,8 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13766,
-      "asof": "16/12 12:00",
+      "rows": 13770,
+      "asof": "16/12 16:00",
       "fallback": null
     },
     {
@@ -516,8 +516,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 13656,
-      "asof": "16/12 12:20",
+      "rows": 13709,
+      "asof": "16/12 16:45",
       "fallback": null
     },
     {
@@ -525,7 +525,7 @@
       "label": "VIX, dollar, taux",
       "status": "ok",
       "detail": "VIX : Yahoo ; dollar : Yahoo ; taux : Yahoo",
-      "rows": 754,
+      "rows": 755,
       "asof": "16/12/2026",
       "fallback": null
     },
@@ -534,8 +534,8 @@
       "label": "Structure par terme du VIX",
       "status": "ok",
       "detail": "sources : Yahoo",
-      "rows": 750,
-      "asof": "14/12/2026",
+      "rows": 752,
+      "asof": "16/12/2026",
       "fallback": null
     },
     {
