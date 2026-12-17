@@ -56,8 +56,10 @@ def breakeven_win_rate(stop: float, cfg: RiskConfig) -> float:
 
 
 def build_plan(price: float, p_up: float, expected_range_pts: float, q10_pts: float, q90_pts: float,
-               reliable: bool, cfg: RiskConfig) -> dict:
-    s = stop_points(expected_range_pts, cfg)
+               reliable: bool, cfg: RiskConfig, passage: dict | None = None) -> dict:
+    """`passage` (voir passage.plan_levels) apporte le stop optimisé et l'espérance simulée ;
+    sans lui, le stop vaut une fraction de l'amplitude attendue."""
+    s = float(passage["stop"]) if passage else stop_points(expected_range_pts, cfg)
     tp = _tick(cfg.rr * s, cfg.tick)
     edge = abs(p_up - 0.5)
     side = "long" if p_up >= 0.5 else "short"
@@ -65,6 +67,11 @@ def build_plan(price: float, p_up: float, expected_range_pts: float, q10_pts: fl
         action, reason = "NO_TRADE", "Aucun avantage directionnel démontré : pas de position sur ce créneau."
     elif edge < cfg.edge_threshold:
         action, reason = "NO_TRADE", f"Écart de probabilité trop faible ({edge * 100:.1f} points sur 3 requis)."
+    elif passage and passage["ev_pts"] <= 0:
+        action = "NO_TRADE"
+        reason = (f"Espérance nette estimée négative ({passage['ev_pts']:+.2f} pt par transaction, "
+                  f"{passage['p_tp'] * 100:.0f} % de chances de toucher l'objectif contre "
+                  f"{breakeven_win_rate(s, cfg) * 100:.0f} % nécessaires) : pas de trade.")
     else:
         action, reason = "TRADE", f"Signal {'haussier' if side == 'long' else 'baissier'} validé hors-échantillon."
     reach = tp / max(q90_pts if side == "long" else -q10_pts, 1e-9)
@@ -76,6 +83,7 @@ def build_plan(price: float, p_up: float, expected_range_pts: float, q10_pts: fl
         "cost_usd": cfg.cost_pts * cfg.point_value * cfg.max_contracts_window,
         "breakeven_win_rate": breakeven_win_rate(s, cfg),
         "tp_vs_band": float(reach),   # > 1 : la cible est au-delà de la fourchette à 80 %
+        "passage": passage,
         "template": {
             "long": {"stop": price - s, "tp": price + tp},
             "short": {"stop": price + s, "tp": price - tp},
@@ -84,7 +92,8 @@ def build_plan(price: float, p_up: float, expected_range_pts: float, q10_pts: fl
     }
 
 
-def simulate(ds: pd.DataFrame, pred: pd.DataFrame, es: pd.DataFrame, cfg: RiskConfig) -> dict:
+def simulate(ds: pd.DataFrame, pred: pd.DataFrame, es: pd.DataFrame, cfg: RiskConfig,
+             ev_filter: bool = False, sigma_scale: float = 1.0) -> dict:
     """Rejoue la règle sur les créneaux hors-échantillon, barre par barre.
     Si le stop et la cible tombent dans la même barre, le stop est supposé touché en premier."""
     d = ds.loc[pred.index]
@@ -101,6 +110,13 @@ def simulate(ds: pd.DataFrame, pred: pd.DataFrame, es: pd.DataFrame, cfg: RiskCo
         r = d.loc[t0]
         entry = float(r["entry"])
         s = stop_points(float(pred.at[t0, "range"]) * entry, cfg)
+        if ev_filter:   # même règle que le plan publié : l'espérance simulée doit être positive
+            from . import passage as ps
+            pl = ps.plan_levels(entry, float(pred.at[t0, "p_up"]), True, float(pred.at[t0, "range"]) * entry,
+                                sigma_scale, cfg, s, n_paths=1500)
+            if pl["ev_pts"] <= 0:
+                continue
+            s = pl["stop"]
         tp = _tick(cfg.rr * s, cfg.tick)
         side = 1 if edge > 0 else -1
         w = es.iloc[es.index.searchsorted(t0): es.index.searchsorted(r["t_end"])]
@@ -124,7 +140,8 @@ def simulate(ds: pd.DataFrame, pred: pd.DataFrame, es: pd.DataFrame, cfg: RiskCo
                      "be": breakeven_win_rate(s, cfg)})
     out = {"config": asdict(cfg), "n_trades": len(rows)}
     if not rows:
-        out.update({"equity": [], "note": "aucun créneau au-dessus du seuil de signal"})
+        out.update({"equity": [], "note": ("aucun créneau n'a une espérance simulée positive" if ev_filter
+                                           else "aucun créneau au-dessus du seuil de signal")})
         return out
     df = pd.DataFrame(rows).set_index("t")
     eq = df["usd"].cumsum()

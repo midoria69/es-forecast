@@ -121,7 +121,9 @@ def choose_tier(ds: pd.DataFrame, usable: list[str], n_splits: int = 5, seed: in
             results[force] = _light(ds.loc[preds[force].index], preds[force])
         active, why = force, "niveau imposé manuellement"
 
-    history = _update_state(state_path, active, why, now)
+    scores = {str(t): {k: (None if r.get(k) is None else round(float(r[k]), 5))
+                       for k in ("brier", "auc", "mae_range_bp", "coverage_10_90")} for t, r in results.items()}
+    history = _update_state(state_path, active, why, now, scores)
     nxt = next((t for t in sorted(TIERS) if t > max(eligible)), None)
     table = []
     for t, spec in TIERS.items():
@@ -142,7 +144,7 @@ def choose_tier(ds: pd.DataFrame, usable: list[str], n_splits: int = 5, seed: in
     }
 
 
-def _update_state(path, active: int, why: str, now: pd.Timestamp | None) -> list[dict]:
+def _update_state(path, active: int, why: str, now: pd.Timestamp | None, scores: dict | None = None) -> list[dict]:
     if path is None:
         return []
     p = Path(path)
@@ -154,7 +156,8 @@ def _update_state(path, active: int, why: str, now: pd.Timestamp | None) -> list
             pass
     if state.get("active") != active:
         state["history"].append({"at": (now or pd.Timestamp.now(tz="Europe/Paris")).isoformat(),
-                                 "from": state.get("active"), "to": active, "reason": why})
+                                 "from": state.get("active"), "to": active, "reason": why,
+                                 "scores": scores or {}})
         state["active"] = active
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")

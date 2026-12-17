@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .config import TZ, WINDOWS
+from .config import SCHEMA_VERSION, TZ, WINDOWS
 from .features import window_targets
 
 LOG_COLUMNS = [
     "generated_at", "window", "t0", "t_end", "price_ref", "p_up", "q10", "q50", "q90",
     "range", "source", "model_version", "realized_ret", "realized_up", "realized_range",
-    "in_band", "resolved_at", "tier", "action",
+    "in_band", "resolved_at", "tier", "action", "engine",
 ]
 
 
@@ -37,7 +37,7 @@ def clean(obj):
 
 
 # ------------------------------------------------------------------ journal
-TEXT_COLUMNS = ["generated_at", "window", "t0", "t_end", "source", "model_version", "resolved_at", "action"]
+TEXT_COLUMNS = ["generated_at", "window", "t0", "t_end", "source", "model_version", "resolved_at", "action", "engine"]
 
 
 def _typed(log: pd.DataFrame) -> pd.DataFrame:
@@ -110,6 +110,8 @@ def write_outputs(out_dir: str | Path, latest: dict, performance: dict, history:
     out.mkdir(parents=True, exist_ok=True)
     payload = {"latest": clean(latest), "performance": clean(performance), "history": clean(history),
                "market": clean(market or {})}
+    for d in payload.values():
+        d["schema_version"] = SCHEMA_VERSION
     paths = {}
     for name, data in payload.items():
         p = out / f"{name}.json"

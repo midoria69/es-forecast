@@ -75,6 +75,9 @@ def _metrics_block(d: pd.DataFrame, o: pd.DataFrame, ci: bool = True) -> dict:
         "mae_range_bp": float(mean_absolute_error(d["y_range"], o["range"]) * 1e4),
         "mae_range_vix_bp": float(mean_absolute_error(
             d["y_range"], d["vix_move"] * EXPECTED_RANGE_FACTOR) * 1e4),
+        "mae_range_vix1d_bp": (float(mean_absolute_error(
+            d["y_range"], d["vix1d_move"].fillna(d["vix_move"]) * EXPECTED_RANGE_FACTOR) * 1e4)
+            if "vix1d_move" in d and d["vix1d_move"].notna().mean() > 0.8 else None),
         "mae_range_ewma_bp": float(mean_absolute_error(
             d["y_range"], d["ewma_vol"] * EXPECTED_RANGE_FACTOR) * 1e4),
         "mae_range_mean_bp": float(mean_absolute_error(

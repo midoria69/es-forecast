@@ -36,3 +36,14 @@ Périmètre : le script `es_window_model.py` (v1), relu ligne à ligne. Chaque c
 - **Panne d'une source** : Yahoo, CBOE, FRED en chaîne de repli ; cache de repli pour l'ES ; seul l'ES et le VIX restent indispensables.
 - **Sans avantage directionnel, la règle 2 pour 1 perd** : mesuré sur données synthétiques sans signal (réussite 31 % pour un seuil de rentabilité de 37 %, t ≈ -4). Le site n'émet donc de plan que si la direction est validée.
 - **Reste ouvert** : formats réels CBOE et Yahoo Calendars à confirmer ; dates d'emploi reconstituées par règle (jours fériés approximés) ; flux réel absent ; phases 4 (valorisation) toujours sans données.
+
+## Mise à jour v1.2.0
+- Vérifié par tests sans réseau : repli CBOE -> Yahoo, grecques Black-Scholes contre valeurs analytiques, contrôle Black-76, validation des prix, relais de niveaux, règle de risque.
+- Non vérifié contre les vrais services : format exact de la chaîne CBOE et de la chaîne Yahoo (^SPX), accès réel depuis les serveurs GitHub (CBOE a refusé sans en-têtes de navigateur).
+- Limite inchangée : la direction reste proche de 50 % ; « Pas de signal » s'affiche tant que les critères ne sont pas validés hors échantillon.
+
+## Mise à jour v1.3.0
+- Vérifié sans réseau : simulation stop/objectif (1/3 de réussite et espérance égale à l'opposé des coûts sans dérive, avec correction de surveillance discrète), couverture 50/80 % des excursions, calibration des probabilités de toucher un niveau, règle de bascule champion/challenger (marge et majorité de blocs), activation automatique d'une variable rare à 300 lignes, migration de l'ancien fichier d'historique d'options.
+- Non vérifié contre les vrais services : existence et format de `^VIX1D` chez Yahoo et de `VIX1D_History.csv` chez CBOE ; prix bid/ask de la chaîne d'options pour le straddle (sinon repli sur 0,798 x IV x racine(T) x S).
+- Limite : le planificateur suppose un mouvement brownien (pas de sauts, pas de gaps intra-créneau) ; son coefficient de volatilité corrige l'amplitude moyenne, pas la forme des queues. Sur les données de démonstration, la règle « espérance positive » rejouée perd (t = -3,9) parce que la probabilité de hausse du modèle n'a aucun contenu : c'est le comportement attendu, et c'est pourquoi le plan exige une direction validée.
+- Historique : Yahoo ne donne que 60 jours de barres de 5 minutes. Les caches `data/cache/` et `data/options_history.csv` s'enrichissent à chaque passage ; aucune variable rare n'est utilisée avant 300 lignes renseignées.

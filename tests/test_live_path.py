@@ -32,6 +32,7 @@ def fake_yahoo(monkeypatch):
     }
     calls = []
     vix = daily["^VIX"]["close"]
+    daily["^VIX1D"] = pd.DataFrame({"close": vix * 0.9}, index=days)
     daily["^VIX9D"] = pd.DataFrame({"close": vix * 0.95}, index=days)
     daily["^VIX3M"] = pd.DataFrame({"close": vix * 1.08}, index=days)
     daily["^VIX6M"] = pd.DataFrame({"close": vix * 1.14}, index=days)
@@ -56,6 +57,8 @@ def fake_yahoo(monkeypatch):
     monkeypatch.setattr(data, "_dl", fake_dl)
     monkeypatch.setattr(net, "fetch", no_network)
     monkeypatch.setattr(events, "fetch_yahoo_calendar", no_network)
+    from esf import optionsdata
+    monkeypatch.setattr(optionsdata, "yahoo_payload", no_network)   # le repli Yahoo ne doit pas toucher au réseau
     return calls, b
 
 
@@ -67,7 +70,7 @@ def test_load_live_builds_a_consistent_bundle(fake_yahoo, tmp_path):
     assert str(bundle.es.index.tz) == "Europe/Paris" and bundle.es.index.is_monotonic_increasing
     assert {"vix", "vix_chg", "dxy_chg", "tnx_chg"} <= set(bundle.ctx.columns)
     assert {t for t, _ in calls} >= {"ES=F", "NQ=F", "^VIX", "DX-Y.NYB", "^TNX", "^VIX3M", "^VVIX"}
-    assert {"ts_3m", "vvix", "skew_idx"} <= set(bundle.ctx.columns)
+    assert {"ts_3m", "vvix", "skew_idx", "vix1d"} <= set(bundle.ctx.columns)
     assert bundle.bars5 is not None and bundle.last_quote is not None
     h = {i["id"]: i["status"] for i in bundle.health}
     assert h["es"] == "ok" and h["term"] == "ok" and h["options"] == "missing"   # options : réseau coupé

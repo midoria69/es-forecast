@@ -94,6 +94,8 @@ def make_synthetic(days: int = 520, seed: int = 7, end: str = "2026-11-06",
     ctx["ts_9d"] = sh(-0.04 + 0.10 * lv + 0.03 * rng.standard_normal(len(lv)))
     ctx["ts_3m"] = sh(0.08 - 0.12 * lv + 0.03 * rng.standard_normal(len(lv)))
     ctx["ts_6m"] = sh(0.14 - 0.14 * lv + 0.03 * rng.standard_normal(len(lv)))
+    # VIX 1 jour : proche du VIX, plus nerveux, avec un peu d'information propre sur la volatilité du jour
+    ctx["vix1d"] = sh(np.asarray(vix) * np.exp(0.18 * np.asarray(lv) + 0.10 * rng.standard_normal(len(lv))))
     ctx["vvix"] = sh(90 + 18 * lv + 4 * rng.standard_normal(len(lv)))
     ctx["skew_idx"] = sh(135 + 6 * rng.standard_normal(len(lv)))
 
@@ -130,6 +132,7 @@ def make_synthetic(days: int = 520, seed: int = 7, end: str = "2026-11-06",
     payload = synthetic_cboe_payload(last_price - 55.0, float(vix.iloc[-1]), now_syn, rng)
     spot, chain = od.parse_chain(payload, now_syn)
     options = od.summarize_chain(spot, chain, now_syn)
+    options["source"] = "données de démonstration"
     options["basis"] = 55.0
     for k in ("flip", "call_wall", "put_wall"):
         options[k + "_es"] = options[k] + 55.0 if options.get(k) is not None else None

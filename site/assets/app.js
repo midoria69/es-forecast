@@ -7,6 +7,7 @@
   const TZ = 'Europe/Paris';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const REFRESH_MS = 5 * 60 * 1000;
+  const Lib = window.ESFLib;
   const NBSP = ' ';
 
   /* ------------------------------------------------------------------ DOM */
@@ -71,20 +72,32 @@
   };
 
   /* ------------------------------------------------------------------ données */
-  async function loadAll() {
-    if (location.protocol === 'file:' && window.ESF) return { market: {}, ...window.ESF }; // page ouverte depuis un dossier
-    try {
-      const names = ['latest', 'performance', 'history', 'market'];
-      const parts = await Promise.all(names.map(async (n) => {
-        const r = await fetch(`data/${n}.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!r.ok) { if (n === 'market') return {}; throw new Error(`${n}.json : HTTP ${r.status}`); }
-        return r.json();
-      }));
-      return { latest: parts[0], performance: parts[1], history: parts[2], market: parts[3] };
-    } catch (err) {
-      if (window.ESF) return { market: {}, ...window.ESF }; // ouverture directe (file://) ou réseau indisponible
-      throw err;
+  const REQUIRED = { latest: ['windows'], performance: ['metrics', 'gates'], history: ['rows'], market: [] };
+  /* Chaque fichier est contrôlé seul : un fichier absent ou illisible n'empêche pas d'afficher les autres.
+     Seul latest.json est indispensable ; pour les autres, la section concernée affiche un message clair. */
+  function assemble(raw) {
+    const data = {}, problems = {};
+    for (const n of Object.keys(REQUIRED)) {
+      const err = raw[n] === undefined ? `${n}.json : fichier absent` : Lib.checkFile(n, raw[n], { required: REQUIRED[n] });
+      if (err && !(n === 'market' && raw[n] === undefined)) problems[n] = err;
+      data[n] = err ? (n === 'market' ? {} : null) : raw[n];
     }
+    if (problems.latest) throw new Error(problems.latest);
+    data.problems = problems;
+    return data;
+  }
+
+  async function loadAll() {
+    if (location.protocol === 'file:' && window.ESF) return assemble({ ...window.ESF }); // page ouverte depuis un dossier
+    const raw = {};
+    await Promise.all(Object.keys(REQUIRED).map(async (n) => {
+      try {
+        const r = await fetch(`data/${n}.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (r.ok) raw[n] = await r.json();
+      } catch (e) { /* fichier absent ou JSON mal formé : traité dans assemble */ }
+    }));
+    if (raw.latest === undefined && window.ESF) return assemble({ ...window.ESF });
+    return assemble(raw);
   }
 
   /* ------------------------------------------------------------------ la règle en points */
@@ -219,9 +232,12 @@
     const facts = h('dl', { class: 'facts' },
       fact('Fourchette à 80 %', h('span', { class: 'big' }, `${signed(lo, 1)} / ${signed(hi, 1)}`), `points · ${num(w.low80, 2)} – ${num(w.high80, 2)}`),
       fact('Cible médiane', h('span', { class: 'big' }, `${signed(med, 1)}`), `points · ${num(w.median_target, 2)}`),
-      fact('Amplitude haut–bas', h('span', { class: 'big' }, `${num(w.expected_range_pts, 0)} pts`), 'écart attendu entre le plus haut et le plus bas'),
+      fact('Amplitude haut–bas', h('span', { class: 'big' }, `${num(w.expected_range_pts, 0)} pts`), `écart attendu entre le plus haut et le plus bas · moteur ${ENGINE_LABEL[w.range_engine] || w.range_engine || '–'}`),
+      w.excursions ? fact('Hausse / baisse maximales', h('span', { class: 'big' }, `+${num(w.excursions.up50, 0)} / −${num(w.excursions.dn50, 0)}`),
+        `points depuis l’entrée (médiane) · prudent 80 % : +${num(w.excursions.up80, 0)} / −${num(w.excursions.dn80, 0)} · ${w.excursions.source}`) : null,
       fact('Régime de volatilité', regime, `${pct(w.p_highvol)} de probabilité de régime agité`),
-      fact('VIX de la veille', num(ctx.vix, 1), `mouvement implicite ±${num(ctx.vix_move_pts, 0)} pts · réalisé ±${num(ctx.realized_vol_pts, 0)} pts`),
+      fact('VIX de la veille', num(ctx.vix, 1), `mouvement implicite ±${num(ctx.vix_move_pts, 0)} pts · réalisé ±${num(ctx.realized_vol_pts, 0)} pts${ctx.vix1d != null ? ` · VIX1D ${num(ctx.vix1d, 1)} (±${num(ctx.vix1d_move_pts, 0)} pts)` : ''}`),
+      ctx.implied_move_pts != null ? fact('Mouvement implicite des options', `±${num(ctx.implied_move_pts, 0)} pts`, `prix du straddle à la monnaie, échéance dans ${num(ctx.implied_move_days, 1)} jour${ctx.implied_move_days >= 2 ? 's' : ''}`) : null,
       fact('Contexte', ctx.trend ? `tendance ${ctx.trend}` : '–', ctx.fomc_day ? 'jour de décision du FOMC (annonce à 20h)' : ctx.macro_in_window ? 'publication macro dans le créneau' : (ctx.macro_today ? 'publication macro ailleurs dans la journée' : 'pas de publication macro connue')),
       fact('Flux estimé (24 h)', ctx.flow_imbalance_24h == null ? '–' : (Math.abs(ctx.flow_imbalance_24h) < 0.03 ? 'équilibré' : ctx.flow_imbalance_24h > 0 ? 'acheteur' : 'vendeur'), ctx.flow_imbalance_24h == null ? 'indisponible' : `${signed(ctx.flow_imbalance_24h * 100, 1)} % du volume · estimé à partir des barres, pas le carnet d’ordres`),
       fact('Courbe du VIX', ctx.ts_3m == null ? '–' : (ctx.ts_3m > 0.02 ? 'contango' : ctx.ts_3m < -0.02 ? 'backwardation' : 'plate'), ctx.ts_3m == null ? 'indisponible' : `3 mois ${signed(ctx.ts_3m * 100, 1)} % au-dessus du VIX`));
@@ -256,6 +272,7 @@
               h('span', null, h('b', null, 'Points'), ' : niveaux clés'))),
           facts, levels)));
   }
+  const ENGINE_LABEL = { ml: 'modèle principal', vix: 'VIX calibré', vix1d: 'VIX1D calibré', har: 'HAR', blend: 'HAR + modèle' };
   const fact = (label, value, small) => h('div', { class: 'fact' }, h('dt', null, label), h('dd', null, value, small ? h('small', null, small) : null));
 
   function forecasts(latest) {
@@ -366,7 +383,8 @@
       h('p', { class: 'lead', style: { marginBottom: '26px' } },
         'Chaque mesure vient de prévisions faites sur des créneaux que le modèle n’avait jamais vus, avec une pause entre entraînement et test pour éviter les fuites d’information.'),
       h('div', { class: 'cols two' },
-        h('div', null, h('div', { class: 'card-title' }, 'Critères de passage'), h('p', { class: 'card-sub' }, 'Fixés avant les tests ; un critère manqué reste affiché.'), gatesList(perf.gates)),
+        h('div', null, h('div', { class: 'card-title' }, 'Critères de passage'), h('p', { class: 'card-sub' }, 'Fixés avant les tests ; un critère manqué reste affiché.'), gatesList(perf.gates),
+          perf.multiplicity ? h('p', { class: 'card-sub', style: { marginTop: '12px' } }, 'Tests multiples : ' + perf.multiplicity.message) : null),
         h('div', null, h('div', { class: 'card-title' }, 'Erreur sur l’amplitude, en points de base'), h('p', { class: 'card-sub' }, 'Écart moyen entre l’amplitude prévue et réelle d’un créneau. Plus bas, c’est mieux.'), benchmarkBars(m))),
       h('div', { class: 'cols two', style: { marginTop: '40px' } },
         h('div', null, h('div', { class: 'card-title' }, 'Les probabilités sont-elles justes ?'),
@@ -389,7 +407,38 @@
   const stat = (label, value, neg) => h('div', { class: 'stat' }, h('b', { class: neg ? 'neg' : '' }, value), h('span', null, label));
 
   /* ------------------------------------------------------------------ suivi en conditions réelles */
+  /* Prévu contre réalisé : bande 80 % annoncée (grise) et mouvement réel (point), en points autour du prix de référence. */
+  function trackChart(rows) {
+    const pts = rows.slice(0, 40).reverse().map((r) => ({
+      lo: r.q10 * r.price_ref, hi: r.q90 * r.price_ref, real: r.realized_ret * r.price_ref, t0: r.t0, w: r.window,
+    }));
+    if (pts.length < 2) return null;
+    const W = 760, H = 230, L = 44, R = 12, T = 14, B = 26;
+    const vals = pts.flatMap((p) => [p.lo, p.hi, p.real]);
+    const m = Math.max(...vals.map(Math.abs)) * 1.1 || 1;
+    const X = (i) => L + (i + 0.5) / pts.length * (W - L - R), Y = (v) => T + (1 - (v + m) / (2 * m)) * (H - T - B);
+    const bw = Math.max(3, Math.min(14, (W - L - R) / pts.length * 0.6));
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'track-chart', role: 'img',
+      'aria-label': `Prévu contre réalisé sur ${pts.length} créneaux : ${pts.filter((p) => Lib.bandPosition(p.real, p.lo, p.hi) === 'dans').length} résultats dans la fourchette à 80 %.` });
+    [-m, 0, m].forEach((v) => {
+      svg.append(s('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': v === 0 ? 1.5 : 1 }));
+      svg.append(s('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'svg-t' }, signed(v, 0)));
+    });
+    pts.forEach((p, i) => {
+      const pos = Lib.bandPosition(p.real, p.lo, p.hi);
+      svg.append(s('rect', { x: X(i) - bw / 2, y: Y(p.hi), width: bw, height: Math.max(2, Y(p.lo) - Y(p.hi)), rx: 3, class: 'band' }));
+      svg.append(s('circle', { cx: X(i), cy: Y(p.real), r: 5, class: pos === 'dans' ? 'dot-in' : 'dot-out' },
+        s('title', null, `${fDayShort.format(new Date(p.t0))} ${p.w === 'EU' ? '08h–10h' : '14h–16h'} : fourchette ${signed(p.lo, 0)} à ${signed(p.hi, 0)} pts, réalisé ${signed(p.real, 1)} pts (${pos})`)));
+    });
+    return h('div', null,
+      h('div', { class: 'card-title' }, 'Prévu contre réalisé'),
+      h('p', { class: 'card-sub' }, 'Chaque colonne grise est la fourchette à 80 % annoncée avant le créneau ; le point est le mouvement réel (bleu : dans la fourchette, orange : en dehors). Environ 8 points sur 10 devraient être bleus.'),
+      svg);
+  }
+
   function tracking(history, latest) {
+    if (!history) return h('section', { id: 'suivi' }, h('div', { class: 'sec-head' }, h('h2', null, 'Suivi des prévisions publiées')),
+      h('div', { class: 'section-error' }, 'Le fichier de suivi (history.json) est absent ou illisible : relancez le calcul.'));
     const sm = history.summary || {};
     const rows = (history.rows || []).filter((r) => r.realized_ret != null);
     const pending = (history.rows || []).filter((r) => r.realized_ret == null).length;
@@ -410,12 +459,15 @@
           h('td', { class: 'r num' }, `${num(r.range * ref, 0)} / ${num(r.realized_range * ref, 0)} pts`));
       };
       body = h('div', null,
+        sm.n_resolved >= 30 && sm.n_resolved < 100 ? h('p', { class: 'notice', style: { marginBottom: '18px' } },
+          `${sm.n_resolved} créneaux jugés : on peut commencer à regarder l’amplitude et la fourchette, mais pas encore conclure sur la direction (il faut au moins 100 créneaux).`) : null,
         sm.n_resolved < 30 ? h('p', { class: 'notice', style: { marginBottom: '18px' } },
           `Seulement ${sm.n_resolved} créneau${sm.n_resolved > 1 ? 'x' : ''} jugé${sm.n_resolved > 1 ? 's' : ''} : trop peu pour conclure. Attendez au moins 30 créneaux (environ deux semaines) avant de tirer une leçon de ces pourcentages.`) : null,
         h('div', { class: 'stats', style: { marginBottom: '22px' } },
           stat('Créneaux jugés', num(sm.n_resolved)), stat('Sens correct', pct(sm.hit_rate)),
           stat('Dans la fourchette (cible 80 %)', pct(sm.coverage_10_90)),
           stat('Erreur d’amplitude', num(sm.mean_abs_range_error_bp, 1) + ' bp')),
+        trackChart(rows),
         h('div', { class: 'tbl-wrap' }, h('table', null,
           h('thead', null, h('tr', null, h('th', null, 'Créneau'), h('th', { class: 'r' }, 'Hausse annoncée'), h('th', { class: 'r' }, 'Résultat'),
             h('th', { class: 'r' }, 'Fourchette 80 %'), h('th', { class: 'r' }, 'Amplitude prévue / réelle'))),
@@ -568,6 +620,7 @@
         h('div', { class: 'tbl-wrap' }, h('table', null,
           h('thead', null, h('tr', null, h('th', null, '1 contrat'), h('th', { class: 'r' }, 'Entrée'), h('th', { class: 'r' }, 'Stop loss'), h('th', { class: 'r' }, 'Objectif 2 pour 1'))),
           h('tbody', null, row('long', 'Achat'), row('short', 'Vente')))),
+        p.passage ? h('p', { class: 'plan-note' }, `Simulation du créneau : ${pct(p.passage.p_tp, 0)} de chances de toucher l’objectif avant le stop, ${pct(p.passage.p_sl, 0)} de toucher le stop d’abord, ${pct(p.passage.p_time, 0)} qu’aucun ne soit touché. Espérance nette estimée : ${signed(p.passage.ev_pts, 2)} pt par transaction (${usdS(p.passage.ev_usd)})${p.passage.drift_used ? ', en tenant compte du biais de direction validé' : ' ; sans direction validée, elle est négative de l’ordre des coûts, ce qui est normal'}.`) : null,
         h('p', { class: 'plan-note' }, `Si le stop est touché : ${usd(p.risk_usd + p.cost_usd)} (stop ${usd(p.risk_usd)} + coûts ${usd(p.cost_usd)}). Si l’objectif est touché : ${usd(p.reward_usd - p.cost_usd)} net de coûts.`),
         h('p', { class: 'plan-note' }, go ? "Gabarit calculé à partir de l'amplitude attendue, plafonné à votre perte maximale par transaction. Posez stop et objectif au moment de l'entrée."
           : "Gabarit pour mémoire : tant que la direction n'a pas prouvé son avantage, il ne s'agit pas d'une recommandation de trade."),
@@ -582,9 +635,9 @@
     const pv = R.point_value ?? 50, cost = R.cost_pts ?? 0.75, cap = R.max_daily_loss_usd ?? 1000, perTrade = R.max_loss_trade_usd ?? 500, maxN = R.max_contracts_day ?? 2;
     const calc = () => {
       const loss = Math.max(0, parseFloat(inLoss.value) || 0), n = Math.max(0, parseInt(inN.value, 10) || 0), stop = Math.max(0, parseFloat(inStop.value) || 0);
-      const left = Math.max(0, cap - loss), allowed = Math.min(perTrade, left);
-      const risk = (stop + cost) * pv, maxStop = Math.max(0, allowed / pv - cost);
-      const blocked = n >= maxN || left <= 0, tooBig = risk > allowed + 1e-9;
+      const b = Lib.budgetStatus({ maxDayLoss: cap, lossToday: loss, maxTradeLoss: perTrade, pointValue: pv, costPts: cost, stopPts: stop });
+      const left = b.left, allowed = b.perTrade, maxStop = b.maxStop, risk = b.stopLoss;
+      const blocked = n >= maxN || b.exhausted, tooBig = b.tooBig;
       out.replaceChildren(
         h('div', { class: 'stats' },
           stat('Budget restant aujourd’hui', usd(left)),
@@ -703,9 +756,14 @@
       ['Theta', `${signed(g.theta_musd_per_day, 0)} M$`, 'par jour (érosion du temps)'],
       ['Rho', `${signed(g.rho_musd_per_pct, 0)} M$`, 'pour 1 point de taux'],
     ];
-    return h('div', { class: 'tbl-wrap' }, h('table', null,
+    const k = o.check || {};
+    const note = h('p', { class: 'card-sub', style: { marginTop: '10px' } },
+      `Source : ${o.source || 'CBOE'}. Grecques : ${o.greeks_source || 'Black-Scholes'}.` +
+      (k.gex_gap_pct != null ? ` Contrôle indépendant (${k.method}) : ${k.verdict}, écart sur l’exposition gamma ${num(k.gex_gap_pct, 1)} %` +
+        (k.gamma_median_gap_pct != null ? `, écart médian du gamma ${num(k.gamma_median_gap_pct, 1)} %` : '') + '.' : ''));
+    return h('div', null, h('div', { class: 'tbl-wrap' }, h('table', null,
       h('thead', null, h('tr', null, h('th', null, 'Grecque'), h('th', { class: 'r' }, 'Exposition agrégée'), h('th', null, 'Lecture'))),
-      h('tbody', null, rows.map(([a, b, c]) => h('tr', null, h('td', null, a), h('td', { class: 'r num' }, b), h('td', { class: 'muted' }, c))))));
+      h('tbody', null, rows.map(([a, b, c]) => h('tr', null, h('td', null, a), h('td', { class: 'r num' }, b), h('td', { class: 'muted' }, c)))))), note);
   }
 
   function termCurve(t) {
@@ -804,6 +862,42 @@
         hist));
   }
 
+  function improvement(perf) {
+    const en = perf.engines || {}, ex = perf.excursion || {}, ps = perf.passage || {}, bre = perf.backtest_risk_ev || {};
+    const rows = (en.table || []).map((r) => h('tr', { class: r.active ? 'hl' : '' },
+      h('td', null, ENGINE_LABEL[r.engine] || r.engine), h('td', { class: 'r num' }, num(r.mae_bp, 1)),
+      h('td', null, r.active ? 'en service' : (r.blocks_better_than_active ? `meilleur sur ${r.blocks_better_than_active}/${r.n_blocks} blocs, pas assez pour le remplacer` : 'challenger'))));
+    if (en.vix_benchmark_bp != null) rows.push(h('tr', null, h('td', null, 'VIX brut (référence du critère)'), h('td', { class: 'r num' }, num(en.vix_benchmark_bp, 1)), h('td', { class: 'muted' }, 'sans apprentissage')));
+    if (en.vix1d_benchmark_bp != null) rows.push(h('tr', null, h('td', null, 'VIX1D brut (information)'), h('td', { class: 'r num' }, num(en.vix1d_benchmark_bp, 1)), h('td', { class: 'muted' }, 'sans apprentissage')));
+    const cov = ex.coverage || {};
+    const touch = (ps.reliability || []).map((r) => h('tr', null,
+      h('td', null, `${num(r.k, 1)} × la volatilité attendue`), h('td', { class: 'r num' }, pct(r.predicted, 0)), h('td', { class: 'r num' }, pct(r.observed, 0))));
+    const hist = (en.history || []).slice().reverse().map((x) => h('li', null, `${fDate.format(new Date(x.at))} : ${x.reason}`));
+    return h('section', { id: 'amelioration' },
+      h('div', { class: 'sec-head' }, h('h2', null, 'Amélioration continue'), h('span', { class: 'sub' }, 'méthodes en concurrence, jamais de recul')),
+      h('p', { class: 'lead', style: { marginBottom: '22px' } },
+        'À chaque calcul, plusieurs méthodes sont comparées sur des créneaux jamais vus. Une nouvelle méthode ne remplace celle en service que si elle fait au moins 1 % mieux et gagne sur la majorité des blocs de test. Quand l’historique grandit, les variables rares (options, barres de 5 minutes) s’activent d’elles-mêmes, et restent écartées tant qu’elles n’apportent rien.'),
+      h('div', { class: 'cols two' },
+        h('div', null, h('div', { class: 'card-title' }, 'Amplitude : méthodes en concurrence'),
+          h('p', { class: 'card-sub' }, 'Erreur moyenne sur l’amplitude, en points de base (plus bas = mieux).'),
+          h('div', { class: 'tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Méthode'), h('th', { class: 'r' }, 'Erreur'), h('th', null, 'État'))), h('tbody', null, rows))),
+          en.guard ? h('p', { class: 'card-sub', style: { marginTop: '10px' } }, 'Contrôle sur les prévisions publiées : ' + en.guard.message) : null,
+          hist.length ? h('ul', { class: 'cal' }, hist) : null),
+        h('div', null, h('div', { class: 'card-title' }, 'Hausse et baisse maximales'),
+          h('p', { class: 'card-sub' }, `Méthode publiée : ${ex.use_model ? 'modèle' : 'référence historique'} (${ex.why || ''}). Les couvertures doivent être proches de 50 % et 80 %.`),
+          h('div', { class: 'stats' }, stat('Hausse ≤ médiane', pct(cov.up_50, 0)), stat('Hausse ≤ prudent', pct(cov.up_80, 0)), stat('Baisse ≤ médiane', pct(cov.dn_50, 0)), stat('Baisse ≤ prudent', pct(cov.dn_80, 0))),
+          ex.skill ? h('p', { class: 'card-sub', style: { marginTop: '10px' } }, `Gain de la perte de précision par rapport aux quantiles historiques : ${signed(ex.skill.all * 100, 1)} %.`) : null)),
+      h('div', { class: 'cols two', style: { marginTop: '36px' } },
+        h('div', null, h('div', { class: 'card-title' }, 'Probabilité de toucher un niveau'),
+          h('p', { class: 'card-sub' }, `Prévue par le modèle contre observée sur ${num(ps.n || 0)} créneaux. Coefficient de volatilité appliqué : ${num(ps.sigma_scale ?? 1, 2)}${ps.applied ? '' : ' (échantillon trop petit, non appliqué)'}.`),
+          h('div', { class: 'tbl-wrap' }, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Niveau'), h('th', { class: 'r' }, 'Prévu'), h('th', { class: 'r' }, 'Observé'))), h('tbody', null, touch)))),
+        h('div', null, h('div', { class: 'card-title' }, 'Règle avec filtre d’espérance'),
+          h('p', { class: 'card-sub' }, 'Rejeu hypothétique : on ne prend le trade que si l’espérance simulée est positive. Ce n’est pas une preuve : plus on essaie de règles, plus l’une paraît bonne.'),
+          bre.n_trades ? h('div', { class: 'stats' }, stat('Transactions', num(bre.n_trades)), stat('Réussite', pct(bre.win_rate, 1)), stat('Gain net moyen', signed(bre.mean_net_pts, 2) + ' pt', bre.mean_net_pts < 0), stat('Statistique t', num(bre.t_stat, 2)))
+            : h('p', { class: 'muted' }, bre.note || 'Aucune transaction simulée.'),
+          bre.n_trades && Math.abs(bre.t_stat) < 2 ? h('p', { class: 'notice' }, 'Non significatif (t inférieur à 2 en valeur absolue) : ce résultat ne se distingue pas du hasard.') : null)));
+  }
+
   function exportCsv(history) {
     const rows = history.rows || [];
     const cols = ['t0', 'window', 'tier', 'action', 'price_ref', 'p_up', 'q10', 'q50', 'q90', 'range', 'realized_ret', 'realized_up', 'realized_range', 'in_band'];
@@ -813,6 +907,41 @@
   }
 
   /* ------------------------------------------------------------------ page */
+  /* Une section qui échoue (fichier incomplet, champ absent) affiche un message au lieu de casser toute la page. */
+  function safe(id, title, fn, deps) {
+    const missing = (deps || []).filter(([, obj]) => !obj).map(([name]) => name);
+    if (missing.length) {
+      return h('section', { id }, h('div', { class: 'sec-head' }, h('h2', null, title)),
+        h('div', { class: 'section-error', role: 'status' }, `Cette section a besoin de ${missing.join(' et ')}, absent ou illisible. Relancez le calcul (python -m esf run) ou le workflow GitHub.`));
+    }
+    try { return fn(); } catch (e) {
+      return h('section', { id }, h('div', { class: 'sec-head' }, h('h2', null, title)),
+        h('div', { class: 'section-error', role: 'status' }, `Cette section n’a pas pu s’afficher (${e.message}). Les données du calcul sont peut-être incomplètes : relancez le calcul.`));
+    }
+  }
+
+  /* Ajoute une infobulle (clavier et souris) sur la première occurrence de chaque terme du glossaire, par bloc de texte. */
+  function placeTips(root) {
+    root.querySelectorAll('abbr.gl').forEach((a) => {
+      const place = () => a.classList.toggle('edge', a.getBoundingClientRect().left > innerWidth * 0.5);
+      a.addEventListener('mouseenter', place); a.addEventListener('focus', place);
+    });
+  }
+
+  function annotate(root) {
+    root.querySelectorAll('.card-sub, .lead, .gates li, .notice, .plan-note, .reliab-msg, .verdict, th, .stat span, .card-title').forEach((el) => {
+      if (el.querySelector('abbr') || el.children.length > 2) return;
+      [...el.childNodes].forEach((node) => {
+        if (node.nodeType !== 3 || node.textContent.length < 4) return;
+        const parts = Lib.glossarize(node.textContent);
+        if (parts.length === 1 && !parts[0].term) return;
+        node.replaceWith(...parts.map((p) => (p.term
+          ? h('abbr', { class: 'gl', tabindex: '0', 'data-tip': p.tip, title: p.tip }, p.term)
+          : document.createTextNode(p.text))));
+      });
+    });
+  }
+
   function render(data) {
     state.data = data;
     const { latest, performance, history } = data;
@@ -830,15 +959,17 @@
         controls(latest)),
       forecasts(latest),
       h('hr', { class: 'rule' }),
-      tradeSection(latest, performance),
+      safe('plan', 'Plan de trade', () => tradeSection(latest, performance), [['performance.json', performance]]),
       h('hr', { class: 'rule' }),
-      marketSection(market, latest),
+      safe('marche', 'Le marché autour des créneaux', () => marketSection(market, latest)),
       h('hr', { class: 'rule' }),
-      reliability(performance),
+      safe('fiabilite', 'Peut-on s’y fier ?', () => reliability(performance), [['performance.json', performance]]),
       h('hr', { class: 'rule' }),
-      tracking(history, latest),
+      safe('amelioration', 'Amélioration continue', () => improvement(performance), [['performance.json', performance]]),
       h('hr', { class: 'rule' }),
-      dataSection(market, performance),
+      safe('suivi', 'Suivi des prévisions publiées', () => tracking(history, latest)),
+      h('hr', { class: 'rule' }),
+      safe('donnees', 'Données', () => dataSection(market, performance || {}), []),
       h('hr', { class: 'rule' }),
       method(latest),
       h('footer', null, h('div', { class: 'wrap', style: { padding: 0 } },
@@ -846,6 +977,10 @@
         h('span', null, `Modèle ${latest.model_version}`),
         h('span', null, 'Page statique : les chiffres viennent de fichiers JSON publiés par le pipeline'))));
     document.title = `${latest.is_demo ? '[DÉMO] ' : ''}ES · Fenêtres de marché`;
+    annotate(app);
+    placeTips(app);
+    const probs = Object.values(data.problems || {});
+    if (probs.length) app.prepend(h('div', { class: 'banner banner-warn', role: 'alert' }, h('div', null, h('b', null, 'Certaines données sont inutilisables : '), probs.join(' · '), '. Les autres sections restent affichées.')));
   }
 
   /* Redessine avec les mêmes données (saisie du prix, filtre de créneau) en gardant la position de lecture. */

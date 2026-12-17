@@ -374,3 +374,22 @@ ul.mk-leg { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; mar
 ul.mk-leg li { display: inline-flex; align-items: center; gap: 7px; }
 ul.mk-leg i { display: inline-block; width: 22px; border-top-width: 2px; }
 ul.mk-leg small { color: var(--muted); }
+
+
+/* --- v1.2 : avertissement permanent, infobulles, graphique prévu/réalisé, sections en erreur */
+.legal { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 8px 16px; font-size: 13px; line-height: 1.35;
+  text-align: center; background: var(--warn-bg); color: var(--warn-ink); }
+body { padding-bottom: 64px; }
+abbr.gl { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; position: relative; }
+abbr.gl:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+abbr.gl::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 6px); z-index: 40; width: max-content;
+  max-width: min(320px, 80vw); padding: 9px 11px; border-radius: 8px; background: var(--ink); color: var(--surface);
+  font: 400 13px/1.4 inherit; font-style: normal; text-align: left; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  display: none; pointer-events: none; }
+abbr.gl:hover::after, abbr.gl:focus::after { display: block; }
+abbr.gl.edge:hover::after, abbr.gl.edge:focus::after { left: auto; right: 0; }
+.section-error { padding: 18px 20px; border: 1px dashed var(--line); border-radius: 10px; color: var(--ink-2); }
+.track-chart { width: 100%; height: auto; display: block; margin: 4px 0 22px; }
+.track-chart .band { fill: var(--line); }
+.track-chart .dot-in { fill: var(--up); stroke: var(--surface); stroke-width: 2; }
+.track-chart .dot-out { fill: var(--down); stroke: var(--surface); stroke-width: 2; }

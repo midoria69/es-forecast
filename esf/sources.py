@@ -20,6 +20,7 @@ FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
 
 # clé -> (ticker Yahoo, fichier CBOE, série FRED)
 TERM_SERIES = {
+    "vix1d": ("^VIX1D", "VIX1D", None),      # volatilité implicite à 1 jour (existe depuis avril 2023)
     "vix9d": ("^VIX9D", "VIX9D", None),
     "vix3m": ("^VIX3M", "VIX3M", None),
     "vix6m": ("^VIX6M", "VIX6M", None),
@@ -77,7 +78,7 @@ def daily_close(yahoo: str, cboe: str | None, fred: str | None, dl: Callable,
 
 def fetch_term_structure(dl: Callable, health: Health,
                          fetch_text: Callable[[str], str] | None = None) -> pd.DataFrame:
-    """VIX 9 jours / 3 mois / 6 mois, VVIX et SKEW. Colonnes absentes si la source manque."""
+    """VIX 1 jour / 9 jours / 3 mois / 6 mois, VVIX et SKEW. Colonnes absentes si la source manque."""
     cols, used, missing = {}, set(), []
     for key, (ytk, cb, fr) in TERM_SERIES.items():
         s, src, _ = daily_close(ytk, cb, fr, dl, fetch_text)
@@ -102,10 +103,10 @@ def fetch_term_structure(dl: Callable, health: Health,
 
 
 def fetch_options(now: pd.Timestamp, es_price: float | None, hist_path, health: Health,
-                  fetch_json: Callable[[str], dict] | None = None) -> dict | None:
+                  fetch_json: Callable[[str], dict] | None = None, yahoo: Callable[[], dict] | None = None) -> dict | None:
     """Chaîne SPX de CBOE -> exposition gamma, grecques agrégées, murs ; enregistre l'instantané."""
     try:
-        summary = od.fetch_summary(now, fetch_json)
+        summary = od.fetch_summary(now, fetch_json, yahoo)
     except Exception as e:  # noqa: BLE001
         health.fail("options", "Options SPX (gamma, murs)", f"indisponible : {type(e).__name__}: {e}"[:160])
         return None
@@ -118,8 +119,15 @@ def fetch_options(now: pd.Timestamp, es_price: float | None, hist_path, health: 
     except Exception as e:  # noqa: BLE001
         health.warn("options", "Options SPX (gamma, murs)", f"calculé mais instantané non enregistré ({e})"[:160])
         return summary
-    health.ok("options", "Options SPX (gamma, murs)", f"{summary['n_options']} contrats (CBOE, différé 15 min)",
-              rows=summary["n_options"], asof=now.strftime("%d/%m %H:%M"))
+    chk = summary.get("check") or {}
+    msg = f"{summary['n_options']} contrats ({summary.get('source', 'CBOE')}, différé) ; grecques : {summary.get('greeks_source', '?')}"
+    if chk.get("gex_gap_pct") is not None:
+        msg += f" ; contrôle Black-76 : {chk['verdict']} (écart GEX {chk['gex_gap_pct']:.1f} %)"
+    if summary.get("source") == "Yahoo" and summary.get("fallback_errors"):
+        health.warn("options", "Options SPX (gamma, murs)", ("repli Yahoo après " + summary["fallback_errors"][0] + " ; " + msg)[:220],
+                    rows=summary["n_options"], asof=now.strftime("%d/%m %H:%M"))
+    else:
+        health.ok("options", "Options SPX (gamma, murs)", msg[:220], rows=summary["n_options"], asof=now.strftime("%d/%m %H:%M"))
     return summary
 
 

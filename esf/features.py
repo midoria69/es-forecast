@@ -142,6 +142,11 @@ def window_features(bundle: Bundle, t0: pd.Timestamp, win: WindowSpec):
     # structure par terme du VIX : colonnes optionnelles (NaN si la source manque)
     for k in TERM_COLS:
         feats[k] = float(c[k]) if k in c.index and pd.notna(c[k]) else np.nan
+    # volatilité implicite à 1 jour : mouvement attendu du créneau, même convention que le VIX
+    v1 = feats.get("vix1d", np.nan)
+    feats["vix1d_move"] = float(v1) / 100 * np.sqrt(n / (252 * 24)) if pd.notna(v1) else np.nan
+    feats["vix1d_vs_vix"] = float(v1) / float(c["vix"]) - 1 if pd.notna(v1) else np.nan
+    feats["rv_vs_vix1d"] = rv_d / feats["vix1d_move"] if pd.notna(v1) else np.nan
     # microstructure estimée (1 h : tout l'historique ; 5 min : fenêtre récente)
     feats.update(micro_features(_micro_series(bundle), es, i))
     feats.update(micro5_features(bundle.bars5, t0))

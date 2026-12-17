@@ -132,3 +132,33 @@ Ils vérifient notamment qu'aucune variable n'utilise de donnée postérieure au
 ## Avertissement
 
 Information et éducation uniquement. Les prévisions sont probabilistes, peuvent être fausses, et n'ont pas vocation à déclencher des ordres automatiques. Respectez les conditions d'utilisation des fournisseurs de données avant toute diffusion publique : la redistribution de données de marché est souvent restreinte.
+
+## v1.1.1 : options SPX plus robustes
+- CBOE est interrogé avec des en-têtes de navigateur. S'il refuse encore (403), la chaîne Yahoo (^SPX) prend le relais ; ses grecques (delta, gamma, vega, theta, rho) sont recalculées en Black-Scholes.
+- Contrôle indépendant à chaque calcul : Black-76 avec prix à terme déduit de la parité call-put. L'écart sur l'exposition gamma est affiché dans « Marché » et « Données ». Ce n'est pas une méthode attribuée à un acteur précis, seulement la formule standard des options sur indice.
+- Si les deux sources échouent, le calcul continue sans options (le site l'indique).
+
+## v1.2.0 : fiabilité de la mesure
+- Validation des prix : colonnes numériques, volumes non négatifs, et avertissement « Qualité des prix » (Données) en cas de saut supérieur à 6 % entre deux barres ou de trop de barres sans volume.
+- Tests multiples : `performance.json` contient `multiplicity` (nombre de comparaisons, seuil corrigé) et le site l'affiche sous les critères de passage.
+- `data/model_state.json` garde, à chaque changement de niveau, la date et les scores (Brier, AUC, erreur d'amplitude, couverture) qui l'ont justifié.
+- Suivi : message de prudence entre 30 et 100 créneaux jugés ; aucune conclusion sur la direction avant 100.
+- Test de Black-Scholes sur des valeurs analytiques recalculées indépendamment.
+
+Non retenu, car sans effet sur la qualité de la prédiction : valeurs « précédent / consensus / publié » du calendrier, nouvelle refonte du site, changement de versions des actions GitHub (les avertissements Node.js 20 sont sans effet sur le calcul).
+Non possible gratuitement : un vrai carnet d'ordres du future ES. Les données de niveau 2 sont payantes (CME) ; le site garde l'estimation par barre, étiquetée comme telle, et accepte un fichier `data/extras.csv` fourni par vous.
+
+## v1.2.1 : site
+- `site/assets/lib.js` : fonctions pures (glossaire, contrôle de version des fichiers, calcul du budget, position dans la fourchette), testées sous Node (`node tests/js/test_lib.js`) et par `pytest`.
+- Chaque fichier JSON porte `schema_version` (2). Le site contrôle chaque fichier séparément : un fichier absent, mal formé ou d'une autre version n'affiche qu'un message à la place de la section concernée, jamais une page blanche. Seul `latest.json` est indispensable.
+- Infobulles (souris et clavier) sur amplitude, fourchette, AUC, Brier, 2 pour 1, gamma, flip, VIX, « Pas de signal », etc.
+- Graphique « prévu contre réalisé » dans le suivi ; bandeau d'avertissement permanent en bas de l'écran.
+- Les fichiers du site restent dans `site/assets/` (`style.css`, `app.js`, `lib.js`) pour ne pas changer la structure du projet.
+
+## v1.3.0 : amplitude, excursions, stop/objectif, amélioration continue
+- **VIX1D et options (point 1)** : série `^VIX1D` (Yahoo, repli CBOE) et variables `vix1d_move`, `vix1d_vs_vix`, `rv_vs_vix1d`. Le prix du straddle à la monnaie de l'échéance la plus proche est calculé à chaque passage, affiché, et enregistré dans `data/options_history.csv` (colonne `imp_move`). Il devient variable (`x_imp_move`) dès 300 jours.
+- **Moteurs d'amplitude (point 2)** : modèle principal, VIX calibré, VIX1D calibré, HAR (volatilité réalisée jour/semaine/mois, profil horaire, jours de publication, VIX1D, options) et moyenne HAR + modèle. Le moteur en service est choisi hors-échantillon avec marge (1 %) et majorité de blocs.
+- **Excursions (point 3)** : hausse et baisse maximales depuis l'entrée, médiane et niveau prudent (80 %), par gradient boosting contre une référence de quantiles historiques ; le modèle n'est publié que s'il la bat.
+- **Stop et objectif (point 4)** : `esf/passage.py` simule le créneau (mouvement brownien, volatilité tirée de l'amplitude, dérive tirée de la probabilité seulement si la direction est validée) et donne la probabilité de toucher l'objectif avant le stop, l'espérance nette, et le stop d'espérance maximale. Pas de trade si l'espérance est négative. Un coefficient de volatilité est appris sur les probabilités de toucher un niveau (connues exactement avec les hauts et bas).
+- **Amélioration continue** : `esf/champion.py`. Les états sont dans `data/model_state.json` (`range_engine`, `excursion`). Un contrôle compare l'erreur réelle des prévisions publiées à celle du test : au-delà de 1,5 fois, repli sur le VIX calibré.
+- Rien de cela ne crée un avantage directionnel : la direction reste proche de 50 % et « Pas de signal » s'affiche tant que les critères ne sont pas validés.

@@ -53,6 +53,13 @@ def validate_es(es: pd.DataFrame) -> list[str]:
     need = {"open", "high", "low", "close", "volume"}
     if not need.issubset(es.columns):
         return [f"colonnes manquantes : {sorted(need - set(es.columns))}"]
+    for c in sorted(need):
+        if not pd.api.types.is_numeric_dtype(es[c]):
+            issues.append(f"colonne {c} non numérique")
+    if issues:
+        return issues
+    if (es["volume"].fillna(0) < 0).any():
+        issues.append("volumes négatifs")
     if len(es) < 500:
         issues.append(f"historique trop court ({len(es)} barres)")
     if not es.index.is_monotonic_increasing:
@@ -68,6 +75,22 @@ def validate_es(es: pd.DataFrame) -> list[str]:
     if (es["high"] < es["low"]).any():
         issues.append("barres avec high < low")
     return issues
+
+
+def data_warnings(es: pd.DataFrame, jump: float = 0.06) -> list[str]:
+    """Anomalies non bloquantes : sauts de prix douteux entre deux barres consécutives (mauvais tick
+    ou roulement mal raccordé) et barres sans volume. Elles faussent la volatilité apprise."""
+    out = []
+    c = es["close"]
+    gap_ok = es.index.to_series().diff() <= pd.Timedelta(hours=4)
+    r = np.log(c).diff().abs()
+    n = int(((r > jump) & gap_ok).sum())
+    if n:
+        out.append(f"{n} saut(s) de prix supérieur(s) à {jump:.0%} entre barres consécutives : mauvais tick ou roulement ?")
+    z = int((es["volume"].fillna(0) == 0).sum())
+    if z > 0.05 * len(es):
+        out.append(f"{z} barres sans volume ({z / len(es):.0%}) : source incomplète ?")
+    return out
 
 
 # ------------------------------------------------------------------ yfinance
@@ -172,7 +195,7 @@ def _write_cache(path: str | Path | None, es: pd.DataFrame) -> None:
     es.to_csv(p, index_label="datetime")
 
 
-TERM_COLS = ["ts_9d", "ts_3m", "ts_6m", "vvix", "skew_idx"]
+TERM_COLS = ["ts_9d", "ts_3m", "ts_6m", "vvix", "skew_idx", "vix1d"]
 
 
 def _ctx_from_daily(vix, dxy, tnx, term: pd.DataFrame | None) -> pd.DataFrame:
@@ -187,6 +210,8 @@ def _ctx_from_daily(vix, dxy, tnx, term: pd.DataFrame | None) -> pd.DataFrame:
         for k, col in (("vix9d", "ts_9d"), ("vix3m", "ts_3m"), ("vix6m", "ts_6m")):
             if k in t:
                 ctx[col] = t[k] / vix - 1
+        if "vix1d" in t:
+            ctx["vix1d"] = t["vix1d"]
         if "vvix" in t:
             ctx["vvix"] = t["vvix"]
         if "skew" in t:

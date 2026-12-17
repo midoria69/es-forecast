@@ -24,12 +24,23 @@ def _context() -> ssl.SSLContext:
         return ssl.create_default_context()
 
 
-def fetch(url: str, timeout: float = 25.0, retries: int = 3, pause: float = 3.0) -> bytes:
+BROWSER_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"),
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Origin": "https://www.cboe.com",
+    "Referer": "https://www.cboe.com/",
+}
+
+
+def fetch(url: str, timeout: float = 25.0, retries: int = 3, pause: float = 3.0,
+          headers: dict | None = None) -> bytes:
     last: Exception | None = None
     ctx = _context()
     for k in range(retries):
         try:
-            req = Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            req = Request(url, headers=headers or {"User-Agent": UA, "Accept": "*/*"})
             with urlopen(req, timeout=timeout, context=ctx) as r:  # noqa: S310 - URL fixée par le code
                 return r.read()
         except Exception as e:  # noqa: BLE001 - réseau, certificat, HTTP

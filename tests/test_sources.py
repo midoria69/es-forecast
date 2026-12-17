@@ -152,3 +152,67 @@ def test_build_events_merges_cache_and_survives_fetch_failure(tmp_path):
     assert h2.to_list()[0]["status"] == "degraded"
     up = events.upcoming(ev2, pd.Timestamp("2026-12-15 08:00", tz="Europe/Paris"), 24)
     assert any(e["name"] == "CPI (Yahoo)" for e in up)
+
+
+def test_cboe_refused_falls_back_to_yahoo_with_recomputed_greeks(tmp_path):
+    def refused(u):
+        raise RuntimeError("HTTP Error 403: Forbidden")
+    yahoo_chain = {"data": {"current_price": 7500.0, "options": [
+        {"option": f"SPXW261231{cp}{k:08d}", "iv": 0.17 + 0.00002 * abs(k - 7500000) / 1000,
+         "open_interest": 800, "volume": 5, "bid": 10.0, "ask": 11.0}
+        for cp in "CP" for k in range(7200000, 7800001, 25000)]}}
+    s = od.fetch_summary(NOW, fetch_json=refused, yahoo=lambda: yahoo_chain)
+    assert s["source"] == "Yahoo" and "403" in s["fallback_errors"][0]
+    assert s["greeks_source"].startswith("Black-Scholes")
+    assert set(s["greeks"]) == {"delta_bn", "gamma_bn_per_1pct", "vega_musd_per_volpt",
+                                "theta_musd_per_day", "rho_musd_per_pct"}
+    assert all(np.isfinite(v) for v in s["greeks"].values())
+    h = Health()
+    out = sources.fetch_options(NOW, 7555.0, str(tmp_path / "h.csv"), h, fetch_json=refused,
+                                yahoo=lambda: yahoo_chain)
+    assert out["source"] == "Yahoo" and h.to_list()[0]["status"] == "degraded"
+
+
+def test_both_sources_fail_gives_one_combined_error():
+    def refused(u):
+        raise RuntimeError("403")
+    def yahoo():
+        raise RuntimeError("429")
+    with pytest.raises(RuntimeError) as e:
+        od.fetch_summary(NOW, fetch_json=refused, yahoo=yahoo)
+    assert "CBOE" in str(e.value) and "Yahoo" in str(e.value)
+
+
+def test_black76_cross_check_agrees_when_carry_assumptions_hold():
+    rng = np.random.default_rng(3)
+    payload = synthetic_cboe_payload(7500.0, 18.0, NOW, rng)
+    spot, ch = od.parse_chain(payload, NOW)
+    k = od.cross_check(spot, ch)
+    assert k["verdict"] in {"cohérent", "écart modéré", "écart fort : hypothèses de taux/dividende à revoir"}
+    assert np.isfinite(k["gex_gap_pct"]) and k["gex_gap_pct"] < 25
+    d, g, v = od.black76_greeks(7500.0, 7500.0, 0.25, 0.2, True)
+    assert 0 < d < 1 and g > 0 and v > 0
+
+
+def test_black_scholes_matches_independent_analytic_values():
+    """Valeurs de référence recalculées à part avec scipy.stats.norm (pas avec ndtr du module)."""
+    from scipy.stats import norm
+    S, K, T, iv = 100.0, 100.0, 1.0, 0.20
+    r, q = od.RATE, od.DIV
+    d1 = (np.log(S / K) + (r - q + iv ** 2 / 2) * T) / (iv * np.sqrt(T))
+    d2 = d1 - iv * np.sqrt(T)
+    delta, gamma, vega, theta, rho = od.bs_greeks(S, K, T, iv, True)
+    assert np.isclose(delta, np.exp(-q * T) * norm.cdf(d1))
+    assert np.isclose(gamma, np.exp(-q * T) * norm.pdf(d1) / (S * iv * np.sqrt(T)))
+    assert np.isclose(vega, S * np.exp(-q * T) * norm.pdf(d1) * np.sqrt(T) / 100)
+    assert np.isclose(rho, K * T * np.exp(-r * T) * norm.cdf(d2) / 100)
+    # valeur connue : call à la monnaie, r=0, q=0, iv=20 %, T=1 -> delta = N(0.1) = 0.5398
+    od_r, od_q = od.RATE, od.DIV
+    od.RATE = od.DIV = 0.0
+    try:
+        d, g, *_ = od.bs_greeks(100.0, 100.0, 1.0, 0.2, True)
+    finally:
+        od.RATE, od.DIV = od_r, od_q
+    assert abs(d - 0.5398) < 1e-3 and abs(g - 0.01985) < 1e-4
+    # theta par jour négatif pour un call à la monnaie, vega positif
+    assert theta < 0 and vega > 0
