@@ -1,37 +1,32 @@
 {
-  "generated_at": "2026-12-16T23:39:00.738582+01:00",
+  "generated_at": "2026-12-17T12:38:49.737158+01:00",
   "is_demo": false,
   "options": null,
   "term": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "points": [
       {
         "label": "VIX 9 jours",
         "days": 9,
-        "value": 26.040001
+        "value": 23.25
       },
       {
         "label": "VIX 30 jours",
         "days": 30,
-        "value": 25.4
+        "value": 23.77
       },
       {
         "label": "VIX 3 mois",
         "days": 93,
-        "value": 25.83
+        "value": 24.51
       },
       {
         "label": "VIX 6 mois",
         "days": 186,
-        "value": 26.1
+        "value": 25.09
       }
     ],
     "history": [
-      {
-        "d": "2026-08-13",
-        "vix": 14.55,
-        "ts_3m": 0.27354
-      },
       {
         "d": "2026-08-14",
         "vix": 14.63,
@@ -476,12 +471,17 @@
         "d": "2026-12-16",
         "vix": 25.4,
         "ts_3m": 0.016929
+      },
+      {
+        "d": "2026-12-17",
+        "vix": 23.77,
+        "ts_3m": 0.031132
       }
     ],
-    "vvix": 105.82,
-    "skew": 135.630005,
-    "slope_3m_1m": 0.016929,
-    "shape": "plate"
+    "vvix": 99.889999,
+    "skew": 139.520004,
+    "slope_3m_1m": 0.031132,
+    "shape": "contango (marché calme)"
   },
   "events": [
     {
@@ -498,8 +498,8 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13776,
-      "asof": "16/12 22:00",
+      "rows": 13789,
+      "asof": "17/12 12:00",
       "fallback": null
     },
     {
@@ -516,8 +516,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 13783,
-      "asof": "16/12 22:55",
+      "rows": 13932,
+      "asof": "17/12 12:25",
       "fallback": null
     },
     {
@@ -525,8 +525,8 @@
       "label": "VIX, dollar, taux",
       "status": "ok",
       "detail": "VIX : Yahoo ; dollar : Yahoo ; taux : Yahoo",
-      "rows": 755,
-      "asof": "16/12/2026",
+      "rows": 756,
+      "asof": "17/12/2026",
       "fallback": null
     },
     {
@@ -542,8 +542,8 @@
       "id": "calendar",
       "label": "Calendrier économique",
       "status": "ok",
-      "detail": "4 événements à 21 jours (Yahoo)",
-      "rows": 13,
+      "detail": "1 événements à 21 jours (Yahoo)",
+      "rows": 14,
       "asof": null,
       "fallback": null
     },
