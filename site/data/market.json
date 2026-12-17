@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:03:29.227489+01:00",
+  "generated_at": "2026-12-17T14:48:55.909687+01:00",
   "is_demo": false,
   "options": null,
   "term": {
@@ -485,7 +485,7 @@
   },
   "events": [
     {
-      "time": "2026-12-17T14:30:00+01:00",
+      "time": "2026-12-24T14:30:00+01:00",
       "name": "Inscriptions hebdomadaires au chômage",
       "impact": "medium",
       "source": "règle",
@@ -498,8 +498,8 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13790,
-      "asof": "17/12 13:00",
+      "rows": 13791,
+      "asof": "17/12 14:00",
       "fallback": null
     },
     {
@@ -516,8 +516,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 13948,
-      "asof": "17/12 13:50",
+      "rows": 13958,
+      "asof": "17/12 14:35",
       "fallback": null
     },
     {
