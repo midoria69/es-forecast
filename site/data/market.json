@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:56:35.555543+01:00",
+  "generated_at": "2026-12-17T14:00:26.668375+01:00",
   "is_demo": false,
   "options": null,
   "term": {
@@ -498,8 +498,8 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13789,
-      "asof": "17/12 12:00",
+      "rows": 13790,
+      "asof": "17/12 13:00",
       "fallback": null
     },
     {
@@ -516,8 +516,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 13935,
-      "asof": "17/12 12:45",
+      "rows": 13947,
+      "asof": "17/12 13:45",
       "fallback": null
     },
     {
