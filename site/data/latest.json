@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-17T12:38:49.737158+01:00",
+  "generated_at": "2026-12-17T12:56:35.555543+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.1.0",
@@ -11,17 +11,17 @@
     "why": "niveau de départ"
   },
   "data_through": "2026-12-17T12:00:00+01:00",
-  "data_age_hours": 0.644373,
+  "data_age_hours": 0.939286,
   "stale": false,
   "market_closed": false,
-  "price_ref": 7114.0,
+  "price_ref": 7111.5,
   "ref": {
-    "price": 7114.0,
-    "time": "2026-12-17T12:30:00+01:00",
+    "price": 7111.5,
+    "time": "2026-12-17T12:50:00+01:00",
     "source": "dernière barre 5 min",
-    "age_min": 8.662403,
+    "age_min": 6.357176,
     "bar_price": 7123.25,
-    "gap_pts": -9.25,
+    "gap_pts": -11.75,
     "fresh": true
   },
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
@@ -50,26 +50,26 @@
       "label": "14h-16h",
       "start": "2026-12-17T14:00:00+01:00",
       "end": "2026-12-17T16:00:00+01:00",
-      "price_ref": 7114.0,
+      "price_ref": 7111.5,
       "p_up": 0.528,
       "p_down": 0.472,
-      "p_up_model": 0.513313,
+      "p_up_model": 0.510774,
       "p_up_is_model": false,
       "base_rate_up": 0.528,
-      "median_target": 7112.961513,
-      "low80": 7075.408703,
-      "high80": 7153.837488,
-      "expected_range_pts": 57.680624,
-      "p_highvol": 0.686346,
+      "median_target": 7110.11672,
+      "low80": 7073.6347,
+      "high80": 7153.056928,
+      "expected_range_pts": 57.237607,
+      "p_highvol": 0.687731,
       "levels": {
         "last": 7123.25,
-        "vwap": 7011.48195,
+        "vwap": 7011.47227,
         "pivot": 7065.5,
         "r1": 7182.25,
         "s1": 7006.5,
-        "poc": 7259.976042,
-        "vah": 7424.290625,
-        "val": 7007.184375
+        "poc": 7260.241667,
+        "vah": 7424.691667,
+        "val": 6981.941667
       },
       "plan": {
         "action": "NO_TRADE",
@@ -82,18 +82,18 @@
         "reward_usd": 925.0,
         "cost_usd": 37.5,
         "breakeven_win_rate": 0.36036,
-        "tp_vs_band": 0.464387,
+        "tp_vs_band": 0.445172,
         "template": {
           "long": {
-            "stop": 7104.75,
-            "tp": 7132.5
+            "stop": 7102.25,
+            "tp": 7130.0
           },
           "short": {
-            "stop": 7123.25,
-            "tp": 7095.5
+            "stop": 7120.75,
+            "tp": 7093.0
           }
         },
-        "entry": 7114.0
+        "entry": 7111.5
       },
       "events": [
         {
@@ -106,14 +106,14 @@
       ],
       "context": {
         "vix": 23.77,
-        "vix_move_pts": 30.750498,
-        "realized_vol_pts": 21.572244,
+        "vix_move_pts": 30.739692,
+        "realized_vol_pts": 21.575442,
         "macro_in_window": true,
         "macro_today": true,
         "macro_hi_today": false,
         "fomc_day": false,
         "trend": "baissière",
-        "flow_imbalance_24h": 0.111159,
+        "flow_imbalance_24h": 0.110961,
         "ts_3m": 0.031132
       }
     },
@@ -122,62 +122,62 @@
       "label": "08h-10h",
       "start": "2026-12-18T08:00:00+01:00",
       "end": "2026-12-18T10:00:00+01:00",
-      "price_ref": 7114.0,
-      "p_up": 0.576,
-      "p_down": 0.424,
-      "p_up_model": 0.531564,
+      "price_ref": 7111.5,
+      "p_up": 0.572,
+      "p_down": 0.428,
+      "p_up_model": 0.526499,
       "p_up_is_model": false,
-      "base_rate_up": 0.576,
-      "median_target": 7114.494484,
-      "low80": 7089.991277,
-      "high80": 7136.768958,
-      "expected_range_pts": 29.706199,
-      "p_highvol": 0.686346,
+      "base_rate_up": 0.572,
+      "median_target": 7112.388255,
+      "low80": 7089.282601,
+      "high80": 7135.004722,
+      "expected_range_pts": 29.368738,
+      "p_highvol": 0.687731,
       "levels": {
         "last": 7123.25,
-        "vwap": 7011.48195,
+        "vwap": 7011.47227,
         "pivot": 7065.5,
         "r1": 7182.25,
         "s1": 7006.5,
-        "poc": 7259.976042,
-        "vah": 7424.290625,
-        "val": 7007.184375
+        "poc": 7260.241667,
+        "vah": 7424.691667,
+        "val": 6981.941667
       },
       "plan": {
         "action": "NO_TRADE",
         "reason": "Aucun avantage directionnel démontré : pas de position sur ce créneau.",
         "side": "long",
         "contracts": 1,
-        "stop_pts": 9.0,
-        "tp_pts": 18.0,
-        "risk_usd": 450.0,
-        "reward_usd": 900.0,
+        "stop_pts": 8.75,
+        "tp_pts": 17.5,
+        "risk_usd": 437.5,
+        "reward_usd": 875.0,
         "cost_usd": 37.5,
-        "breakeven_win_rate": 0.361111,
-        "tp_vs_band": 0.79055,
+        "breakeven_win_rate": 0.361905,
+        "tp_vs_band": 0.744531,
         "template": {
           "long": {
-            "stop": 7105.0,
-            "tp": 7132.0
+            "stop": 7102.75,
+            "tp": 7129.0
           },
           "short": {
-            "stop": 7123.0,
-            "tp": 7096.0
+            "stop": 7120.25,
+            "tp": 7094.0
           }
         },
-        "entry": 7114.0
+        "entry": 7111.5
       },
       "events": [],
       "context": {
         "vix": 23.77,
-        "vix_move_pts": 30.750498,
-        "realized_vol_pts": 21.572244,
+        "vix_move_pts": 30.739692,
+        "realized_vol_pts": 21.575442,
         "macro_in_window": false,
         "macro_today": false,
         "macro_hi_today": false,
         "fomc_day": false,
         "trend": "baissière",
-        "flow_imbalance_24h": 0.111159,
+        "flow_imbalance_24h": 0.110961,
         "ts_3m": 0.031132
       }
     }
