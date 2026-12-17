@@ -1,0 +1,59 @@
+{
+  "active": 1,
+  "history": [
+    {
+      "at": "2026-12-17T16:58:56.073349+01:00",
+      "from": null,
+      "to": 1,
+      "reason": "niveau de départ",
+      "scores": {
+        "1": {
+          "brier": 0.25023,
+          "auc": 0.49452,
+          "mae_range_bp": 12.78211,
+          "coverage_10_90": 0.80627
+        },
+        "2": {
+          "brier": 0.25036,
+          "auc": 0.47993,
+          "mae_range_bp": 14.12023,
+          "coverage_10_90": 0.82194
+        }
+      }
+    }
+  ],
+  "range_engine": {
+    "active": "blend",
+    "history": [
+      {
+        "at": "2026-12-17T16:58:56.073349+01:00",
+        "from": null,
+        "to": "blend",
+        "reason": "blend remplace ml : -4.1 % d'erreur, meilleur sur 5/5 blocs",
+        "scores": {
+          "vix": 17.68,
+          "har": 12.53,
+          "vix1d": 17.07,
+          "ml": 12.78,
+          "blend": 12.25
+        }
+      }
+    ]
+  },
+  "excursion": {
+    "active": "core",
+    "history": [
+      {
+        "at": "2026-12-17T16:58:56.073349+01:00",
+        "from": null,
+        "to": "core",
+        "reason": "core remplace base : -8.8 % d'erreur, meilleur sur 5/5 blocs",
+        "scores": {
+          "base": 6.54,
+          "core": 5.962,
+          "full": 5.967
+        }
+      }
+    ]
+  }
+}
