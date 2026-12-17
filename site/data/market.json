@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:48:55.909687+01:00",
+  "generated_at": "2026-12-17T16:47:58.853699+01:00",
   "is_demo": false,
   "options": null,
   "term": {
@@ -498,8 +498,8 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13791,
-      "asof": "17/12 14:00",
+      "rows": 13793,
+      "asof": "17/12 16:00",
       "fallback": null
     },
     {
@@ -516,8 +516,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 13958,
-      "asof": "17/12 14:35",
+      "rows": 13981,
+      "asof": "17/12 16:35",
       "fallback": null
     },
     {
@@ -534,8 +534,8 @@
       "label": "Structure par terme du VIX",
       "status": "ok",
       "detail": "sources : Yahoo",
-      "rows": 752,
-      "asof": "16/12/2026",
+      "rows": 753,
+      "asof": "17/12/2026",
       "fallback": null
     },
     {
