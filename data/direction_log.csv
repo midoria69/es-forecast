@@ -1,4 +1,4 @@
 date,window,t0,ref_price,ref_source,model_version,p_m1,p_m2,p_m3,p_m4,d_m1,d_m2,d_m3,d_m4,retained,vote,vote_decision,exit_price,result,v_m1,v_m2,v_m3,v_m4,v_vote,trade_side,trade_entry_time,trade_entry,trade_exit_time,trade_exit,trade_contracts,trade_net_usd,trade_success
 2026-12-18,US,2026-12-18T14:00:00+01:00,7254.0,dernière barre 5 min,1.4.0,0.5104545757939495,0.514787940905748,,0.517948717948718,1,1,,1,,Pas de signal,,7277.75,hausse,succès,succès,sans signal,succès,sans signal,,,,,,,,
-2026-12-21,EU,2026-12-21T08:00:00+01:00,7361.0,dernière barre 5 min,1.4.0,0.5481791203057893,0.5144285453604107,,0.5584192439862543,1,1,,1,,Pas de signal,,,,,,,,,,,,,,,,
-2026-12-21,US,2026-12-21T14:00:00+01:00,7361.0,dernière barre 5 min,1.4.0,0.5172225984864487,0.5144285453604107,,0.517948717948718,1,1,,1,,Pas de signal,,,,,,,,,,,,,,,,
+2026-12-21,EU,2026-12-21T08:00:00+01:00,7361.0,dernière barre 5 min,1.4.0,0.5835547330339602,0.5307948269357246,,0.5584192439862543,1,1,,1,,Pas de signal,,,,,,,,,,,,,,,,
+2026-12-21,US,2026-12-21T14:00:00+01:00,7361.0,dernière barre 5 min,1.4.0,0.5530457747320184,0.5307948269357246,,0.517948717948718,1,1,,1,,Pas de signal,,,,,,,,,,,,,,,,
