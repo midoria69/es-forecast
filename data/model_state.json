@@ -55,5 +55,17 @@
         }
       }
     ]
+  },
+  "direction": {
+    "history": [
+      {
+        "trained_at": "2026-12-18T10:43:07.043316+01:00",
+        "n_train": 1163,
+        "reason": "premier entraînement"
+      }
+    ],
+    "n_train": 1163,
+    "trained_at": "2026-12-18T10:43:07.043316+01:00",
+    "version": 1
   }
 }

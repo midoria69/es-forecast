@@ -1,0 +1,1109 @@
+{
+  "generated_at": "2026-12-18T10:43:07.043316+01:00",
+  "model_version": "1.4.0",
+  "is_demo": false,
+  "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
+  "reference_doc": "Historique : prix de référence = dernière cotation avant le début du créneau (la clôture de la barre 1 h qui se termine à t0 est la dernière cotation 5 min). Usage réel : le prix que vous saisissez peut différer de quelques ticks ; le journal indique la source de chaque prix.",
+  "repo_url": "https://github.com/midoria69/es-forecast",
+  "config": {
+    "exit_hour": {
+      "EU": 10,
+      "US": 16
+    },
+    "bucket_pts": 0.25,
+    "gate_auc": 0.53,
+    "gate_auc_ci_low": 0.5,
+    "gate_ece": 0.05,
+    "gate_t": 2.0,
+    "min_windows": 100,
+    "cost_pts": 0.75,
+    "point_value": 50.0,
+    "max_contracts_window": 1,
+    "max_contracts_day": 2,
+    "max_loss_day_usd": 1000.0,
+    "retrain_min_history": 300,
+    "retrain_every": 50
+  },
+  "status": {
+    "ready": true,
+    "n_history": 1163,
+    "n_ties_excluded": 8,
+    "messages": [],
+    "evidence": {
+      "n_history_oos": 698,
+      "n_live": 0
+    },
+    "n_bars_5m": 14184,
+    "n_m3_rows": 99,
+    "retrain": "premier entraînement",
+    "retained": [],
+    "note_m4": "Le modèle 4 est la référence : il ne peut pas se battre lui-même et n'est jamais retenu."
+  },
+  "model_names": {
+    "m1": "Régression logistique (L2, calibrée Platt)",
+    "m2": "Gradient boosting (arbres peu profonds)",
+    "m3": "Momentum / retour à la moyenne / niveaux",
+    "m4": "Taux de base bayésien du créneau (référence)"
+  },
+  "today": [
+    {
+      "id": "US",
+      "label": "14h-16h",
+      "start": "2026-12-18T14:00:00+01:00",
+      "exit_hour_paris": 16,
+      "ref_price": 7247.5,
+      "ref_source": "dernière barre 5 min",
+      "volume_profile": null,
+      "models": {
+        "m1": {
+          "p_up": 0.514533,
+          "decision": 1,
+          "retained": false,
+          "status": "ok",
+          "reason": ""
+        },
+        "m2": {
+          "p_up": 0.509203,
+          "decision": 1,
+          "retained": false,
+          "status": "ok",
+          "reason": ""
+        },
+        "m3": {
+          "p_up": null,
+          "decision": null,
+          "retained": false,
+          "status": "données insuffisantes",
+          "reason": "barres de 5 minutes trop anciennes avant le créneau"
+        },
+        "m4": {
+          "p_up": 0.517949,
+          "decision": 1,
+          "retained": false,
+          "status": "ok",
+          "reason": ""
+        }
+      },
+      "vote": {
+        "verdict": "Pas de signal",
+        "decision": null,
+        "up": 0,
+        "down": 0,
+        "voters": [],
+        "reason": "aucun modèle retenu : aucun n'a franchi tous les critères hors-échantillon"
+      }
+    },
+    {
+      "id": "EU",
+      "label": "08h-10h",
+      "start": "2026-12-21T08:00:00+01:00",
+      "exit_hour_paris": 10,
+      "ref_price": 7247.5,
+      "ref_source": "dernière barre 5 min",
+      "volume_profile": null,
+      "models": {
+        "m1": {
+          "p_up": 0.545511,
+          "decision": 1,
+          "retained": false,
+          "status": "ok",
+          "reason": ""
+        },
+        "m2": {
+          "p_up": 0.537134,
+          "decision": 1,
+          "retained": false,
+          "status": "ok",
+          "reason": ""
+        },
+        "m3": {
+          "p_up": null,
+          "decision": null,
+          "retained": false,
+          "status": "données insuffisantes",
+          "reason": "barres de 5 minutes trop anciennes avant le créneau"
+        },
+        "m4": {
+          "p_up": 0.558419,
+          "decision": 1,
+          "retained": false,
+          "status": "ok",
+          "reason": ""
+        }
+      },
+      "vote": {
+        "verdict": "Pas de signal",
+        "decision": null,
+        "up": 0,
+        "down": 0,
+        "voters": [],
+        "reason": "aucun modèle retenu : aucun n'a franchi tous les critères hors-échantillon"
+      }
+    }
+  ],
+  "stats": {
+    "m1": {
+      "id": "m1",
+      "n": 698,
+      "hit_rate": 0.527221,
+      "auc": 0.485058,
+      "auc_ci_low": 0.449691,
+      "auc_ci_high": 0.523674,
+      "brier": 0.251446,
+      "brier_ref": 0.248928,
+      "ece": 0.056646,
+      "calibration": [
+        {
+          "p_mean": 0.47934,
+          "freq_up": 0.585714,
+          "n": 140
+        },
+        {
+          "p_mean": 0.531926,
+          "freq_up": 0.510791,
+          "n": 139
+        },
+        {
+          "p_mean": 0.550891,
+          "freq_up": 0.564286,
+          "n": 140
+        },
+        {
+          "p_mean": 0.573348,
+          "freq_up": 0.489209,
+          "n": 139
+        },
+        {
+          "p_mean": 0.600987,
+          "freq_up": 0.542857,
+          "n": 140
+        }
+      ],
+      "mean_net_pts": -0.580587,
+      "t_net": -0.729115,
+      "criteria": [
+        {
+          "id": "n",
+          "label": "Au moins 100 créneaux jugés",
+          "value": 698,
+          "threshold": 100,
+          "passed": true
+        },
+        {
+          "id": "auc",
+          "label": "AUC supérieure à 0.53",
+          "value": 0.485058,
+          "threshold": 0.53,
+          "passed": false
+        },
+        {
+          "id": "auc_ci",
+          "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0.50",
+          "value": 0.449691,
+          "threshold": 0.5,
+          "passed": false
+        },
+        {
+          "id": "calib",
+          "label": "Calibration : écart moyen inférieur à 5 points",
+          "value": 0.056646,
+          "threshold": 0.05,
+          "passed": false
+        },
+        {
+          "id": "brier",
+          "label": "Score de Brier meilleur que le taux de base (modèle 4)",
+          "value": 0.251446,
+          "threshold": 0.248928,
+          "passed": false
+        },
+        {
+          "id": "gain",
+          "label": "Gain net moyen positif et significatif (t > 2), coûts inclus",
+          "value": -0.729115,
+          "threshold": 2.0,
+          "passed": false
+        }
+      ],
+      "retained": false,
+      "reason": "5 critère(s) non franchi(s)"
+    },
+    "m2": {
+      "id": "m2",
+      "n": 698,
+      "hit_rate": 0.527221,
+      "auc": 0.48123,
+      "auc_ci_low": 0.442456,
+      "auc_ci_high": 0.522623,
+      "brier": 0.250596,
+      "brier_ref": 0.248928,
+      "ece": 0.047455,
+      "calibration": [
+        {
+          "p_mean": 0.489413,
+          "freq_up": 0.574468,
+          "n": 141
+        },
+        {
+          "p_mean": 0.523027,
+          "freq_up": 0.568345,
+          "n": 139
+        },
+        {
+          "p_mean": 0.537201,
+          "freq_up": 0.51634,
+          "n": 153
+        },
+        {
+          "p_mean": 0.549121,
+          "freq_up": 0.468254,
+          "n": 126
+        },
+        {
+          "p_mean": 0.571587,
+          "freq_up": 0.561151,
+          "n": 139
+        }
+      ],
+      "mean_net_pts": 0.478653,
+      "t_net": 0.602114,
+      "criteria": [
+        {
+          "id": "n",
+          "label": "Au moins 100 créneaux jugés",
+          "value": 698,
+          "threshold": 100,
+          "passed": true
+        },
+        {
+          "id": "auc",
+          "label": "AUC supérieure à 0.53",
+          "value": 0.48123,
+          "threshold": 0.53,
+          "passed": false
+        },
+        {
+          "id": "auc_ci",
+          "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0.50",
+          "value": 0.442456,
+          "threshold": 0.5,
+          "passed": false
+        },
+        {
+          "id": "calib",
+          "label": "Calibration : écart moyen inférieur à 5 points",
+          "value": 0.047455,
+          "threshold": 0.05,
+          "passed": true
+        },
+        {
+          "id": "brier",
+          "label": "Score de Brier meilleur que le taux de base (modèle 4)",
+          "value": 0.250596,
+          "threshold": 0.248928,
+          "passed": false
+        },
+        {
+          "id": "gain",
+          "label": "Gain net moyen positif et significatif (t > 2), coûts inclus",
+          "value": 0.602114,
+          "threshold": 2.0,
+          "passed": false
+        }
+      ],
+      "retained": false,
+      "reason": "4 critère(s) non franchi(s)"
+    },
+    "m3": {
+      "id": "m3",
+      "n": 0,
+      "hit_rate": null,
+      "auc": null,
+      "auc_ci_low": null,
+      "auc_ci_high": null,
+      "brier": null,
+      "brier_ref": null,
+      "ece": null,
+      "calibration": [],
+      "mean_net_pts": null,
+      "t_net": null,
+      "criteria": [],
+      "retained": false,
+      "reason": "aucun créneau jugé"
+    },
+    "m4": {
+      "id": "m4",
+      "n": 698,
+      "hit_rate": 0.538682,
+      "auc": 0.498769,
+      "auc_ci_low": 0.466165,
+      "auc_ci_high": 0.537168,
+      "brier": 0.248928,
+      "brier_ref": 0.248928,
+      "ece": 0.03632,
+      "calibration": [
+        {
+          "p_mean": 0.506139,
+          "freq_up": 0.521429,
+          "n": 140
+        },
+        {
+          "p_mean": 0.518498,
+          "freq_up": 0.535714,
+          "n": 140
+        },
+        {
+          "p_mean": 0.535199,
+          "freq_up": 0.528571,
+          "n": 140
+        },
+        {
+          "p_mean": 0.546896,
+          "freq_up": 0.618705,
+          "n": 139
+        },
+        {
+          "p_mean": 0.560367,
+          "freq_up": 0.489209,
+          "n": 139
+        }
+      ],
+      "mean_net_pts": 0.390357,
+      "t_net": 0.490926,
+      "criteria": [
+        {
+          "id": "n",
+          "label": "Au moins 100 créneaux jugés",
+          "value": 698,
+          "threshold": 100,
+          "passed": true
+        },
+        {
+          "id": "auc",
+          "label": "AUC supérieure à 0.53",
+          "value": 0.498769,
+          "threshold": 0.53,
+          "passed": false
+        },
+        {
+          "id": "auc_ci",
+          "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0.50",
+          "value": 0.466165,
+          "threshold": 0.5,
+          "passed": false
+        },
+        {
+          "id": "calib",
+          "label": "Calibration : écart moyen inférieur à 5 points",
+          "value": 0.03632,
+          "threshold": 0.05,
+          "passed": true
+        },
+        {
+          "id": "brier",
+          "label": "Score de Brier meilleur que le taux de base (modèle 4)",
+          "value": 0.248928,
+          "threshold": 0.248928,
+          "passed": false
+        },
+        {
+          "id": "gain",
+          "label": "Gain net moyen positif et significatif (t > 2), coûts inclus",
+          "value": 0.490926,
+          "threshold": 2.0,
+          "passed": false
+        }
+      ],
+      "retained": false,
+      "reason": "référence naïve : ne peut pas se battre elle-même, jamais retenue"
+    }
+  },
+  "record": {
+    "source": "journal archivé avant les créneaux",
+    "rows": [
+      {
+        "date": "2026-12-21",
+        "window": "EU",
+        "t0": "2026-12-21T08:00:00+01:00",
+        "ref_price": 7247.5,
+        "ref_source": "dernière barre 5 min",
+        "model_version": "1.4.0",
+        "p_m1": 0.545511,
+        "p_m2": 0.537134,
+        "p_m3": null,
+        "p_m4": 0.558419,
+        "d_m1": 1,
+        "d_m2": 1,
+        "d_m3": null,
+        "d_m4": 1,
+        "retained": "",
+        "vote": "Pas de signal",
+        "vote_decision": null,
+        "exit_price": null,
+        "result": null,
+        "v_m1": null,
+        "v_m2": null,
+        "v_m3": null,
+        "v_m4": null,
+        "v_vote": null,
+        "trade_side": null,
+        "trade_entry_time": null,
+        "trade_entry": null,
+        "trade_exit_time": null,
+        "trade_exit": null,
+        "trade_contracts": null,
+        "trade_net_usd": null,
+        "trade_success": null
+      },
+      {
+        "date": "2026-12-18",
+        "window": "US",
+        "t0": "2026-12-18T14:00:00+01:00",
+        "ref_price": 7247.5,
+        "ref_source": "dernière barre 5 min",
+        "model_version": "1.4.0",
+        "p_m1": 0.514533,
+        "p_m2": 0.509203,
+        "p_m3": null,
+        "p_m4": 0.517949,
+        "d_m1": 1,
+        "d_m2": 1,
+        "d_m3": null,
+        "d_m4": 1,
+        "retained": "",
+        "vote": "Pas de signal",
+        "vote_decision": null,
+        "exit_price": null,
+        "result": null,
+        "v_m1": null,
+        "v_m2": null,
+        "v_m3": null,
+        "v_m4": null,
+        "v_vote": null,
+        "trade_side": null,
+        "trade_entry_time": null,
+        "trade_entry": null,
+        "trade_exit_time": null,
+        "trade_exit": null,
+        "trade_contracts": null,
+        "trade_net_usd": null,
+        "trade_success": null
+      }
+    ],
+    "reconstructed_source": "reconstitution hors-échantillon (validation walk-forward), pas des prévisions archivées",
+    "reconstructed": [
+      {
+        "date": "2026-12-18",
+        "window": "EU",
+        "ref_price": 7224.0,
+        "exit_price": 7234.5,
+        "result": "hausse",
+        "p_m1": 0.525593,
+        "p_m2": 0.54281,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-17",
+        "window": "US",
+        "ref_price": 7120.75,
+        "exit_price": 7181.5,
+        "result": "hausse",
+        "p_m1": 0.520842,
+        "p_m2": 0.544372,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-17",
+        "window": "EU",
+        "ref_price": 7078.75,
+        "exit_price": 7095.5,
+        "result": "hausse",
+        "p_m1": 0.511768,
+        "p_m2": 0.54064,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-16",
+        "window": "US",
+        "ref_price": 7006.25,
+        "exit_price": 6964.0,
+        "result": "baisse",
+        "p_m1": 0.533101,
+        "p_m2": 0.539745,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-16",
+        "window": "EU",
+        "ref_price": 6998.5,
+        "exit_price": 7005.75,
+        "result": "hausse",
+        "p_m1": 0.505063,
+        "p_m2": 0.54064,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-15",
+        "window": "US",
+        "ref_price": 7108.25,
+        "exit_price": 7052.5,
+        "result": "baisse",
+        "p_m1": 0.546121,
+        "p_m2": 0.550636,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-15",
+        "window": "EU",
+        "ref_price": 7104.75,
+        "exit_price": 7096.75,
+        "result": "baisse",
+        "p_m1": 0.502266,
+        "p_m2": 0.553867,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-14",
+        "window": "US",
+        "ref_price": 7149.25,
+        "exit_price": 7170.25,
+        "result": "hausse",
+        "p_m1": 0.513136,
+        "p_m2": 0.553867,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-14",
+        "window": "EU",
+        "ref_price": 7116.5,
+        "exit_price": 7106.75,
+        "result": "baisse",
+        "p_m1": 0.52854,
+        "p_m2": 0.517692,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-11",
+        "window": "US",
+        "ref_price": 7052.25,
+        "exit_price": 7038.5,
+        "result": "baisse",
+        "p_m1": 0.485154,
+        "p_m2": 0.540237,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-11",
+        "window": "EU",
+        "ref_price": 7023.25,
+        "exit_price": 7000.75,
+        "result": "baisse",
+        "p_m1": 0.509667,
+        "p_m2": 0.539453,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-10",
+        "window": "US",
+        "ref_price": 7225.5,
+        "exit_price": 7237.75,
+        "result": "hausse",
+        "p_m1": 0.531989,
+        "p_m2": 0.553867,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-10",
+        "window": "EU",
+        "ref_price": 7230.75,
+        "exit_price": 7211.5,
+        "result": "baisse",
+        "p_m1": 0.532352,
+        "p_m2": 0.528728,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-09",
+        "window": "US",
+        "ref_price": 7237.25,
+        "exit_price": 7288.5,
+        "result": "hausse",
+        "p_m1": 0.537874,
+        "p_m2": 0.537295,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-09",
+        "window": "EU",
+        "ref_price": 7217.25,
+        "exit_price": 7231.0,
+        "result": "hausse",
+        "p_m1": 0.518434,
+        "p_m2": 0.553867,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-08",
+        "window": "US",
+        "ref_price": 7262.25,
+        "exit_price": 7247.75,
+        "result": "baisse",
+        "p_m1": 0.52456,
+        "p_m2": 0.543736,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-08",
+        "window": "EU",
+        "ref_price": 7260.25,
+        "exit_price": 7266.25,
+        "result": "hausse",
+        "p_m1": 0.509049,
+        "p_m2": 0.532781,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-07",
+        "window": "US",
+        "ref_price": 7277.0,
+        "exit_price": 7255.25,
+        "result": "baisse",
+        "p_m1": 0.508729,
+        "p_m2": 0.537177,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-07",
+        "window": "EU",
+        "ref_price": 7283.25,
+        "exit_price": 7298.75,
+        "result": "hausse",
+        "p_m1": 0.527467,
+        "p_m2": 0.525758,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-04",
+        "window": "US",
+        "ref_price": 7376.25,
+        "exit_price": 7344.25,
+        "result": "baisse",
+        "p_m1": 0.429735,
+        "p_m2": 0.543736,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-04",
+        "window": "EU",
+        "ref_price": 7339.0,
+        "exit_price": 7341.25,
+        "result": "hausse",
+        "p_m1": 0.552046,
+        "p_m2": 0.52938,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-03",
+        "window": "US",
+        "ref_price": 7325.5,
+        "exit_price": 7380.75,
+        "result": "hausse",
+        "p_m1": 0.538972,
+        "p_m2": 0.519864,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-03",
+        "window": "EU",
+        "ref_price": 7405.75,
+        "exit_price": 7385.0,
+        "result": "baisse",
+        "p_m1": 0.519004,
+        "p_m2": 0.532781,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-12-02",
+        "window": "US",
+        "ref_price": 7420.75,
+        "exit_price": 7424.5,
+        "result": "hausse",
+        "p_m1": 0.532954,
+        "p_m2": 0.536401,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-02",
+        "window": "EU",
+        "ref_price": 7385.5,
+        "exit_price": 7394.5,
+        "result": "hausse",
+        "p_m1": 0.526122,
+        "p_m2": 0.547464,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-01",
+        "window": "US",
+        "ref_price": 7398.5,
+        "exit_price": 7406.0,
+        "result": "hausse",
+        "p_m1": 0.522221,
+        "p_m2": 0.525423,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-12-01",
+        "window": "EU",
+        "ref_price": 7365.0,
+        "exit_price": 7376.0,
+        "result": "hausse",
+        "p_m1": 0.520714,
+        "p_m2": 0.536401,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-30",
+        "window": "US",
+        "ref_price": 7347.0,
+        "exit_price": 7334.75,
+        "result": "baisse",
+        "p_m1": 0.546625,
+        "p_m2": 0.521187,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-11-30",
+        "window": "EU",
+        "ref_price": 7369.25,
+        "exit_price": 7353.25,
+        "result": "baisse",
+        "p_m1": 0.517792,
+        "p_m2": 0.533298,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-11-25",
+        "window": "US",
+        "ref_price": 7082.5,
+        "exit_price": 7063.25,
+        "result": "baisse",
+        "p_m1": 0.534071,
+        "p_m2": 0.540138,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-11-25",
+        "window": "EU",
+        "ref_price": 7154.25,
+        "exit_price": 7155.5,
+        "result": "hausse",
+        "p_m1": 0.5168,
+        "p_m2": 0.529132,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-24",
+        "window": "US",
+        "ref_price": 7189.25,
+        "exit_price": 7228.5,
+        "result": "hausse",
+        "p_m1": 0.532715,
+        "p_m2": 0.529132,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-24",
+        "window": "EU",
+        "ref_price": 7281.75,
+        "exit_price": 7235.25,
+        "result": "baisse",
+        "p_m1": 0.520012,
+        "p_m2": 0.521187,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-11-23",
+        "window": "US",
+        "ref_price": 7101.75,
+        "exit_price": 7243.0,
+        "result": "hausse",
+        "p_m1": 0.482728,
+        "p_m2": 0.553965,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-23",
+        "window": "EU",
+        "ref_price": 7079.75,
+        "exit_price": 7120.25,
+        "result": "hausse",
+        "p_m1": 0.490105,
+        "p_m2": 0.553184,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "échec",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-20",
+        "window": "US",
+        "ref_price": 7130.25,
+        "exit_price": 7204.25,
+        "result": "hausse",
+        "p_m1": 0.504006,
+        "p_m2": 0.529231,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-20",
+        "window": "EU",
+        "ref_price": 7161.5,
+        "exit_price": 7168.0,
+        "result": "hausse",
+        "p_m1": 0.513589,
+        "p_m2": 0.550423,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-19",
+        "window": "US",
+        "ref_price": 7428.5,
+        "exit_price": 7399.0,
+        "result": "baisse",
+        "p_m1": 0.521645,
+        "p_m2": 0.54064,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec"
+      },
+      {
+        "date": "2026-11-19",
+        "window": "EU",
+        "ref_price": 7417.75,
+        "exit_price": 7422.75,
+        "result": "hausse",
+        "p_m1": 0.530283,
+        "p_m2": 0.526272,
+        "p_m3": null,
+        "p_m4": 0.546875,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      },
+      {
+        "date": "2026-11-18",
+        "window": "US",
+        "ref_price": 7373.25,
+        "exit_price": 7374.5,
+        "result": "hausse",
+        "p_m1": 0.515098,
+        "p_m2": 0.54064,
+        "p_m3": null,
+        "p_m4": 0.52233,
+        "v_m1": "succès",
+        "v_m2": "succès",
+        "v_m3": "sans signal",
+        "v_m4": "succès"
+      }
+    ]
+  },
+  "trades": {
+    "rows": [],
+    "summary": {
+      "n": 0,
+      "net_usd": 0.0,
+      "success_rate": null,
+      "mean_net_pts": null
+    },
+    "warnings": []
+  },
+  "import_report": null,
+  "schema_version": 2
+}
