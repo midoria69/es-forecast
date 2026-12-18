@@ -105,11 +105,13 @@ def history_summary(log: pd.DataFrame) -> dict:
 
 # ------------------------------------------------------------------ fichiers du site
 def write_outputs(out_dir: str | Path, latest: dict, performance: dict, history: dict,
-                  market: dict | None = None) -> dict:
+                  market: dict | None = None, extra: dict | None = None) -> dict:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     payload = {"latest": clean(latest), "performance": clean(performance), "history": clean(history),
                "market": clean(market or {})}
+    for name, data in (extra or {}).items():     # fichiers optionnels (ex. direction.json)
+        payload[name] = clean(data)
     for d in payload.values():
         d["schema_version"] = SCHEMA_VERSION
     paths = {}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "esf"
-version = "1.3.0"
+version = "1.4.0"
 description = "Prévision probabiliste intraday du S&P 500 future (ES) par créneau, avec site statique."
 readme = "README.md"
 requires-python = ">=3.11"

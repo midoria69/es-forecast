@@ -47,3 +47,13 @@ Périmètre : le script `es_window_model.py` (v1), relu ligne à ligne. Chaque c
 - Non vérifié contre les vrais services : existence et format de `^VIX1D` chez Yahoo et de `VIX1D_History.csv` chez CBOE ; prix bid/ask de la chaîne d'options pour le straddle (sinon repli sur 0,798 x IV x racine(T) x S).
 - Limite : le planificateur suppose un mouvement brownien (pas de sauts, pas de gaps intra-créneau) ; son coefficient de volatilité corrige l'amplitude moyenne, pas la forme des queues. Sur les données de démonstration, la règle « espérance positive » rejouée perd (t = -3,9) parce que la probabilité de hausse du modèle n'a aucun contenu : c'est le comportement attendu, et c'est pourquoi le plan exige une direction validée.
 - Historique : Yahoo ne donne que 60 jours de barres de 5 minutes. Les caches `data/cache/` et `data/options_history.csv` s'enrichissent à chaque passage ; aucune variable rare n'est utilisée avant 300 lignes renseignées.
+
+## v1.4.0 — couche Direction
+Fichiers existants modifiés (minimum) : `esf/pipeline.py` (appel isolé en try/except avant l'écriture), `esf/publish.py`
+(paramètre `extra`, écrit `direction.json`), `esf/__main__.py` (sous-commande `direction`), `esf/config.py` (version),
+`.github/workflows/forecast.yml` (ajoute le journal, les modèles et l'import au commit), `site/assets/app.js`,
+`site/index.html`, `site/assets/style.css`, `site/assets/lib.js` (tradeResult, checkRules, toCsv), `.gitignore`.
+Points d'interprétation : modèle 4 jamais retenu (il ne peut pas battre sa propre référence) ; POC = seau de prix le plus
+volumineux, VPOC = prix de la barre 5 min la plus volumineuse ; modèle 3 : signes a priori fixes + Platt ; critères évalués sur
+l'historique hors-échantillon (validation purgée avec embargo) puis sur les créneaux archivés avant leur déroulement.
+Non testé : réseau, vraies données (aucun import CSV réel essayé), GitHub Pages, exécution du workflow.

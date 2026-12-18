@@ -8,3 +8,4 @@ venv/
 # Journal du mode démo : jamais versionné (le vrai journal data/forecast_log.csv l'est)
 data/forecast_log_demo.csv
 .DS_Store
+data/direction_log_demo.csv

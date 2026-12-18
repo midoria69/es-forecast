@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 
 TZ = "Europe/Paris"
-MODEL_VERSION = "1.3.0"
+MODEL_VERSION = "1.4.0"
 SCHEMA_VERSION = 2   # version des fichiers JSON publiés ; le site la vérifie (site/assets/lib.js)
 
 DISCLAIMER = (

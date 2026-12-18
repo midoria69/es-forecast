@@ -53,4 +53,19 @@ t('bandPosition', () => {
   assert.strictEqual(L.bandPosition(-11, -10, 10), 'au-dessous');
   assert.strictEqual(L.bandPosition(null, -10, 10), null);
 });
+t('tradeResult : même formule que le Python (coût 0,75 pt, 50 $ le point)', () => {
+  const r = L.tradeResult({ side: 'buy', entry: 6000, exit: 6003, contracts: 1 });
+  assert.strictEqual(r.netPts, 2.25); assert.strictEqual(r.netUsd, 112.5); assert.strictEqual(r.success, true);
+  const s = L.tradeResult({ side: 'sell', entry: 6000, exit: 6000.5, contracts: 1 });
+  assert.strictEqual(s.netPts, -1.25); assert.strictEqual(s.success, false);
+  assert.strictEqual(L.tradeResult({ side: 'buy', entry: 'x', exit: 1 }), null);
+});
+t('checkRules signale créneau, jour et perte', () => {
+  const m = L.checkRules([{ date: 'd', window: 'EU', contracts: 1, netUsd: -700 }, { date: 'd', window: 'EU', contracts: 1, netUsd: -400 },
+    { date: 'd', window: 'US', contracts: 1, netUsd: 0 }]).join(' | ');
+  assert.ok(m.includes('par créneau') && m.includes('par jour') && m.includes('limite'));
+});
+t('toCsv protège virgules et guillemets', () => {
+  assert.strictEqual(L.toCsv(['a', 'b'], [{ a: 'x,y', b: 'dit "ok"' }]), 'a,b\n"x,y","dit ""ok"""\n');
+});
 console.log(`\n${n} tests réussis`);

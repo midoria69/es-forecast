@@ -31,7 +31,31 @@ def main(argv=None) -> int:
                    help="injecte un signal connu pour vérifier la détection (0 = aucun)")
     d.add_argument("--end", default=None, help="dernier jour des données synthétiques (AAAA-MM-JJ)")
 
+    g = sub.add_parser("direction", help="outils de la couche Direction : import CSV, retour arrière")
+    gs = g.add_subparsers(dest="dcmd", required=True)
+    gi = gs.add_parser("import", help="importer des barres ES (CSV) et contrôler leur qualité")
+    gi.add_argument("csv")
+    gi.add_argument("--tz", default="UTC", help="fuseau des heures si le CSV n'en indique pas (défaut UTC)")
+    gr = gs.add_parser("rollback", help="restaurer la version précédente des modèles de direction")
+    gr.add_argument("--models", default="data/direction_models")
+    gr.add_argument("--state", default="data/model_state.json")
+
     a = ap.parse_args(argv)
+    if a.cmd == "direction":
+        from .direction import importer, state
+        if a.dcmd == "import":
+            try:
+                rep = importer.import_csv(a.csv, tz=a.tz)
+            except (OSError, ValueError) as e:
+                print(f"Erreur d'import : {e}", file=sys.stderr)
+                return 2
+            print(f"{rep['bars']} barres 5 min ({rep['start']} -> {rep['end']}).")
+            for w in rep["warnings"]:
+                print("  attention :", w)
+            print("Rapport : data/imported/report.json")
+            return 0
+        print(state.rollback(a.models, a.state))
+        return 0
     try:
         if a.cmd == "demo":
             run(source="synthetic", out_dir=a.out, log_path=a.log, price=a.price, seed=a.seed,

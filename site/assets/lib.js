@@ -90,5 +90,39 @@
     return realized > q90 ? 'au-dessus' : realized < q10 ? 'au-dessous' : 'dans';
   }
 
-  return { SCHEMA_VERSION, GLOSSARY, glossarize, checkFile, budgetStatus, bandPosition };
+  /* Résultat d'un trade de l'utilisateur. MÊME formule que esf/direction/trades.py (result) :
+     brut = ±(sortie − entrée) en points, net = brut − coût (par contrat), dollars = net × 50 × contrats, réussi si net > 0. */
+  function tradeResult(t, cfg) {
+    const c = Object.assign({ costPts: 0.75, pointValue: 50 }, cfg || {});
+    const side = String(t.side).toLowerCase();
+    const s = side === 'buy' || side === 'achat' || side === 'long' ? 1 : -1;
+    const entry = Number(t.entry), exit = Number(t.exit), n = Number(t.contracts == null ? 1 : t.contracts);
+    if (![entry, exit, n].every(Number.isFinite) || n < 1) return null;
+    const gross = s * (exit - entry), net = gross - c.costPts;
+    return { grossPts: gross, netPts: net, netUsd: net * c.pointValue * n, success: net > 0 };
+  }
+
+  /* Règles de risque sur [{date, window, contracts, netUsd}] : retourne les messages d'avertissement. */
+  function checkRules(trades, cfg) {
+    const c = Object.assign({ maxWindow: 1, maxDay: 2, maxLossDay: 1000 }, cfg || {});
+    const byW = {}, byD = {}, loss = {}, out = [];
+    for (const t of trades) {
+      const n = Number(t.contracts == null ? 1 : t.contracts), kw = t.date + ' ' + t.window;
+      byW[kw] = (byW[kw] || 0) + n;
+      byD[t.date] = (byD[t.date] || 0) + n;
+      loss[t.date] = (loss[t.date] || 0) + (Number(t.netUsd) || 0);
+    }
+    for (const k of Object.keys(byW)) if (byW[k] > c.maxWindow) out.push(`${k} : ${byW[k]} contrats (maximum ${c.maxWindow} par créneau)`);
+    for (const k of Object.keys(byD)) if (byD[k] > c.maxDay) out.push(`${k} : ${byD[k]} contrats (maximum ${c.maxDay} par jour)`);
+    for (const k of Object.keys(loss)) if (loss[k] < -c.maxLossDay) out.push(`${k} : perte de ${Math.round(-loss[k])} $ (limite ${c.maxLossDay} $ par jour)`);
+    return out;
+  }
+
+  /* CSV : une valeur contenant virgule, point-virgule, guillemet ou saut de ligne est entourée de guillemets. */
+  function toCsv(cols, rows) {
+    const q = (v) => { const t = v == null ? '' : String(v); return /[",;\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    return [cols.join(',')].concat(rows.map((r) => cols.map((c) => q(r[c])).join(','))).join('\n') + '\n';
+  }
+
+  return { SCHEMA_VERSION, GLOSSARY, glossarize, checkFile, budgetStatus, bandPosition, tradeResult, checkRules, toCsv };
 });

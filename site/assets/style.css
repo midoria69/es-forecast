@@ -393,3 +393,30 @@ abbr.gl.edge:hover::after, abbr.gl.edge:focus::after { left: auto; right: 0; }
 .track-chart .band { fill: var(--line); }
 .track-chart .dot-in { fill: var(--up); stroke: var(--surface); stroke-width: 2; }
 .track-chart .dot-out { fill: var(--down); stroke: var(--surface); stroke-width: 2; }
+
+/* ------------------------------------------------------------------ direction */
+.dir h3 { font-size: 18px; margin: 0; }
+.dir-block { margin-top: 38px; }
+.dir-warn { margin-bottom: 18px; }
+.dir-card .card-sub { max-width: none; }
+.dir-verdict { border: 1px solid var(--line); border-left: 4px solid var(--up); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; display: grid; gap: 2px; }
+.dir-verdict.none { border-left-color: var(--muted); }
+.dir-verdict b { font-size: 17px; }
+.dir-verdict span { font-size: 13.5px; color: var(--muted); }
+.dir td small, .dir .dir-small { display: block; color: var(--muted); font-size: 12.5px; }
+.dir .pbar { height: 5px; background: var(--grid); border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.dir .pbar i { display: block; height: 100%; background: var(--up); }
+.dir-ok { color: var(--good); font-weight: 600; }
+.dir-no { color: var(--crit); }
+.dir-v { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dir-sub td { padding-top: 0; }
+.dir details summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 4px 0; }
+.dir-grid { display: grid; gap: 10px 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; margin-bottom: 12px; }
+.dir-f { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.dir-f input, .dir-f select { font: inherit; font-size: 15px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; }
+.dir-list ul { list-style: none; padding: 0; margin: 0 0 12px; font-size: 14px; }
+.dir-list li { padding: 6px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.btn-s { padding: 2px 8px; font-size: 12px; }
+.dir-msg { min-height: 1.4em; font-size: 14px; color: var(--ink-2); }
+.dir-how ol { margin: 8px 0; padding-left: 20px; font-size: 14.5px; }
+.dir-how li { margin-bottom: 6px; }

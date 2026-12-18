@@ -73,6 +73,7 @@
 
   /* ------------------------------------------------------------------ données */
   const REQUIRED = { latest: ['windows'], performance: ['metrics', 'gates'], history: ['rows'], market: [] };
+  const OPTIONAL = ['direction'];   // fichiers facultatifs (v1.4.0) : absents, le reste du site fonctionne
   /* Chaque fichier est contrôlé seul : un fichier absent ou illisible n'empêche pas d'afficher les autres.
      Seul latest.json est indispensable ; pour les autres, la section concernée affiche un message clair. */
   function assemble(raw) {
@@ -83,6 +84,11 @@
       data[n] = err ? (n === 'market' ? {} : null) : raw[n];
     }
     if (problems.latest) throw new Error(problems.latest);
+    for (const n of OPTIONAL) {
+      const err = raw[n] === undefined ? null : Lib.checkFile(n, raw[n], { required: [] });
+      if (err) problems[n] = err;
+      data[n] = err ? null : (raw[n] === undefined ? null : raw[n]);
+    }
     data.problems = problems;
     return data;
   }
@@ -90,7 +96,7 @@
   async function loadAll() {
     if (location.protocol === 'file:' && window.ESF) return assemble({ ...window.ESF }); // page ouverte depuis un dossier
     const raw = {};
-    await Promise.all(Object.keys(REQUIRED).map(async (n) => {
+    await Promise.all(Object.keys(REQUIRED).concat(OPTIONAL).map(async (n) => {
       try {
         const r = await fetch(`data/${n}.json?t=${Date.now()}`, { cache: 'no-store' });
         if (r.ok) raw[n] = await r.json();
@@ -942,6 +948,14 @@
     });
   }
 
+  function directionSection(d) {
+    if (!d) {
+      return h('section', { id: 'direction' }, h('div', { class: 'sec-head' }, h('h2', null, 'Direction : plus haut ou plus bas ?')),
+        h('div', { class: 'section-error', role: 'status' }, 'direction.json est absent : le prochain calcul le publiera. Direction : « Pas de signal ».'));
+    }
+    return window.ESFDirection.build(h, d, { Lib });
+  }
+
   function render(data) {
     state.data = data;
     const { latest, performance, history } = data;
@@ -966,6 +980,8 @@
       safe('fiabilite', 'Peut-on s’y fier ?', () => reliability(performance), [['performance.json', performance]]),
       h('hr', { class: 'rule' }),
       safe('amelioration', 'Amélioration continue', () => improvement(performance), [['performance.json', performance]]),
+      h('hr', { class: 'rule' }),
+      safe('direction', 'Direction', () => directionSection(data.direction), []),
       h('hr', { class: 'rule' }),
       safe('suivi', 'Suivi des prévisions publiées', () => tracking(history, latest)),
       h('hr', { class: 'rule' }),
@@ -1028,7 +1044,7 @@
       return;
     }
     setInterval(tickCountdowns, 30000);
-    setInterval(async () => { try { render(await loadAll()); } catch (e) { /* on garde l'affichage actuel */ } }, REFRESH_MS);
+    setInterval(async () => { if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.dir-form')) return; try { render(await loadAll()); } catch (e) { /* on garde l'affichage actuel */ } }, REFRESH_MS);
   }
   start();
 })();

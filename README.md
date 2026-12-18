@@ -162,3 +162,45 @@ Non possible gratuitement : un vrai carnet d'ordres du future ES. Les données d
 - **Stop et objectif (point 4)** : `esf/passage.py` simule le créneau (mouvement brownien, volatilité tirée de l'amplitude, dérive tirée de la probabilité seulement si la direction est validée) et donne la probabilité de toucher l'objectif avant le stop, l'espérance nette, et le stop d'espérance maximale. Pas de trade si l'espérance est négative. Un coefficient de volatilité est appris sur les probabilités de toucher un niveau (connues exactement avec les hauts et bas).
 - **Amélioration continue** : `esf/champion.py`. Les états sont dans `data/model_state.json` (`range_engine`, `excursion`). Un contrôle compare l'erreur réelle des prévisions publiées à celle du test : au-delà de 1,5 fois, repli sur le VIX calibré.
 - Rien de cela ne crée un avantage directionnel : la direction reste proche de 50 % et « Pas de signal » s'affiche tant que les critères ne sont pas validés.
+
+## Direction (v1.4.0)
+
+Couche `esf/direction/` : pour chaque créneau, quatre modèles estiment la probabilité que le prix de sortie
+(10h00 Paris pour 08h-10h, 16h00 pour 14h-16h) soit **strictement** plus haut que le prix de référence
+(égalité exclue). Rien n'est affiché comme signal tant que les critères ci-dessous ne sont pas franchis.
+
+| Modèle | Principe |
+|---|---|
+| 1 | régression logistique L2 + calibration de Platt (rendements 1/3/6 barres, écart à la clôture, VIX, pente, macro) |
+| 2 | gradient boosting (scikit-learn `HistGradientBoostingClassifier` ; LightGBM/XGBoost non requis), profondeur 3, arrêt précoce |
+| 3 | score momentum / écart à la moyenne / clôture / POC / VPOC de la séance précédente, calibré (Platt) ; « données insuffisantes » sans 5 min |
+| 4 | taux de base bayésien Beta(1,1) par créneau : la référence naïve (jamais « retenue ») |
+
+**Critères figés** (`esf/direction/config.py`, à ne jamais ajuster après avoir vu un résultat) : AUC > 0,53 avec borne
+basse du bootstrap > 0,50 ; calibration à 5 points près ; Brier meilleur que le modèle 4 ; gain net de coûts positif avec
+t > 2 ; au moins 100 créneaux. Vote à la majorité des modèles retenus ; aucun retenu ou égalité → « Pas de signal ».
+
+**Prix de référence.** Historique : dernière cotation avant le créneau (la clôture de la barre 1 h qui se termine à t0 est la
+dernière cotation 5 min). Usage réel : prix saisi sur le site (`data/user_ref_prices.csv`, source « saisi »).
+
+**Import de barres 5 min** (pour le modèle 3, car Yahoo ne donne que 60 jours) :
+`python -m esf direction import export.csv --tz UTC` — colonnes `timestamp,open,high,low,close,volume` (prix en points,
+barres 1 ou 5 min, heure de début de barre). Contrôles : doublons, valeurs invalides, trous, sauts > 1,5 % (roulement de
+contrat, signalés mais non ajustés). Résultat : `data/imported/es_5m.csv.gz` + `report.json`.
+
+**Apprentissage.** Journal `data/direction_log.csv` (une ligne par créneau, écrite avant le créneau, jamais réécrite
+ensuite). Réentraînement seulement au-delà de 300 créneaux, puis tous les 50 nouveaux ; état dans
+`data/model_state.json` (clé `direction`), version précédente conservée dans `data/direction_models/previous` ;
+retour arrière : `python -m esf direction rollback`.
+
+**Journal de trades.** Formulaire du site → export CSV (`user_trades.csv`) à déposer dans `data/` sur GitHub. Réussite d'un
+trade = gain net après 0,75 pt de coûts > 0, comptée séparément de la justesse des modèles.
+
+### Vérifier
+```
+python -m pytest tests/test_direction.py -q      # 16 tests attendus, sans réseau
+node tests/js/test_lib.js                        # 11 tests attendus
+python -m esf demo                               # puis ouvrir site/index.html, section « Direction »
+python -m http.server -d site 8000               # http://localhost:8000/#direction
+```
+Sur les données de démonstration (sans signal), on doit voir « Pas de signal » et des modèles « non retenus ».

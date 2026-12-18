@@ -315,7 +315,18 @@ def run(source: str = "synthetic", out_dir: str = "site/data", log_path: str = "
         "options": opt, "term": _term_block(bundle), "events": events_next,
         "health": bundle.health,
     }
-    paths = write_outputs(out_dir, latest, performance, history, market)
+    # --- couche Direction (v1.4.0) : isolée, une panne n'affecte pas les autres sorties
+    try:
+        from .direction import run as dir_run
+        dpaths = dir_run.paths_for(log_path, state_path if not tier and source == "live" else None)
+        direction = dir_run.compute(
+            bundle, ds, now,
+            [{"id": f["id"], "t0": f["start"], "ref": f["price_ref"], "ref_source": ref["source"]} for f in forecasts],
+            dpaths, MODEL_VERSION, is_demo=(source == "synthetic"))
+    except Exception as e:  # noqa: BLE001 - l'échec est publié, jamais masqué
+        direction = {"error": f"{type(e).__name__}: {e}"[:300], "generated_at": generated.isoformat()}
+        _say(f"      Direction : ÉCHEC ({direction['error']})", verbose)
+    paths = write_outputs(out_dir, latest, performance, history, market, extra={"direction": direction})
     _say(f"Terminé en {time.time() - t_start:.1f} s -> {out_dir}", verbose)
     _ = now_given
     return {"paths": paths, "latest": latest, "performance": performance,
