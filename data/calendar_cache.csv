@@ -8,10 +8,10 @@ time,name,impact,source
 2027-01-05 16:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-05 16:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
 2027-01-05 16:00:00+01:00,ISM Manufacturing PMI,high,yahoo
-2027-01-06 01:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
-2027-01-06 01:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-06 01:00:00+01:00,ISM Manufacturing PMI,high,yahoo
 2027-01-06 01:00:00+01:00,ISM Manuf Employment Idx,high,yahoo
+2027-01-06 01:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
+2027-01-06 01:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-06 14:15:00+01:00,ADP National Employment,high,yahoo
 2027-01-07 14:30:00+01:00,International Trade $,low,yahoo
 2027-01-07 16:00:00+01:00,Factory Orders MM,low,yahoo
