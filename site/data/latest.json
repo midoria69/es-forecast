@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-18T18:44:27.196956+01:00",
+  "generated_at": "2026-12-18T18:54:39.869691+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.4.0",
@@ -16,17 +16,17 @@
     "excursions": "core"
   },
   "data_through": "2026-12-18T18:00:00+01:00",
-  "data_age_hours": 0.735445,
+  "data_age_hours": 0.906708,
   "stale": false,
   "market_closed": false,
-  "price_ref": 7376.0,
+  "price_ref": 7361.0,
   "ref": {
-    "price": 7376.0,
-    "time": "2026-12-18T18:35:00+01:00",
+    "price": 7361.0,
+    "time": "2026-12-18T18:45:00+01:00",
     "source": "dernière barre 5 min",
-    "age_min": 9.126686,
+    "age_min": 9.402503,
     "bar_price": 7372.5,
-    "gap_pts": 3.5,
+    "gap_pts": -11.5,
     "fresh": true
   },
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
@@ -55,21 +55,21 @@
       "label": "08h-10h",
       "start": "2026-12-21T08:00:00+01:00",
       "end": "2026-12-21T10:00:00+01:00",
-      "price_ref": 7376.0,
+      "price_ref": 7361.0,
       "p_up": 0.572,
       "p_down": 0.428,
       "p_up_model": 0.507194,
       "p_up_is_model": false,
       "base_rate_up": 0.572,
-      "median_target": 7377.211618,
-      "low80": 7347.136136,
-      "high80": 7405.002303,
-      "expected_range_pts": 30.066438,
+      "median_target": 7362.209154,
+      "low80": 7332.194834,
+      "high80": 7389.943323,
+      "expected_range_pts": 30.005294,
       "excursions": {
-        "up50": 11.985353,
-        "up80": 25.5722,
-        "dn50": 9.901419,
-        "dn80": 18.069108,
+        "up50": 11.960979,
+        "up80": 25.520196,
+        "dn50": 9.881283,
+        "dn80": 18.032362,
         "source": "modèle"
       },
       "range_engine": "blend",
@@ -83,9 +83,9 @@
         "poc": 7228.528125,
         "vah": 7414.184375,
         "val": 7005.740625,
-        "gex_flip": 7331.615611,
-        "gex_call_wall": 8061.0,
-        "gex_put_wall": 7061.0
+        "gex_flip": 7325.646167,
+        "gex_call_wall": 8056.1299,
+        "gex_put_wall": 7056.1299
       },
       "plan": {
         "action": "NO_TRADE",
@@ -98,43 +98,43 @@
         "reward_usd": 900.0,
         "cost_usd": 37.5,
         "breakeven_win_rate": 0.361111,
-        "tp_vs_band": 0.62064,
+        "tp_vs_band": 0.621905,
         "passage": {
           "stop": 9.0,
           "tp": 18.0,
-          "p_tp": 0.284167,
-          "p_sl": 0.609167,
-          "p_time": 0.106667,
-          "ev_pts": -0.6322,
+          "p_tp": 0.283667,
+          "p_sl": 0.608833,
+          "p_time": 0.1075,
+          "ev_pts": -0.631139,
           "side": "long",
-          "sigma_pts": 18.367655,
+          "sigma_pts": 18.330302,
           "drift_pts": 0.0,
-          "ev_usd": -31.609988,
+          "ev_usd": -31.556926,
           "drift_used": false,
           "optimised": false,
           "n_paths": 6000
         },
         "template": {
           "long": {
-            "stop": 7367.0,
-            "tp": 7394.0
+            "stop": 7352.0,
+            "tp": 7379.0
           },
           "short": {
-            "stop": 7385.0,
-            "tp": 7358.0
+            "stop": 7370.0,
+            "tp": 7343.0
           }
         },
-        "entry": 7376.0
+        "entry": 7361.0
       },
       "events": [],
       "context": {
         "vix": 20.379999,
-        "vix_move_pts": 27.33595,
+        "vix_move_pts": 27.280359,
         "vix1d": 23.120001,
-        "vix1d_move_pts": 31.011149,
-        "implied_move_pts": 23.1,
+        "vix1d_move_pts": 30.948084,
+        "implied_move_pts": 24.8,
         "implied_move_days": 0.5,
-        "realized_vol_pts": 26.250159,
+        "realized_vol_pts": 26.196776,
         "macro_in_window": false,
         "macro_today": false,
         "macro_hi_today": false,
@@ -149,21 +149,21 @@
       "label": "14h-16h",
       "start": "2026-12-21T14:00:00+01:00",
       "end": "2026-12-21T16:00:00+01:00",
-      "price_ref": 7376.0,
+      "price_ref": 7361.0,
       "p_up": 0.536,
       "p_down": 0.464,
       "p_up_model": 0.502798,
       "p_up_is_model": false,
       "base_rate_up": 0.536,
-      "median_target": 7377.078072,
-      "low80": 7333.389433,
-      "high80": 7420.95932,
-      "expected_range_pts": 57.49553,
+      "median_target": 7362.075879,
+      "low80": 7318.476087,
+      "high80": 7405.86789,
+      "expected_range_pts": 57.378606,
       "excursions": {
-        "up50": 17.264769,
-        "up80": 35.134694,
-        "dn50": 15.567004,
-        "dn80": 38.839678,
+        "up50": 17.229659,
+        "up80": 35.063244,
+        "dn50": 15.535347,
+        "dn80": 38.760693,
         "source": "modèle"
       },
       "range_engine": "blend",
@@ -177,9 +177,9 @@
         "poc": 7228.528125,
         "vah": 7414.184375,
         "val": 7005.740625,
-        "gex_flip": 7331.615611,
-        "gex_call_wall": 8061.0,
-        "gex_put_wall": 7061.0
+        "gex_flip": 7325.646167,
+        "gex_call_wall": 8056.1299,
+        "gex_put_wall": 7056.1299
       },
       "plan": {
         "action": "NO_TRADE",
@@ -192,43 +192,43 @@
         "reward_usd": 925.0,
         "cost_usd": 37.5,
         "breakeven_win_rate": 0.36036,
-        "tp_vs_band": 0.411483,
+        "tp_vs_band": 0.412322,
         "passage": {
           "stop": 9.25,
           "tp": 18.5,
-          "p_tp": 0.339167,
-          "p_sl": 0.66,
-          "p_time": 0.000833,
-          "ev_pts": -0.576083,
+          "p_tp": 0.3335,
+          "p_sl": 0.666333,
+          "p_time": 0.000167,
+          "ev_pts": -0.744134,
           "side": "long",
-          "sigma_pts": 35.124149,
+          "sigma_pts": 35.05272,
           "drift_pts": 0.0,
-          "ev_usd": -28.804171,
+          "ev_usd": -37.206703,
           "drift_used": false,
           "optimised": false,
           "n_paths": 6000
         },
         "template": {
           "long": {
-            "stop": 7366.75,
-            "tp": 7394.5
+            "stop": 7351.75,
+            "tp": 7379.5
           },
           "short": {
-            "stop": 7385.25,
-            "tp": 7357.5
+            "stop": 7370.25,
+            "tp": 7342.5
           }
         },
-        "entry": 7376.0
+        "entry": 7361.0
       },
       "events": [],
       "context": {
         "vix": 20.379999,
-        "vix_move_pts": 27.33595,
+        "vix_move_pts": 27.280359,
         "vix1d": 23.120001,
-        "vix1d_move_pts": 31.011149,
-        "implied_move_pts": 23.1,
+        "vix1d_move_pts": 30.948084,
+        "implied_move_pts": 24.8,
         "implied_move_days": 0.5,
-        "realized_vol_pts": 26.250159,
+        "realized_vol_pts": 26.196776,
         "macro_in_window": false,
         "macro_today": false,
         "macro_hi_today": false,

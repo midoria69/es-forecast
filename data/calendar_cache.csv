@@ -8,20 +8,20 @@ time,name,impact,source
 2027-01-05 16:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-05 16:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
 2027-01-05 16:00:00+01:00,ISM Manufacturing PMI,high,yahoo
-2027-01-06 01:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
-2027-01-06 01:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-06 01:00:00+01:00,ISM Manufacturing PMI,high,yahoo
 2027-01-06 01:00:00+01:00,ISM Manuf Employment Idx,high,yahoo
+2027-01-06 01:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
+2027-01-06 01:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-06 14:15:00+01:00,ADP National Employment,high,yahoo
 2027-01-07 14:30:00+01:00,International Trade $,low,yahoo
-2027-01-07 16:00:00+01:00,ISM N-Mfg Price Paid Idx,high,yahoo
+2027-01-07 16:00:00+01:00,Nondef Cap Ex-Air R MM,low,yahoo
 2027-01-07 16:00:00+01:00,Durables Ex-Transpt R MM,medium,yahoo
 2027-01-07 16:00:00+01:00,"Durable Goods, R MM",medium,yahoo
-2027-01-07 16:00:00+01:00,ISM N-Mfg New Orders Idx,high,yahoo
 2027-01-07 16:00:00+01:00,Factory Ex-Transp MM,low,yahoo
 2027-01-07 16:00:00+01:00,ISM N-Mfg Employment Idx,high,yahoo
-2027-01-07 16:00:00+01:00,Nondef Cap Ex-Air R MM,low,yahoo
-2027-01-07 16:00:00+01:00,"Durables Ex-Def, R MM",medium,yahoo
-2027-01-07 16:00:00+01:00,ISM N-Mfg PMI,high,yahoo
 2027-01-07 16:00:00+01:00,ISM N-Mfg Bus Act,high,yahoo
+2027-01-07 16:00:00+01:00,ISM N-Mfg Price Paid Idx,high,yahoo
+2027-01-07 16:00:00+01:00,"Durables Ex-Def, R MM",medium,yahoo
+2027-01-07 16:00:00+01:00,ISM N-Mfg New Orders Idx,high,yahoo
+2027-01-07 16:00:00+01:00,ISM N-Mfg PMI,high,yahoo
 2027-01-07 16:00:00+01:00,Factory Orders MM,low,yahoo
