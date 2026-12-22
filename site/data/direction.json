@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T13:37:57.065821+01:00",
+  "generated_at": "2026-12-22T13:59:44.405219+01:00",
   "model_version": "1.4.0",
   "is_demo": false,
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
@@ -33,7 +33,7 @@
       "n_history_oos": 697,
       "n_live": 4
     },
-    "n_bars_5m": 14768,
+    "n_bars_5m": 14772,
     "n_m3_rows": 103,
     "retrain": "4 nouveaux créneaux depuis le dernier entraînement (seuil 50)",
     "retained": [],
@@ -51,12 +51,17 @@
       "label": "14h-16h",
       "start": "2026-12-22T14:00:00+01:00",
       "exit_hour_paris": 16,
-      "ref_price": 7388.75,
+      "ref_price": 7380.0,
       "ref_source": "dernière barre 5 min",
-      "volume_profile": null,
+      "volume_profile": {
+        "poc": 7416.625,
+        "vpoc": 7416.5,
+        "date": "2026-12-21",
+        "coverage": 1.0
+      },
       "models": {
         "m1": {
-          "p_up": 0.507351,
+          "p_up": 0.509374,
           "decision": 1,
           "retained": false,
           "status": "ok",
@@ -70,11 +75,11 @@
           "reason": ""
         },
         "m3": {
-          "p_up": null,
-          "decision": null,
+          "p_up": 0.586452,
+          "decision": 1,
           "retained": false,
-          "status": "données insuffisantes",
-          "reason": "barres de 5 minutes trop anciennes avant le créneau"
+          "status": "ok",
+          "reason": ""
         },
         "m4": {
           "p_up": 0.517949,
@@ -98,12 +103,12 @@
       "label": "08h-10h",
       "start": "2026-12-23T08:00:00+01:00",
       "exit_hour_paris": 10,
-      "ref_price": 7388.75,
+      "ref_price": 7380.0,
       "ref_source": "dernière barre 5 min",
       "volume_profile": null,
       "models": {
         "m1": {
-          "p_up": 0.538375,
+          "p_up": 0.540387,
           "decision": 1,
           "retained": false,
           "status": "ok",
@@ -425,10 +430,10 @@
         "date": "2026-12-23",
         "window": "EU",
         "t0": "2026-12-23T08:00:00+01:00",
-        "ref_price": 7388.75,
+        "ref_price": 7380.0,
         "ref_source": "dernière barre 5 min",
         "model_version": "1.4.0",
-        "p_m1": 0.538375,
+        "p_m1": 0.540387,
         "p_m2": 0.567265,
         "p_m3": null,
         "p_m4": 0.558419,
@@ -459,16 +464,16 @@
         "date": "2026-12-22",
         "window": "US",
         "t0": "2026-12-22T14:00:00+01:00",
-        "ref_price": 7388.75,
+        "ref_price": 7380.0,
         "ref_source": "dernière barre 5 min",
         "model_version": "1.4.0",
-        "p_m1": 0.507351,
+        "p_m1": 0.509374,
         "p_m2": 0.567265,
-        "p_m3": null,
+        "p_m3": 0.586452,
         "p_m4": 0.517949,
         "d_m1": 1,
         "d_m2": 1,
-        "d_m3": null,
+        "d_m3": 1.0,
         "d_m4": 1,
         "retained": "",
         "vote": "Pas de signal",
