@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-24T20:15:57.837138+01:00",
+  "generated_at": "2026-12-24T21:39:24.487882+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.4.0",
@@ -16,18 +16,18 @@
     "excursions": "core"
   },
   "data_through": "2026-12-24T19:30:00+01:00",
-  "data_age_hours": 0.760697,
+  "data_age_hours": 2.15348,
   "stale": false,
   "market_closed": false,
   "price_ref": 7496.5,
   "ref": {
     "price": 7496.5,
-    "time": "2026-12-24T19:00:00+01:00",
-    "source": "dernière barre 5 min",
-    "age_min": 75.641847,
+    "time": "2026-12-24T19:30:00+01:00",
+    "source": "dernière barre 1 h",
+    "age_min": 129.208771,
     "bar_price": 7496.5,
     "gap_pts": 0.0,
-    "fresh": true
+    "fresh": false
   },
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
   "risk": {
@@ -83,7 +83,7 @@
         "poc": 7403.944792,
         "vah": 7417.863542,
         "val": 7000.301042,
-        "gex_flip": 7428.595782,
+        "gex_flip": 7428.573768,
         "gex_call_wall": 8065.5698,
         "gex_put_wall": 7065.5698
       },
@@ -177,7 +177,7 @@
         "poc": 7403.944792,
         "vah": 7417.863542,
         "val": 7000.301042,
-        "gex_flip": 7428.595782,
+        "gex_flip": 7428.573768,
         "gex_call_wall": 8065.5698,
         "gex_put_wall": 7065.5698
       },
