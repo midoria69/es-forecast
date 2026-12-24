@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:41:13.333169+01:00",
+  "generated_at": "2026-12-24T13:23:21.270430+01:00",
   "source": "live",
   "n_samples": 1178,
   "features": [
@@ -24,58 +24,58 @@
   ],
   "metrics": {
     "n": 707,
-    "auc": 0.482802,
-    "brier": 0.250631,
+    "auc": 0.482352,
+    "brier": 0.250641,
     "brier_naive": 0.248595,
     "acc": 0.536068,
     "acc_always_up": 0.537482,
     "acc_persistence": 0.500707,
     "coverage_10_90": 0.807638,
-    "mae_range_bp": 12.283561,
-    "mae_range_vix_bp": 22.906493,
-    "mae_range_vix1d_bp": 17.952418,
+    "mae_range_bp": 12.275228,
+    "mae_range_vix_bp": 22.903291,
+    "mae_range_vix1d_bp": 17.930136,
     "mae_range_ewma_bp": 17.908341,
     "mae_range_mean_bp": 20.644475,
-    "mean_width_bp": 65.53771,
-    "brier_skill": -0.008191,
+    "mean_width_bp": 65.53589,
+    "brier_skill": -0.008231,
     "auc_ci_low": 0.443747,
-    "auc_ci_high": 0.52695,
+    "auc_ci_high": 0.526925,
     "by_window": {
       "EU": {
         "n": 353,
-        "auc": 0.431159,
-        "brier": 0.252261,
+        "auc": 0.430834,
+        "brier": 0.252271,
         "brier_naive": 0.247253,
         "acc": 0.543909,
         "acc_always_up": 0.552408,
         "acc_persistence": 0.492918,
         "coverage_10_90": 0.866856,
-        "mae_range_bp": 9.13628,
-        "mae_range_vix_bp": 27.802605,
-        "mae_range_vix1d_bp": 18.439428,
+        "mae_range_bp": 9.13027,
+        "mae_range_vix_bp": 27.802276,
+        "mae_range_vix1d_bp": 18.420451,
         "mae_range_ewma_bp": 13.586553,
         "mae_range_mean_bp": 12.372617,
-        "mean_width_bp": 53.614076,
-        "brier_skill": -0.020254,
+        "mean_width_bp": 53.613874,
+        "brier_skill": -0.020293,
         "auc_ci_low": 0.0,
         "auc_ci_high": 1.0
       },
       "US": {
         "n": 354,
-        "auc": 0.529698,
-        "brier": 0.249006,
+        "auc": 0.529154,
+        "brier": 0.249016,
         "brier_naive": 0.249489,
         "acc": 0.528249,
         "acc_always_up": 0.522599,
         "acc_persistence": 0.508475,
         "coverage_10_90": 0.748588,
-        "mae_range_bp": 15.421952,
-        "mae_range_vix_bp": 18.024211,
-        "mae_range_vix1d_bp": 17.466785,
+        "mae_range_bp": 15.411302,
+        "mae_range_vix_bp": 18.018144,
+        "mae_range_vix1d_bp": 17.441205,
         "mae_range_ewma_bp": 22.21792,
         "mae_range_mean_bp": 21.73669,
-        "mean_width_bp": 77.427661,
-        "brier_skill": 0.001937,
+        "mean_width_bp": 77.424228,
+        "brier_skill": 0.001897,
         "auc_ci_low": 0.0,
         "auc_ci_high": 1.0
       }
@@ -87,12 +87,12 @@
         "n": 142
       },
       {
-        "p_mean": 0.531691,
+        "p_mean": 0.531699,
         "freq_up": 0.496454,
         "n": 141
       },
       {
-        "p_mean": 0.539724,
+        "p_mean": 0.539717,
         "freq_up": 0.567376,
         "n": 141
       },
@@ -117,8 +117,8 @@
       "id": "vol",
       "phase": 1,
       "label": "Erreur d'amplitude inférieure au benchmark VIX",
-      "value": 12.283561,
-      "threshold": 22.906493,
+      "value": 12.275228,
+      "threshold": 22.903291,
       "unit": "bp",
       "passed": true
     },
@@ -126,7 +126,7 @@
       "id": "auc",
       "phase": 2,
       "label": "AUC de la direction supérieure à 0.53",
-      "value": 0.482802,
+      "value": 0.482352,
       "threshold": 0.53,
       "unit": "",
       "passed": false
@@ -153,7 +153,7 @@
       "id": "brier",
       "phase": 2,
       "label": "Score de Brier meilleur que la prévision naïve",
-      "value": 0.250631,
+      "value": 0.250641,
       "threshold": 0.248595,
       "unit": "",
       "passed": false
@@ -1266,12 +1266,12 @@
     "n_trades": 537,
     "win_rate": 0.340782,
     "breakeven_win_rate": 0.372841,
-    "mean_net_pts": -1.039478,
-    "total_usd": -27909.98148,
+    "mean_net_pts": -1.038081,
+    "total_usd": -27872.48148,
     "max_drawdown_usd": -28634.454305,
     "worst_day_usd": -1000.0,
-    "t_stat": -2.446961,
-    "profit_factor": 0.790002,
+    "t_stat": -2.443486,
+    "profit_factor": 0.790264,
     "exits": {
       "cible": 0.236499,
       "stop": 0.621974,
@@ -2349,11 +2349,11 @@
       },
       {
         "t": "2026-12-22T14:00:00+01:00",
-        "usd": -27872.48148
+        "usd": -27859.98148
       },
       {
         "t": "2026-12-23T14:00:00+01:00",
-        "usd": -27909.98148
+        "usd": -27872.48148
       }
     ]
   },
@@ -2375,9 +2375,9 @@
         "eligible": true,
         "active": true,
         "n_features": 18,
-        "brier": 0.250631,
-        "auc": 0.482802,
-        "mae_range_bp": 12.805168,
+        "brier": 0.250641,
+        "auc": 0.482352,
+        "mae_range_bp": 12.801674,
         "coverage": 0.807638,
         "verdict": null
       },
@@ -2389,11 +2389,11 @@
         "eligible": true,
         "active": false,
         "n_features": 49,
-        "brier": 0.251071,
-        "auc": 0.49188,
-        "mae_range_bp": 14.042034,
+        "brier": 0.251082,
+        "auc": 0.491558,
+        "mae_range_bp": 14.019758,
         "coverage": 0.82744,
-        "verdict": "pas d'amélioration nette (amplitude +9.7 %, Brier +0.0004)"
+        "verdict": "pas d'amélioration nette (amplitude +9.5 %, Brier +0.0004)"
       },
       {
         "tier": 3,
@@ -2507,14 +2507,14 @@
       },
       {
         "engine": "har",
-        "mae_bp": 12.57,
+        "mae_bp": 12.55,
         "active": false,
         "blocks_better_than_active": 1,
         "n_blocks": 5
       },
       {
         "engine": "ml",
-        "mae_bp": 12.81,
+        "mae_bp": 12.8,
         "active": false,
         "blocks_better_than_active": 0,
         "n_blocks": 5
@@ -2528,7 +2528,7 @@
       },
       {
         "engine": "vix",
-        "mae_bp": 17.73,
+        "mae_bp": 17.72,
         "active": false,
         "blocks_better_than_active": 0,
         "n_blocks": 5
@@ -2554,17 +2554,17 @@
       "n": 13,
       "message": "13 créneaux jugés sur 30 requis pour comparer au test."
     },
-    "vix_benchmark_bp": 22.906493,
-    "vix1d_benchmark_bp": 17.952418
+    "vix_benchmark_bp": 22.903291,
+    "vix1d_benchmark_bp": 17.930136
   },
   "excursion": {
     "active": "core",
     "why": "core reste le meilleur (6.0)",
     "use_model": true,
     "scores": {
-      "base": 6.546728,
-      "core": 5.952789,
-      "full": 5.95565
+      "base": 6.546301,
+      "core": 5.952008,
+      "full": 5.955307
     },
     "coverage": {
       "up_50": 0.499293,
@@ -2574,7 +2574,7 @@
     },
     "n": 707,
     "skill": {
-      "all": 0.090723
+      "all": 0.090783
     },
     "history": [
       {
