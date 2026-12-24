@@ -8,12 +8,13 @@ time,name,impact,source
 2027-01-05 16:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
 2027-01-05 16:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
 2027-01-05 16:00:00+01:00,ISM Manufacturing PMI,high,yahoo
-2027-01-06 01:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
-2027-01-06 01:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
 2027-01-06 01:00:00+01:00,ISM Manufacturing PMI,high,yahoo
 2027-01-06 01:00:00+01:00,ISM Manuf Employment Idx,high,yahoo
+2027-01-06 01:00:00+01:00,ISM Mfg Prices Paid,high,yahoo
+2027-01-06 01:00:00+01:00,ISM Manuf New Orders Idx,high,yahoo
 2027-01-06 14:15:00+01:00,ADP National Employment,high,yahoo
 2027-01-07 14:30:00+01:00,International Trade $,low,yahoo
+2027-01-07 16:00:00+01:00,ISM N-Mfg Bus Act,high,yahoo
 2027-01-07 16:00:00+01:00,Nondef Cap Ex-Air R MM,low,yahoo
 2027-01-07 16:00:00+01:00,Factory Ex-Transp MM,low,yahoo
 2027-01-07 16:00:00+01:00,ISM N-Mfg New Orders Idx,high,yahoo
@@ -23,32 +24,31 @@ time,name,impact,source
 2027-01-07 16:00:00+01:00,Factory Orders MM,low,yahoo
 2027-01-07 16:00:00+01:00,ISM N-Mfg Employment Idx,high,yahoo
 2027-01-07 16:00:00+01:00,Durables Ex-Transpt R MM,medium,yahoo
-2027-01-07 16:00:00+01:00,ISM N-Mfg Bus Act,high,yahoo
 2027-01-07 16:00:00+01:00,ISM N-Mfg PMI,high,yahoo
 2027-01-11 16:00:00+01:00,Employment Trends*,low,yahoo
 2027-01-12 12:00:00+01:00,NFIB Business Optimism Idx,high,yahoo
 2027-01-12 16:00:00+01:00,Existing Home Sales,low,yahoo
 2027-01-12 16:00:00+01:00,Exist. Home Sales % Chg,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Cotton Output 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Beef Output 2027,low,yahoo
-2027-01-12 18:00:00+01:00,Qtrly Grain Stocks-Corn*,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Wheat Output 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Pork Output 2027,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Soybean Output 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Wheat Endstocks 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,Qtrly Grain Stocks-Wheat*,low,yahoo
-2027-01-12 18:00:00+01:00,Qtrly Grain Stocks-Soy*,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Soybn Endstocks 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Cottn Endstocks 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Corn Endstocks 26/27,low,yahoo
-2027-01-12 18:00:00+01:00,WSD-Corn Output 26/27,low,yahoo
 2027-01-12 18:00:00+01:00,Fla Orange Output 26/27 *,low,yahoo
-2027-01-13 14:30:00+01:00,Real Weekly Earnings MM,low,yahoo
-2027-01-13 14:30:00+01:00,"Core CPI Index, SA*",high,yahoo
+2027-01-12 18:00:00+01:00,WSD-Corn Output 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Corn Endstocks 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Cottn Endstocks 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,Qtrly Grain Stocks-Soy*,low,yahoo
+2027-01-12 18:00:00+01:00,Qtrly Grain Stocks-Wheat*,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Soybn Endstocks 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Soybean Output 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Pork Output 2027,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Wheat Output 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,Qtrly Grain Stocks-Corn*,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Beef Output 2027,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Cotton Output 26/27,low,yahoo
+2027-01-12 18:00:00+01:00,WSD-Wheat Endstocks 26/27,low,yahoo
 2027-01-13 14:30:00+01:00,"CPI YY, NSA",high,yahoo
 2027-01-13 14:30:00+01:00,"Core CPI MM, SA",high,yahoo
-2027-01-13 14:30:00+01:00,"CPI MM, SA",high,yahoo
 2027-01-13 14:30:00+01:00,"Core CPI YY, NSA",high,yahoo
+2027-01-13 14:30:00+01:00,"CPI MM, SA",high,yahoo
+2027-01-13 14:30:00+01:00,"Core CPI Index, SA*",high,yahoo
 2027-01-13 14:30:00+01:00,"CPI Index, NSA",high,yahoo
+2027-01-13 14:30:00+01:00,Real Weekly Earnings MM,low,yahoo
 2027-01-13 17:00:00+01:00,Cleveland Fed CPI*,high,yahoo
 2027-01-13 20:00:00+01:00,"Federal Budget,$",low,yahoo
