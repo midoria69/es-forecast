@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T13:39:41.253311+01:00",
+  "generated_at": "2026-12-25T14:44:02.505941+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.4.0",
@@ -16,7 +16,7 @@
     "excursions": "core"
   },
   "data_through": "2026-12-24T19:30:00+01:00",
-  "data_age_hours": 18.157411,
+  "data_age_hours": 19.229455,
   "stale": true,
   "market_closed": false,
   "price_ref": 7496.75,
@@ -24,7 +24,7 @@
     "price": 7496.75,
     "time": "2026-12-24T19:30:00+01:00",
     "source": "dernière barre 1 h",
-    "age_min": 1089.444677,
+    "age_min": 1153.767291,
     "bar_price": 7496.75,
     "gap_pts": 0.0,
     "fresh": false
@@ -50,100 +50,6 @@
     "message": "Aucun avantage directionnel démontré hors-échantillon : la probabilité de hausse reste proche de 50 % et ne doit pas servir de signal. La fourchette et l'amplitude battent le benchmark VIX et restent exploitables."
   },
   "windows": [
-    {
-      "id": "US",
-      "label": "14h-16h",
-      "start": "2026-12-25T14:00:00+01:00",
-      "end": "2026-12-25T16:00:00+01:00",
-      "price_ref": 7496.75,
-      "p_up": 0.536,
-      "p_down": 0.464,
-      "p_up_model": 0.522893,
-      "p_up_is_model": false,
-      "base_rate_up": 0.536,
-      "median_target": 7497.789158,
-      "low80": 7477.010357,
-      "high80": 7524.711607,
-      "expected_range_pts": 30.729899,
-      "excursions": {
-        "up50": 13.78295,
-        "up80": 26.289588,
-        "dn50": 10.66485,
-        "dn80": 24.932099,
-        "source": "modèle"
-      },
-      "range_engine": "blend",
-      "p_highvol": 0.020147,
-      "levels": {
-        "last": 7496.75,
-        "vwap": 7437.624669,
-        "pivot": 7454.333333,
-        "r1": 7542.166667,
-        "s1": 7408.916667,
-        "poc": 7416.857292,
-        "vah": 7416.857292,
-        "val": 6972.390625,
-        "gex_flip": 7429.300445,
-        "gex_call_wall": 8065.8198,
-        "gex_put_wall": 7065.8198
-      },
-      "plan": {
-        "action": "NO_TRADE",
-        "reason": "Aucun avantage directionnel démontré : pas de position sur ce créneau.",
-        "side": "long",
-        "contracts": 1,
-        "stop_pts": 9.25,
-        "tp_pts": 18.5,
-        "risk_usd": 462.5,
-        "reward_usd": 925.0,
-        "cost_usd": 37.5,
-        "breakeven_win_rate": 0.36036,
-        "tp_vs_band": 0.661621,
-        "passage": {
-          "stop": 9.25,
-          "tp": 18.5,
-          "p_tp": 0.282667,
-          "p_sl": 0.607833,
-          "p_time": 0.1095,
-          "ev_pts": -0.625115,
-          "side": "long",
-          "sigma_pts": 18.772965,
-          "drift_pts": 0.0,
-          "ev_usd": -31.255747,
-          "drift_used": false,
-          "optimised": false,
-          "n_paths": 6000
-        },
-        "template": {
-          "long": {
-            "stop": 7487.5,
-            "tp": 7515.25
-          },
-          "short": {
-            "stop": 7506.0,
-            "tp": 7478.25
-          }
-        },
-        "entry": 7496.75
-      },
-      "events": [],
-      "context": {
-        "vix": 15.68,
-        "vix_move_pts": 21.376087,
-        "vix1d": 12.42,
-        "vix1d_move_pts": 16.931824,
-        "implied_move_pts": 31.120785,
-        "implied_move_days": 3.347655,
-        "realized_vol_pts": 15.453942,
-        "macro_in_window": false,
-        "macro_today": false,
-        "macro_hi_today": false,
-        "fomc_day": false,
-        "trend": "haussière",
-        "flow_imbalance_24h": 0.278608,
-        "ts_3m": 0.221939
-      }
-    },
     {
       "id": "EU",
       "label": "08h-10h",
@@ -177,7 +83,7 @@
         "poc": 7416.857292,
         "vah": 7416.857292,
         "val": 6972.390625,
-        "gex_flip": 7429.300445,
+        "gex_flip": 7429.265549,
         "gex_call_wall": 8065.8198,
         "gex_put_wall": 7065.8198
       },
@@ -226,8 +132,102 @@
         "vix_move_pts": 21.376087,
         "vix1d": 12.42,
         "vix1d_move_pts": 16.931824,
-        "implied_move_pts": 31.120785,
-        "implied_move_days": 3.347655,
+        "implied_move_pts": 30.912518,
+        "implied_move_days": 3.302998,
+        "realized_vol_pts": 15.453942,
+        "macro_in_window": false,
+        "macro_today": false,
+        "macro_hi_today": false,
+        "fomc_day": false,
+        "trend": "haussière",
+        "flow_imbalance_24h": 0.278608,
+        "ts_3m": 0.221939
+      }
+    },
+    {
+      "id": "US",
+      "label": "14h-16h",
+      "start": "2026-12-28T14:00:00+01:00",
+      "end": "2026-12-28T16:00:00+01:00",
+      "price_ref": 7496.75,
+      "p_up": 0.536,
+      "p_down": 0.464,
+      "p_up_model": 0.526604,
+      "p_up_is_model": false,
+      "base_rate_up": 0.536,
+      "median_target": 7497.986643,
+      "low80": 7477.05252,
+      "high80": 7524.975479,
+      "expected_range_pts": 30.589328,
+      "excursions": {
+        "up50": 13.78295,
+        "up80": 26.957029,
+        "dn50": 10.405926,
+        "dn80": 24.358893,
+        "source": "modèle"
+      },
+      "range_engine": "blend",
+      "p_highvol": 0.020147,
+      "levels": {
+        "last": 7496.75,
+        "vwap": 7437.624669,
+        "pivot": 7454.333333,
+        "r1": 7542.166667,
+        "s1": 7408.916667,
+        "poc": 7416.857292,
+        "vah": 7416.857292,
+        "val": 6972.390625,
+        "gex_flip": 7429.265549,
+        "gex_call_wall": 8065.8198,
+        "gex_put_wall": 7065.8198
+      },
+      "plan": {
+        "action": "NO_TRADE",
+        "reason": "Aucun avantage directionnel démontré : pas de position sur ce créneau.",
+        "side": "long",
+        "contracts": 1,
+        "stop_pts": 9.25,
+        "tp_pts": 18.5,
+        "risk_usd": 462.5,
+        "reward_usd": 925.0,
+        "cost_usd": 37.5,
+        "breakeven_win_rate": 0.36036,
+        "tp_vs_band": 0.655436,
+        "passage": {
+          "stop": 9.25,
+          "tp": 18.5,
+          "p_tp": 0.280667,
+          "p_sl": 0.607333,
+          "p_time": 0.112,
+          "ev_pts": -0.642792,
+          "side": "long",
+          "sigma_pts": 18.68709,
+          "drift_pts": 0.0,
+          "ev_usd": -32.139597,
+          "drift_used": false,
+          "optimised": false,
+          "n_paths": 6000
+        },
+        "template": {
+          "long": {
+            "stop": 7487.5,
+            "tp": 7515.25
+          },
+          "short": {
+            "stop": 7506.0,
+            "tp": 7478.25
+          }
+        },
+        "entry": 7496.75
+      },
+      "events": [],
+      "context": {
+        "vix": 15.68,
+        "vix_move_pts": 21.376087,
+        "vix1d": 12.42,
+        "vix1d_move_pts": 16.931824,
+        "implied_move_pts": 30.912518,
+        "implied_move_days": 3.302998,
         "realized_vol_pts": 15.453942,
         "macro_in_window": false,
         "macro_today": false,
