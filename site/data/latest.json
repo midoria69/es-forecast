@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-28T23:30:32.051427+01:00",
+  "generated_at": "2026-12-29T00:00:47.319819+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.4.0",
@@ -16,7 +16,7 @@
     "excursions": "core"
   },
   "data_through": "2026-12-28T23:00:00+01:00",
-  "data_age_hours": 0.504159,
+  "data_age_hours": 1.007366,
   "stale": false,
   "market_closed": false,
   "price_ref": 7482.0,
@@ -24,7 +24,7 @@
     "price": 7482.0,
     "time": "2026-12-28T23:00:00+01:00",
     "source": "dernière barre 5 min",
-    "age_min": 30.249566,
+    "age_min": 60.441965,
     "bar_price": 7482.0,
     "gap_pts": 0.0,
     "fresh": true
@@ -83,7 +83,7 @@
         "poc": 7416.785417,
         "vah": 7416.785417,
         "val": 6972.385417,
-        "gex_flip": 7446.015381,
+        "gex_flip": 7446.021731,
         "gex_call_wall": 8063.0298,
         "gex_put_wall": 7063.0298
       },
@@ -177,7 +177,7 @@
         "poc": 7416.785417,
         "vah": 7416.785417,
         "val": 6972.385417,
-        "gex_flip": 7446.015381,
+        "gex_flip": 7446.021731,
         "gex_call_wall": 8063.0298,
         "gex_put_wall": 7063.0298
       },
