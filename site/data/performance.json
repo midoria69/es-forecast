@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T16:28:39.572348+01:00",
+  "generated_at": "2026-12-29T18:14:43.200209+01:00",
   "source": "live",
   "n_samples": 1182,
   "features": [
@@ -2167,8 +2167,8 @@
     ],
     "guard": {
       "status": "insufficient",
-      "n": 16,
-      "message": "16 créneaux jugés sur 30 requis pour comparer au test."
+      "n": 17,
+      "message": "17 créneaux jugés sur 30 requis pour comparer au test."
     },
     "vix_benchmark_bp": 22.858662,
     "vix1d_benchmark_bp": 17.887255
