@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:59:22.234266+01:00",
+  "generated_at": "2026-12-29T16:28:28.741888+01:00",
   "model_version": "1.4.0",
   "is_demo": false,
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
@@ -27,14 +27,14 @@
   "status": {
     "ready": true,
     "n_history": 1173,
-    "n_ties_excluded": 8,
+    "n_ties_excluded": 9,
     "messages": [],
     "evidence": {
       "n_history_oos": 694,
-      "n_live": 10
+      "n_live": 11
     },
-    "n_bars_5m": 15736,
-    "n_m3_rows": 107,
+    "n_bars_5m": 15742,
+    "n_m3_rows": 108,
     "retrain": "10 nouveaux créneaux depuis le dernier entraînement (seuil 50)",
     "retained": [],
     "note_m4": "Le modèle 4 est la référence : il ne peut pas se battre lui-même et n'est jamais retenu."
@@ -51,20 +51,20 @@
       "label": "08h-10h",
       "start": "2026-12-30T08:00:00+01:00",
       "exit_hour_paris": 10,
-      "ref_price": 7471.75,
+      "ref_price": 7468.0,
       "ref_source": "dernière barre 5 min",
       "volume_profile": null,
       "models": {
         "m1": {
-          "p_up": 0.52683,
+          "p_up": 0.533972,
           "decision": 1,
           "retained": false,
           "status": "ok",
           "reason": ""
         },
         "m2": {
-          "p_up": 0.538191,
-          "decision": 1,
+          "p_up": 0.485944,
+          "decision": 0,
           "retained": false,
           "status": "ok",
           "reason": ""
@@ -98,20 +98,20 @@
       "label": "14h-16h",
       "start": "2026-12-30T14:00:00+01:00",
       "exit_hour_paris": 16,
-      "ref_price": 7471.75,
+      "ref_price": 7468.0,
       "ref_source": "dernière barre 5 min",
       "volume_profile": null,
       "models": {
         "m1": {
-          "p_up": 0.495757,
-          "decision": 0,
+          "p_up": 0.502924,
+          "decision": 1,
           "retained": false,
           "status": "ok",
           "reason": ""
         },
         "m2": {
-          "p_up": 0.538191,
-          "decision": 1,
+          "p_up": 0.485944,
+          "decision": 0,
           "retained": false,
           "status": "ok",
           "reason": ""
@@ -144,29 +144,29 @@
   "stats": {
     "m1": {
       "id": "m1",
-      "n": 704,
-      "hit_rate": 0.534091,
-      "auc": 0.487596,
-      "auc_ci_low": 0.448708,
-      "auc_ci_high": 0.528294,
-      "brier": 0.252056,
-      "brier_ref": 0.248697,
-      "ece": 0.055335,
+      "n": 705,
+      "hit_rate": 0.533333,
+      "auc": 0.488699,
+      "auc_ci_low": 0.449107,
+      "auc_ci_high": 0.530118,
+      "brier": 0.252058,
+      "brier_ref": 0.248725,
+      "ece": 0.054543,
       "calibration": [
         {
-          "p_mean": 0.474247,
+          "p_mean": 0.474191,
           "freq_up": 0.531915,
           "n": 141
         },
         {
-          "p_mean": 0.524156,
-          "freq_up": 0.58156,
+          "p_mean": 0.523967,
+          "freq_up": 0.574468,
           "n": 141
         },
         {
-          "p_mean": 0.549173,
-          "freq_up": 0.55,
-          "n": 140
+          "p_mean": 0.549091,
+          "freq_up": 0.553191,
+          "n": 141
         },
         {
           "p_mean": 0.576681,
@@ -179,48 +179,48 @@
           "n": 141
         }
       ],
-      "mean_net_pts": -0.368431,
-      "t_net": -0.463947,
+      "mean_net_pts": -0.375355,
+      "t_net": -0.473321,
       "criteria": [
         {
           "id": "n",
           "label": "Au moins 100 créneaux jugés",
-          "value": 704,
+          "value": 705,
           "threshold": 100,
           "passed": true
         },
         {
           "id": "auc",
           "label": "AUC supérieure à 0.53",
-          "value": 0.487596,
+          "value": 0.488699,
           "threshold": 0.53,
           "passed": false
         },
         {
           "id": "auc_ci",
           "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0.50",
-          "value": 0.448708,
+          "value": 0.449107,
           "threshold": 0.5,
           "passed": false
         },
         {
           "id": "calib",
           "label": "Calibration : écart moyen inférieur à 5 points",
-          "value": 0.055335,
+          "value": 0.054543,
           "threshold": 0.05,
           "passed": false
         },
         {
           "id": "brier",
           "label": "Score de Brier meilleur que le taux de base (modèle 4)",
-          "value": 0.252056,
-          "threshold": 0.248697,
+          "value": 0.252058,
+          "threshold": 0.248725,
           "passed": false
         },
         {
           "id": "gain",
           "label": "Gain net moyen positif et significatif (t > 2), coûts inclus",
-          "value": -0.463947,
+          "value": -0.473321,
           "threshold": 2.0,
           "passed": false
         }
@@ -230,14 +230,14 @@
     },
     "m2": {
       "id": "m2",
-      "n": 704,
-      "hit_rate": 0.53125,
-      "auc": 0.452378,
-      "auc_ci_low": 0.408121,
-      "auc_ci_high": 0.496351,
-      "brier": 0.251138,
-      "brier_ref": 0.248697,
-      "ece": 0.072689,
+      "n": 705,
+      "hit_rate": 0.530496,
+      "auc": 0.453092,
+      "auc_ci_low": 0.409804,
+      "auc_ci_high": 0.498092,
+      "brier": 0.251165,
+      "brier_ref": 0.248725,
+      "ece": 0.071849,
       "calibration": [
         {
           "p_mean": 0.495364,
@@ -245,14 +245,14 @@
           "n": 141
         },
         {
-          "p_mean": 0.520648,
-          "freq_up": 0.559441,
-          "n": 143
+          "p_mean": 0.520492,
+          "freq_up": 0.560284,
+          "n": 141
         },
         {
-          "p_mean": 0.533044,
-          "freq_up": 0.615942,
-          "n": 138
+          "p_mean": 0.53293,
+          "freq_up": 0.609929,
+          "n": 141
         },
         {
           "p_mean": 0.548905,
@@ -265,48 +265,48 @@
           "n": 132
         }
       ],
-      "mean_net_pts": 0.366615,
-      "t_net": 0.462236,
+      "mean_net_pts": 0.358649,
+      "t_net": 0.452811,
       "criteria": [
         {
           "id": "n",
           "label": "Au moins 100 créneaux jugés",
-          "value": 704,
+          "value": 705,
           "threshold": 100,
           "passed": true
         },
         {
           "id": "auc",
           "label": "AUC supérieure à 0.53",
-          "value": 0.452378,
+          "value": 0.453092,
           "threshold": 0.53,
           "passed": false
         },
         {
           "id": "auc_ci",
           "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0.50",
-          "value": 0.408121,
+          "value": 0.409804,
           "threshold": 0.5,
           "passed": false
         },
         {
           "id": "calib",
           "label": "Calibration : écart moyen inférieur à 5 points",
-          "value": 0.072689,
+          "value": 0.071849,
           "threshold": 0.05,
           "passed": false
         },
         {
           "id": "brier",
           "label": "Score de Brier meilleur que le taux de base (modèle 4)",
-          "value": 0.251138,
-          "threshold": 0.248697,
+          "value": 0.251165,
+          "threshold": 0.248725,
           "passed": false
         },
         {
           "id": "gain",
           "label": "Gain net moyen positif et significatif (t > 2), coûts inclus",
-          "value": 0.462236,
+          "value": 0.452811,
           "threshold": 2.0,
           "passed": false
         }
@@ -333,14 +333,14 @@
     },
     "m4": {
       "id": "m4",
-      "n": 704,
-      "hit_rate": 0.541193,
-      "auc": 0.495502,
-      "auc_ci_low": 0.454348,
-      "auc_ci_high": 0.529668,
-      "brier": 0.248697,
-      "brier_ref": 0.248697,
-      "ece": 0.028093,
+      "n": 705,
+      "hit_rate": 0.540426,
+      "auc": 0.496103,
+      "auc_ci_low": 0.454786,
+      "auc_ci_high": 0.531446,
+      "brier": 0.248725,
+      "brier_ref": 0.248725,
+      "ece": 0.027318,
       "calibration": [
         {
           "p_mean": 0.503962,
@@ -348,9 +348,9 @@
           "n": 141
         },
         {
-          "p_mean": 0.51844,
-          "freq_up": 0.535211,
-          "n": 142
+          "p_mean": 0.518437,
+          "freq_up": 0.531469,
+          "n": 143
         },
         {
           "p_mean": 0.539873,
@@ -368,48 +368,48 @@
           "n": 75
         }
       ],
-      "mean_net_pts": 0.439338,
-      "t_net": 0.554031,
+      "mean_net_pts": 0.431268,
+      "t_net": 0.5446,
       "criteria": [
         {
           "id": "n",
           "label": "Au moins 100 créneaux jugés",
-          "value": 704,
+          "value": 705,
           "threshold": 100,
           "passed": true
         },
         {
           "id": "auc",
           "label": "AUC supérieure à 0.53",
-          "value": 0.495502,
+          "value": 0.496103,
           "threshold": 0.53,
           "passed": false
         },
         {
           "id": "auc_ci",
           "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0.50",
-          "value": 0.454348,
+          "value": 0.454786,
           "threshold": 0.5,
           "passed": false
         },
         {
           "id": "calib",
           "label": "Calibration : écart moyen inférieur à 5 points",
-          "value": 0.028093,
+          "value": 0.027318,
           "threshold": 0.05,
           "passed": true
         },
         {
           "id": "brier",
           "label": "Score de Brier meilleur que le taux de base (modèle 4)",
-          "value": 0.248697,
-          "threshold": 0.248697,
+          "value": 0.248725,
+          "threshold": 0.248725,
           "passed": false
         },
         {
           "id": "gain",
           "label": "Gain net moyen positif et significatif (t > 2), coûts inclus",
-          "value": 0.554031,
+          "value": 0.5446,
           "threshold": 2.0,
           "passed": false
         }
@@ -425,15 +425,15 @@
         "date": "2026-12-30",
         "window": "US",
         "t0": "2026-12-30T14:00:00+01:00",
-        "ref_price": 7471.75,
+        "ref_price": 7468.0,
         "ref_source": "dernière barre 5 min",
         "model_version": "1.4.0",
-        "p_m1": 0.495757,
-        "p_m2": 0.538191,
+        "p_m1": 0.502924,
+        "p_m2": 0.485944,
         "p_m3": null,
         "p_m4": 0.517949,
-        "d_m1": 0,
-        "d_m2": 1,
+        "d_m1": 1,
+        "d_m2": 0,
         "d_m3": null,
         "d_m4": 1,
         "retained": "",
@@ -459,15 +459,15 @@
         "date": "2026-12-30",
         "window": "EU",
         "t0": "2026-12-30T08:00:00+01:00",
-        "ref_price": 7471.75,
+        "ref_price": 7468.0,
         "ref_source": "dernière barre 5 min",
         "model_version": "1.4.0",
-        "p_m1": 0.52683,
-        "p_m2": 0.538191,
+        "p_m1": 0.533972,
+        "p_m2": 0.485944,
         "p_m3": null,
         "p_m4": 0.558419,
         "d_m1": 1,
-        "d_m2": 1,
+        "d_m2": 0,
         "d_m3": null,
         "d_m4": 1,
         "retained": "",
@@ -507,13 +507,13 @@
         "retained": null,
         "vote": "Pas de signal",
         "vote_decision": null,
-        "exit_price": null,
-        "result": null,
-        "v_m1": null,
-        "v_m2": null,
-        "v_m3": null,
-        "v_m4": null,
-        "v_vote": null,
+        "exit_price": 7476.25,
+        "result": "baisse",
+        "v_m1": "échec",
+        "v_m2": "échec",
+        "v_m3": "sans signal",
+        "v_m4": "échec",
+        "v_vote": "sans signal",
         "trade_side": null,
         "trade_entry_time": null,
         "trade_entry": null,
