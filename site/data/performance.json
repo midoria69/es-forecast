@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T15:44:04.983229+01:00",
+  "generated_at": "2026-12-30T17:59:27.652577+01:00",
   "source": "live",
-  "n_samples": 1183,
+  "n_samples": 1184,
   "features": [
     "win_us",
     "dow",
@@ -23,23 +23,23 @@
     "macro_day"
   ],
   "metrics": {
-    "n": 710,
-    "auc": 0.480032,
-    "brier": 0.250867,
-    "brier_naive": 0.24876,
-    "acc": 0.53662,
-    "acc_always_up": 0.535211,
-    "acc_persistence": 0.498592,
-    "coverage_10_90": 0.808451,
-    "mae_range_bp": 12.26906,
-    "mae_range_vix_bp": 22.879136,
-    "mae_range_vix1d_bp": 17.888145,
-    "mae_range_ewma_bp": 17.834579,
-    "mae_range_mean_bp": 20.609174,
-    "mean_width_bp": 63.690178,
-    "brier_skill": -0.008467,
-    "auc_ci_low": 0.433508,
-    "auc_ci_high": 0.516121,
+    "n": 711,
+    "auc": 0.480768,
+    "brier": 0.250894,
+    "brier_naive": 0.248813,
+    "acc": 0.535865,
+    "acc_always_up": 0.534459,
+    "acc_persistence": 0.49789,
+    "coverage_10_90": 0.80872,
+    "mae_range_bp": 12.255875,
+    "mae_range_vix_bp": 22.86995,
+    "mae_range_vix1d_bp": 17.865201,
+    "mae_range_ewma_bp": 17.825201,
+    "mae_range_mean_bp": 20.592748,
+    "mean_width_bp": 63.679656,
+    "brier_skill": -0.008364,
+    "auc_ci_low": 0.437484,
+    "auc_ci_high": 0.517381,
     "by_window": {
       "EU": {
         "n": 355,
@@ -61,34 +61,34 @@
         "auc_ci_high": 1.0
       },
       "US": {
-        "n": 355,
-        "auc": 0.540286,
-        "brier": 0.247728,
-        "brier_naive": 0.249554,
-        "acc": 0.532394,
-        "acc_always_up": 0.521127,
-        "acc_persistence": 0.504225,
-        "coverage_10_90": 0.743662,
-        "mae_range_bp": 15.429612,
-        "mae_range_vix_bp": 18.029389,
-        "mae_range_vix1d_bp": 17.402482,
-        "mae_range_ewma_bp": 22.149854,
-        "mae_range_mean_bp": 21.759669,
-        "mean_width_bp": 75.722527,
-        "brier_skill": 0.007316,
+        "n": 356,
+        "auc": 0.541426,
+        "brier": 0.247791,
+        "brier_naive": 0.249613,
+        "acc": 0.530899,
+        "acc_always_up": 0.519663,
+        "acc_persistence": 0.502809,
+        "coverage_10_90": 0.744382,
+        "mae_range_bp": 15.394401,
+        "mae_range_vix_bp": 18.024666,
+        "mae_range_vix1d_bp": 17.358024,
+        "mae_range_ewma_bp": 22.119002,
+        "mae_range_mean_bp": 21.756623,
+        "mean_width_bp": 75.667714,
+        "brier_skill": 0.0073,
         "auc_ci_low": 0.0,
         "auc_ci_high": 1.0
       }
     },
     "calibration": [
       {
-        "p_mean": 0.507814,
-        "freq_up": 0.577465,
-        "n": 142
+        "p_mean": 0.507895,
+        "freq_up": 0.58042,
+        "n": 143
       },
       {
-        "p_mean": 0.52109,
-        "freq_up": 0.528169,
+        "p_mean": 0.521093,
+        "freq_up": 0.521127,
         "n": 142
       },
       {
@@ -109,7 +109,7 @@
     ],
     "period": {
       "start": "2025-07-24T08:00:00+02:00",
-      "end": "2026-12-30T08:00:00+01:00"
+      "end": "2026-12-30T14:00:00+01:00"
     }
   },
   "gates": [
@@ -117,8 +117,8 @@
       "id": "vol",
       "phase": 1,
       "label": "Erreur d'amplitude inférieure au benchmark VIX",
-      "value": 12.26906,
-      "threshold": 22.879136,
+      "value": 12.255875,
+      "threshold": 22.86995,
       "unit": "bp",
       "passed": true
     },
@@ -126,7 +126,7 @@
       "id": "auc",
       "phase": 2,
       "label": "AUC de la direction supérieure à 0.53",
-      "value": 0.480032,
+      "value": 0.480768,
       "threshold": 0.53,
       "unit": "",
       "passed": false
@@ -135,7 +135,7 @@
       "id": "auc_ci",
       "phase": 2,
       "label": "Borne basse de l'intervalle de confiance de l'AUC supérieure à 0,50",
-      "value": 0.433508,
+      "value": 0.437484,
       "threshold": 0.5,
       "unit": "",
       "passed": false
@@ -144,7 +144,7 @@
       "id": "coverage",
       "phase": 2,
       "label": "Couverture de la fourchette 10-90 % proche de 80 %",
-      "value": 0.808451,
+      "value": 0.80872,
       "threshold": "0.75-0.85",
       "unit": "",
       "passed": true
@@ -153,8 +153,8 @@
       "id": "brier",
       "phase": 2,
       "label": "Score de Brier meilleur que la prévision naïve",
-      "value": 0.250867,
-      "threshold": 0.24876,
+      "value": 0.250894,
+      "threshold": 0.248813,
       "unit": "",
       "passed": false
     }
@@ -163,7 +163,7 @@
     "n_trades": 385,
     "threshold": 0.03,
     "cost_pts": 0.75,
-    "share_of_windows": 0.542254,
+    "share_of_windows": 0.541491,
     "win_rate": 0.509091,
     "mean_net_pts": 0.146869,
     "total_net_pts": 56.544521,
@@ -3293,7 +3293,7 @@
       1,
       2
     ],
-    "n_windows": 1183,
+    "n_windows": 1184,
     "table": [
       {
         "tier": 1,
@@ -3303,10 +3303,10 @@
         "eligible": true,
         "active": true,
         "n_features": 18,
-        "brier": 0.250867,
-        "auc": 0.480032,
-        "mae_range_bp": 12.788336,
-        "coverage": 0.808451,
+        "brier": 0.250894,
+        "auc": 0.480768,
+        "mae_range_bp": 12.773114,
+        "coverage": 0.80872,
         "verdict": null
       },
       {
@@ -3317,10 +3317,10 @@
         "eligible": true,
         "active": false,
         "n_features": 49,
-        "brier": 0.252036,
-        "auc": 0.479031,
-        "mae_range_bp": 14.175346,
-        "coverage": 0.81831,
+        "brier": 0.252075,
+        "auc": 0.479683,
+        "mae_range_bp": 14.156335,
+        "coverage": 0.818565,
         "verdict": "pas d'amélioration nette (amplitude +10.8 %, Brier +0.0012)"
       },
       {
@@ -3340,8 +3340,8 @@
     ],
     "next_tier": 3,
     "next_min_windows": 1500,
-    "windows_missing": 317,
-    "eta_trading_days": 158.5,
+    "windows_missing": 316,
+    "eta_trading_days": 158.0,
     "history": [
       {
         "at": "2026-12-17T16:58:56.073349+01:00",
@@ -3370,49 +3370,49 @@
       "group": "Prix et volatilité",
       "n_features": 32,
       "n_active": 32,
-      "rows": 1183,
+      "rows": 1184,
       "needed": null,
-      "n_windows": 1183
+      "n_windows": 1184
     },
     {
       "group": "Calendrier",
       "n_features": 5,
       "n_active": 5,
-      "rows": 1183,
+      "rows": 1184,
       "needed": null,
-      "n_windows": 1183
+      "n_windows": 1184
     },
     {
       "group": "Structure du VIX",
       "n_features": 5,
       "n_active": 5,
-      "rows": 1183,
+      "rows": 1184,
       "needed": null,
-      "n_windows": 1183
+      "n_windows": 1184
     },
     {
       "group": "Microstructure 1 h",
       "n_features": 7,
       "n_active": 7,
-      "rows": 1183,
+      "rows": 1184,
       "needed": null,
-      "n_windows": 1183
+      "n_windows": 1184
     },
     {
       "group": "Microstructure 5 min",
       "n_features": 4,
       "n_active": 0,
-      "rows": 114,
+      "rows": 115,
       "needed": 300,
-      "n_windows": 1183
+      "n_windows": 1184
     },
     {
       "group": "Options et valorisation",
       "n_features": 8,
       "n_active": 0,
-      "rows": 13,
+      "rows": 14,
       "needed": 300,
-      "n_windows": 1183
+      "n_windows": 1184
     }
   ],
   "multiplicity": {
@@ -3428,35 +3428,35 @@
     "table": [
       {
         "engine": "blend",
-        "mae_bp": 12.27,
+        "mae_bp": 12.26,
         "active": true,
         "blocks_better_than_active": null,
         "n_blocks": 5
       },
       {
         "engine": "har",
-        "mae_bp": 12.54,
+        "mae_bp": 12.53,
         "active": false,
         "blocks_better_than_active": 1,
         "n_blocks": 5
       },
       {
         "engine": "ml",
-        "mae_bp": 12.79,
+        "mae_bp": 12.77,
         "active": false,
         "blocks_better_than_active": 1,
         "n_blocks": 5
       },
       {
         "engine": "vix1d",
-        "mae_bp": 17.06,
+        "mae_bp": 17.04,
         "active": false,
         "blocks_better_than_active": 0,
         "n_blocks": 5
       },
       {
         "engine": "vix",
-        "mae_bp": 17.69,
+        "mae_bp": 17.66,
         "active": false,
         "blocks_better_than_active": 0,
         "n_blocks": 5
@@ -3482,27 +3482,27 @@
       "n": 18,
       "message": "18 créneaux jugés sur 30 requis pour comparer au test."
     },
-    "vix_benchmark_bp": 22.879136,
-    "vix1d_benchmark_bp": 17.888145
+    "vix_benchmark_bp": 22.86995,
+    "vix1d_benchmark_bp": 17.865201
   },
   "excursion": {
     "active": "core",
     "why": "core reste le meilleur (5.9)",
     "use_model": true,
     "scores": {
-      "base": 6.536244,
-      "core": 5.941331,
-      "full": 5.985217
+      "base": 6.532589,
+      "core": 5.939632,
+      "full": 5.983997
     },
     "coverage": {
-      "up_50": 0.492958,
-      "up_80": 0.814085,
-      "dn_50": 0.480282,
-      "dn_80": 0.783099
+      "up_50": 0.493671,
+      "up_80": 0.814346,
+      "dn_50": 0.479606,
+      "dn_80": 0.781997
     },
-    "n": 710,
+    "n": 711,
     "skill": {
-      "all": 0.091018
+      "all": 0.090769
     },
     "history": [
       {
@@ -3520,32 +3520,32 @@
   },
   "passage": {
     "sigma_scale": 0.975,
-    "n": 710,
+    "n": 711,
     "applied": true,
     "reliability": [
       {
         "k": 0.5,
         "predicted": 0.608077,
-        "observed": 0.621127,
-        "n": 1420
+        "observed": 0.620956,
+        "n": 1422
       },
       {
         "k": 0.8,
         "predicted": 0.411924,
-        "observed": 0.40493,
-        "n": 1420
+        "observed": 0.405063,
+        "n": 1422
       },
       {
         "k": 1.2,
         "predicted": 0.218409,
-        "observed": 0.211972,
-        "n": 1420
+        "observed": 0.212377,
+        "n": 1422
       },
       {
         "k": 1.6,
         "predicted": 0.100792,
-        "observed": 0.108451,
-        "n": 1420
+        "observed": 0.108298,
+        "n": 1422
       }
     ]
   },
