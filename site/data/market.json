@@ -1,412 +1,412 @@
 {
-  "generated_at": "2026-12-30T22:22:07.463471+01:00",
+  "generated_at": "2026-12-31T14:02:12.410605+01:00",
   "is_demo": false,
   "options": {
     "spot": 7331.4399,
-    "asof": "2026-12-30T22:21:43.947287+01:00",
-    "n_options": 23350,
-    "gex_bn": -33.767254,
-    "gex_calls_bn": 196.78626,
-    "gex_puts_bn": -230.553514,
+    "asof": "2026-12-31T14:01:46.297070+01:00",
+    "n_options": 23727,
+    "gex_bn": -49.729022,
+    "gex_calls_bn": 204.317671,
+    "gex_puts_bn": -254.046693,
     "regime": "gamma négatif : mouvements amplifiés",
-    "flip": 7386.296754,
+    "flip": 7369.819506,
     "call_wall": 8000.0,
     "put_wall": 7000.0,
-    "atm_iv": 0.138425,
-    "skew25": 0.0509,
-    "pcr_oi": 1.352061,
-    "odte_share_oi": 0.000302,
+    "atm_iv": 0.14235,
+    "skew25": 0.0549,
+    "pcr_oi": 1.355073,
+    "odte_share_oi": 0.096897,
     "greeks": {
-      "delta_bn": 4608.179475,
-      "gamma_bn_per_1pct": -33.767254,
-      "vega_musd_per_volpt": -1535.506876,
-      "theta_musd_per_day": 295.231563,
-      "rho_musd_per_pct": 23996.731878
+      "delta_bn": 4693.832731,
+      "gamma_bn_per_1pct": -49.729022,
+      "vega_musd_per_volpt": -1676.020152,
+      "theta_musd_per_day": 417.265672,
+      "rho_musd_per_pct": 23732.465503
     },
     "term": [
       {
-        "days": 8.0,
-        "atm_iv": 0.12345
+        "days": 7.3,
+        "atm_iv": 0.130425
       },
       {
-        "days": 33.0,
-        "atm_iv": 0.13525
+        "days": 32.3,
+        "atm_iv": 0.139875
       },
       {
-        "days": 65.0,
-        "atm_iv": 0.149475
+        "days": 64.3,
+        "atm_iv": 0.1517
       },
       {
-        "days": 90.9,
-        "atm_iv": 0.153225
+        "days": 90.3,
+        "atm_iv": 0.155075
       }
     ],
     "top_strikes": [
       {
-        "strike": 7300.0,
-        "gex": -7.129702
-      },
-      {
         "strike": 7250.0,
-        "gex": -6.299625
+        "gex": -9.476568
       },
       {
-        "strike": 7335.0,
-        "gex": -5.890426
-      },
-      {
-        "strike": 7500.0,
-        "gex": 4.217607
+        "strike": 7300.0,
+        "gex": -8.882533
       },
       {
         "strike": 7200.0,
-        "gex": -3.632754
+        "gex": -4.720842
+      },
+      {
+        "strike": 7500.0,
+        "gex": 3.897317
       },
       {
         "strike": 7000.0,
-        "gex": -3.516616
+        "gex": -3.854881
+      },
+      {
+        "strike": 7600.0,
+        "gex": 3.608738
       }
     ],
     "profile": [
       {
         "strike": 6900.0,
-        "call_gex": 0.869568,
-        "put_gex": -3.111825,
-        "net": -2.242257,
-        "oi_call": 43913.0,
-        "oi_put": 170804.0
+        "call_gex": 0.906038,
+        "put_gex": -3.481271,
+        "net": -2.575233,
+        "oi_call": 43603.0,
+        "oi_put": 178767.0
       },
       {
         "strike": 6925.0,
-        "call_gex": 0.298334,
-        "put_gex": -0.955654,
-        "net": -0.65732,
-        "oi_call": 14524.0,
-        "oi_put": 47536.0
+        "call_gex": 0.348006,
+        "put_gex": -1.138962,
+        "net": -0.790956,
+        "oi_call": 14595.0,
+        "oi_put": 51143.0
       },
       {
         "strike": 6950.0,
-        "call_gex": 0.556974,
-        "put_gex": -2.068972,
-        "net": -1.511999,
-        "oi_call": 23949.0,
-        "oi_put": 94403.0
+        "call_gex": 0.638918,
+        "put_gex": -2.35267,
+        "net": -1.713752,
+        "oi_call": 24143.0,
+        "oi_put": 96196.0
       },
       {
         "strike": 6975.0,
-        "call_gex": 0.497343,
-        "put_gex": -1.216454,
-        "net": -0.719111,
-        "oi_call": 17683.0,
-        "oi_put": 52019.0
+        "call_gex": 0.524815,
+        "put_gex": -1.392776,
+        "net": -0.867961,
+        "oi_call": 17667.0,
+        "oi_put": 55518.0
       },
       {
         "strike": 7000.0,
-        "call_gex": 28.028841,
-        "put_gex": -32.084951,
-        "net": -4.05611,
-        "oi_call": 1262014.0,
-        "oi_put": 1453504.0
+        "call_gex": 29.913085,
+        "put_gex": -34.423458,
+        "net": -4.510373,
+        "oi_call": 1272668.0,
+        "oi_put": 1468707.0
       },
       {
         "strike": 7025.0,
-        "call_gex": 0.442142,
-        "put_gex": -1.178786,
-        "net": -0.736644,
-        "oi_call": 15796.0,
-        "oi_put": 44644.0
+        "call_gex": 0.475182,
+        "put_gex": -1.347335,
+        "net": -0.872153,
+        "oi_call": 17783.0,
+        "oi_put": 47489.0
       },
       {
         "strike": 7050.0,
-        "call_gex": 1.431142,
-        "put_gex": -3.337999,
-        "net": -1.906857,
-        "oi_call": 52196.0,
-        "oi_put": 115269.0
+        "call_gex": 1.655113,
+        "put_gex": -4.012739,
+        "net": -2.357626,
+        "oi_call": 52972.0,
+        "oi_put": 122009.0
       },
       {
         "strike": 7075.0,
-        "call_gex": 0.459288,
-        "put_gex": -1.600842,
-        "net": -1.141553,
-        "oi_call": 12778.0,
-        "oi_put": 44752.0
+        "call_gex": 0.49772,
+        "put_gex": -2.011551,
+        "net": -1.513831,
+        "oi_call": 13350.0,
+        "oi_put": 53987.0
       },
       {
         "strike": 7100.0,
-        "call_gex": 2.241838,
-        "put_gex": -4.86787,
-        "net": -2.626032,
-        "oi_call": 72352.0,
-        "oi_put": 150163.0
+        "call_gex": 2.381555,
+        "put_gex": -5.624675,
+        "net": -3.24312,
+        "oi_call": 72884.0,
+        "oi_put": 161544.0
       },
       {
         "strike": 7125.0,
-        "call_gex": 0.75465,
-        "put_gex": -1.21209,
-        "net": -0.457439,
-        "oi_call": 17617.0,
-        "oi_put": 33844.0
+        "call_gex": 0.874335,
+        "put_gex": -1.834311,
+        "net": -0.959975,
+        "oi_call": 18209.0,
+        "oi_put": 43977.0
       },
       {
         "strike": 7150.0,
-        "call_gex": 2.307058,
-        "put_gex": -4.518419,
-        "net": -2.211361,
-        "oi_call": 58446.0,
-        "oi_put": 108090.0
+        "call_gex": 2.456064,
+        "put_gex": -5.92789,
+        "net": -3.471826,
+        "oi_call": 58821.0,
+        "oi_put": 130342.0
       },
       {
         "strike": 7175.0,
-        "call_gex": 1.080499,
-        "put_gex": -2.376906,
-        "net": -1.296407,
-        "oi_call": 21701.0,
-        "oi_put": 49146.0
+        "call_gex": 1.39749,
+        "put_gex": -4.512926,
+        "net": -3.115437,
+        "oi_call": 24525.0,
+        "oi_put": 72019.0
       },
       {
         "strike": 7200.0,
-        "call_gex": 4.525837,
-        "put_gex": -8.826209,
-        "net": -4.300372,
-        "oi_call": 101555.0,
-        "oi_put": 214371.0
+        "call_gex": 5.328626,
+        "put_gex": -11.567792,
+        "net": -6.239167,
+        "oi_call": 104482.0,
+        "oi_put": 229878.0
       },
       {
         "strike": 7225.0,
-        "call_gex": 2.362748,
-        "put_gex": -3.258981,
-        "net": -0.896233,
-        "oi_call": 39062.0,
-        "oi_put": 55722.0
+        "call_gex": 2.886902,
+        "put_gex": -5.940844,
+        "net": -3.053941,
+        "oi_call": 39445.0,
+        "oi_put": 72578.0
       },
       {
         "strike": 7250.0,
-        "call_gex": 6.581694,
-        "put_gex": -13.860252,
-        "net": -7.278558,
-        "oi_call": 81049.0,
-        "oi_put": 163163.0
+        "call_gex": 8.877056,
+        "put_gex": -22.099113,
+        "net": -13.222057,
+        "oi_call": 80480.0,
+        "oi_put": 173763.0
       },
       {
         "strike": 7275.0,
-        "call_gex": 3.29207,
-        "put_gex": -4.158155,
-        "net": -0.866085,
-        "oi_call": 36627.0,
-        "oi_put": 48674.0
+        "call_gex": 3.922751,
+        "put_gex": -8.041055,
+        "net": -4.118304,
+        "oi_call": 36662.0,
+        "oi_put": 62317.0
       },
       {
         "strike": 7300.0,
-        "call_gex": 7.792827,
-        "put_gex": -16.164579,
-        "net": -8.371752,
-        "oi_call": 93196.0,
-        "oi_put": 200038.0
+        "call_gex": 9.594995,
+        "put_gex": -21.766384,
+        "net": -12.171389,
+        "oi_call": 94826.0,
+        "oi_put": 209656.0
       },
       {
         "strike": 7325.0,
-        "call_gex": 3.913345,
-        "put_gex": -12.115489,
-        "net": -8.202144,
-        "oi_call": 35713.0,
-        "oi_put": 59879.0
+        "call_gex": 5.254026,
+        "put_gex": -7.915361,
+        "net": -2.661335,
+        "oi_call": 40397.0,
+        "oi_put": 62366.0
       },
       {
         "strike": 7350.0,
-        "call_gex": 8.399095,
-        "put_gex": -12.586226,
-        "net": -4.187131,
-        "oi_call": 88567.0,
-        "oi_put": 121649.0
+        "call_gex": 9.62832,
+        "put_gex": -11.838934,
+        "net": -2.210614,
+        "oi_call": 102082.0,
+        "oi_put": 126914.0
       },
       {
         "strike": 7375.0,
-        "call_gex": 5.602149,
-        "put_gex": -5.407224,
-        "net": 0.194924,
-        "oi_call": 54684.0,
-        "oi_put": 58354.0
+        "call_gex": 6.183106,
+        "put_gex": -4.880759,
+        "net": 1.302347,
+        "oi_call": 67651.0,
+        "oi_put": 61724.0
       },
       {
         "strike": 7400.0,
-        "call_gex": 14.838121,
-        "put_gex": -13.194494,
-        "net": 1.643627,
-        "oi_call": 195297.0,
-        "oi_put": 199294.0
+        "call_gex": 12.92548,
+        "put_gex": -11.162792,
+        "net": 1.762689,
+        "oi_call": 208655.0,
+        "oi_put": 203878.0
       },
       {
         "strike": 7425.0,
-        "call_gex": 5.792703,
-        "put_gex": -3.558175,
-        "net": 2.234528,
-        "oi_call": 77418.0,
-        "oi_put": 54377.0
+        "call_gex": 5.216734,
+        "put_gex": -3.134776,
+        "net": 2.081958,
+        "oi_call": 88701.0,
+        "oi_put": 55829.0
       },
       {
         "strike": 7450.0,
-        "call_gex": 8.259727,
-        "put_gex": -5.676587,
-        "net": 2.58314,
-        "oi_call": 128481.0,
-        "oi_put": 109336.0
+        "call_gex": 8.247472,
+        "put_gex": -5.063514,
+        "net": 3.183957,
+        "oi_call": 154807.0,
+        "oi_put": 116359.0
       },
       {
         "strike": 7475.0,
-        "call_gex": 3.648443,
-        "put_gex": -2.157585,
-        "net": 1.490859,
-        "oi_call": 68052.0,
-        "oi_put": 44749.0
+        "call_gex": 3.516159,
+        "put_gex": -2.018523,
+        "net": 1.497637,
+        "oi_call": 77029.0,
+        "oi_put": 45320.0
       },
       {
         "strike": 7500.0,
-        "call_gex": 10.800871,
-        "put_gex": -5.878999,
-        "net": 4.921872,
-        "oi_call": 239808.0,
-        "oi_put": 145921.0
+        "call_gex": 9.970407,
+        "put_gex": -5.399581,
+        "net": 4.570826,
+        "oi_call": 250882.0,
+        "oi_put": 146173.0
       },
       {
         "strike": 7525.0,
-        "call_gex": 2.303134,
-        "put_gex": -1.327948,
-        "net": 0.975186,
-        "oi_call": 52076.0,
-        "oi_put": 25710.0
+        "call_gex": 1.877208,
+        "put_gex": -1.135571,
+        "net": 0.741637,
+        "oi_call": 52397.0,
+        "oi_put": 25694.0
       },
       {
         "strike": 7550.0,
-        "call_gex": 3.109406,
-        "put_gex": -2.509051,
-        "net": 0.600355,
-        "oi_call": 86977.0,
-        "oi_put": 56739.0
+        "call_gex": 2.757639,
+        "put_gex": -2.158681,
+        "net": 0.598958,
+        "oi_call": 93413.0,
+        "oi_put": 57752.0
       },
       {
         "strike": 7575.0,
-        "call_gex": 1.872919,
-        "put_gex": -0.689489,
-        "net": 1.18343,
-        "oi_call": 55172.0,
-        "oi_put": 17942.0
+        "call_gex": 1.969304,
+        "put_gex": -0.627838,
+        "net": 1.341466,
+        "oi_call": 66221.0,
+        "oi_put": 18004.0
       },
       {
         "strike": 7600.0,
-        "call_gex": 6.89826,
-        "put_gex": -2.963862,
-        "net": 3.934399,
-        "oi_call": 217579.0,
-        "oi_put": 91995.0
+        "call_gex": 6.756544,
+        "put_gex": -2.711469,
+        "net": 4.045075,
+        "oi_call": 239797.0,
+        "oi_put": 92657.0
       },
       {
         "strike": 7625.0,
-        "call_gex": 1.329378,
-        "put_gex": -0.829314,
-        "net": 0.500063,
-        "oi_call": 51257.0,
-        "oi_put": 24887.0
+        "call_gex": 1.365181,
+        "put_gex": -0.799542,
+        "net": 0.565638,
+        "oi_call": 52886.0,
+        "oi_put": 25058.0
       },
       {
         "strike": 7650.0,
-        "call_gex": 2.398143,
-        "put_gex": -1.301261,
-        "net": 1.096882,
-        "oi_call": 85833.0,
-        "oi_put": 46635.0
+        "call_gex": 2.305406,
+        "put_gex": -1.2657,
+        "net": 1.039706,
+        "oi_call": 89017.0,
+        "oi_put": 46792.0
       },
       {
         "strike": 7675.0,
-        "call_gex": 0.932084,
-        "put_gex": -0.468609,
-        "net": 0.463476,
-        "oi_call": 38167.0,
-        "oi_put": 16697.0
+        "call_gex": 1.054568,
+        "put_gex": -0.439673,
+        "net": 0.614896,
+        "oi_call": 46637.0,
+        "oi_put": 16285.0
       },
       {
         "strike": 7700.0,
-        "call_gex": 4.789265,
-        "put_gex": -2.0993,
-        "net": 2.689965,
-        "oi_call": 189774.0,
-        "oi_put": 85252.0
+        "call_gex": 4.601215,
+        "put_gex": -2.021228,
+        "net": 2.579987,
+        "oi_call": 198251.0,
+        "oi_put": 85777.0
       },
       {
         "strike": 7725.0,
-        "call_gex": 0.763812,
-        "put_gex": -0.305071,
-        "net": 0.45874,
-        "oi_call": 39507.0,
-        "oi_put": 13013.0
+        "call_gex": 0.818082,
+        "put_gex": -0.306508,
+        "net": 0.511574,
+        "oi_call": 41225.0,
+        "oi_put": 13112.0
       },
       {
         "strike": 7750.0,
-        "call_gex": 1.727725,
-        "put_gex": -1.127427,
-        "net": 0.600298,
-        "oi_call": 81866.0,
-        "oi_put": 47804.0
+        "call_gex": 1.642239,
+        "put_gex": -1.019321,
+        "net": 0.622918,
+        "oi_call": 82687.0,
+        "oi_put": 48394.0
       },
       {
         "strike": 7775.0,
-        "call_gex": 0.072865,
-        "put_gex": -0.033455,
-        "net": 0.03941,
-        "oi_call": 6419.0,
-        "oi_put": 3333.0
+        "call_gex": 0.079679,
+        "put_gex": -0.0316,
+        "net": 0.048079,
+        "oi_call": 6443.0,
+        "oi_put": 3330.0
       }
     ],
     "convention": "teneurs de marché supposés long calls / short puts (hypothèse)",
     "greeks_source": "fournisseur (CBOE) + Black-Scholes pour les manquantes",
     "check": {
       "method": "Black-76 (prix à terme implicite par parité call-put)",
-      "gex_main_bn": -33.767254,
-      "gex_b76_bn": -29.536817,
-      "gex_gap_pct": 12.528224,
-      "gamma_median_gap_pct": 2.759232,
-      "delta_median_gap_pct": 0.446595,
-      "forward_vs_carry_pts": 17.753471,
-      "verdict": "écart modéré"
+      "gex_main_bn": -49.729022,
+      "gex_b76_bn": -45.719629,
+      "gex_gap_pct": 8.062483,
+      "gamma_median_gap_pct": 3.320081,
+      "delta_median_gap_pct": 0.788624,
+      "forward_vs_carry_pts": 0.895587,
+      "verdict": "cohérent"
     },
-    "implied": null,
+    "implied": {
+      "pct": 0.006663,
+      "pts": 48.85,
+      "days": 0.5,
+      "strike": 7330.0
+    },
     "source": "CBOE",
     "fallback_errors": [],
-    "basis": 56.8101,
-    "flip_es": 7443.106854,
-    "call_wall_es": 8056.8101,
-    "put_wall_es": 7056.8101
+    "basis": 26.0601,
+    "flip_es": 7395.879606,
+    "call_wall_es": 8026.0601,
+    "put_wall_es": 7026.0601
   },
   "term": {
-    "asof": "2026-12-30",
+    "asof": "2026-12-31",
     "points": [
       {
         "label": "VIX 9 jours",
         "days": 9,
-        "value": 13.08
+        "value": 14.8
       },
       {
         "label": "VIX 30 jours",
         "days": 30,
-        "value": 15.55
+        "value": 16.82
       },
       {
         "label": "VIX 3 mois",
         "days": 93,
-        "value": 18.450001
+        "value": 19.120001
       },
       {
         "label": "VIX 6 mois",
         "days": 186,
-        "value": 20.959999
+        "value": 21.379999
       }
     ],
     "history": [
-      {
-        "d": "2026-08-26",
-        "vix": 15.45,
-        "ts_3m": 0.178641
-      },
       {
         "d": "2026-08-27",
         "vix": 15.21,
@@ -851,11 +851,16 @@
         "d": "2026-12-30",
         "vix": 15.55,
         "ts_3m": 0.186495
+      },
+      {
+        "d": "2026-12-31",
+        "vix": 16.82,
+        "ts_3m": 0.136742
       }
     ],
-    "vvix": 81.0,
-    "skew": 149.949997,
-    "slope_3m_1m": 0.186495,
+    "vvix": 85.18,
+    "skew": 149.139999,
+    "slope_3m_1m": 0.136742,
     "shape": "contango (marché calme)"
   },
   "events": [
@@ -868,14 +873,14 @@
     },
     {
       "time": "2027-01-05T01:00:00+01:00",
-      "name": "ISM Mfg Prices Paid",
+      "name": "ISM Manufacturing PMI",
       "impact": "high",
       "source": "yahoo",
       "window": null
     },
     {
       "time": "2027-01-05T01:00:00+01:00",
-      "name": "ISM Manufacturing PMI",
+      "name": "ISM Mfg Prices Paid",
       "impact": "high",
       "source": "yahoo",
       "window": null
@@ -896,7 +901,7 @@
     },
     {
       "time": "2027-01-06T01:00:00+01:00",
-      "name": "ISM Manuf Employment Idx",
+      "name": "ISM Manuf New Orders Idx",
       "impact": "high",
       "source": "yahoo",
       "window": null
@@ -922,8 +927,8 @@
       "label": "ES (barres 1 h)",
       "status": "ok",
       "detail": "Yahoo Finance + cache",
-      "rows": 13970,
-      "asof": "30/12 22:00",
+      "rows": 13984,
+      "asof": "31/12 13:00",
       "fallback": null
     },
     {
@@ -940,8 +945,8 @@
       "label": "ES (barres 5 min)",
       "status": "ok",
       "detail": "Yahoo Finance + cache (60 jours par appel)",
-      "rows": 16086,
-      "asof": "30/12 22:00",
+      "rows": 16253,
+      "asof": "31/12 13:00",
       "fallback": null
     },
     {
@@ -949,8 +954,8 @@
       "label": "VIX, dollar, taux",
       "status": "ok",
       "detail": "VIX : Yahoo ; dollar : Yahoo ; taux : Yahoo",
-      "rows": 755,
-      "asof": "30/12/2026",
+      "rows": 756,
+      "asof": "31/12/2026",
       "fallback": null
     },
     {
@@ -966,8 +971,8 @@
       "id": "calendar",
       "label": "Calendrier économique",
       "status": "ok",
-      "detail": "7 événements à 21 jours (Yahoo)",
-      "rows": 66,
+      "detail": "4 événements à 21 jours (Yahoo)",
+      "rows": 70,
       "asof": null,
       "fallback": null
     },
@@ -975,9 +980,9 @@
       "id": "options",
       "label": "Options SPX (gamma, murs)",
       "status": "ok",
-      "detail": "23350 contrats (CBOE, différé) ; grecques : fournisseur (CBOE) + Black-Scholes pour les manquantes ; contrôle Black-76 : écart modéré (écart GEX 12.5 %)",
-      "rows": 23350,
-      "asof": "30/12 22:21",
+      "detail": "23727 contrats (CBOE, différé) ; grecques : fournisseur (CBOE) + Black-Scholes pour les manquantes ; contrôle Black-76 : cohérent (écart GEX 8.1 %)",
+      "rows": 23727,
+      "asof": "31/12 14:01",
       "fallback": null
     },
     {
