@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:42:07.253506+01:00",
+  "generated_at": "2026-12-31T20:00:22.102026+01:00",
   "model_version": "1.4.0",
   "is_demo": false,
   "disclaimer": "Information et éducation uniquement, pas un conseil en investissement. Les prévisions sont probabilistes, peuvent être fausses et n'ont pas vocation à déclencher des ordres automatiques. Tester d'abord sur compte démo.",
@@ -56,7 +56,7 @@
       "volume_profile": null,
       "models": {
         "m1": {
-          "p_up": 0.533798,
+          "p_up": 0.512736,
           "decision": 1,
           "retained": false,
           "status": "ok",
@@ -103,8 +103,8 @@
       "volume_profile": null,
       "models": {
         "m1": {
-          "p_up": 0.50275,
-          "decision": 1,
+          "p_up": 0.481648,
+          "decision": 0,
           "retained": false,
           "status": "ok",
           "reason": ""
@@ -428,11 +428,11 @@
         "ref_price": 7285.0,
         "ref_source": "dernière barre 5 min",
         "model_version": "1.4.0",
-        "p_m1": 0.50275,
+        "p_m1": 0.481648,
         "p_m2": 0.528913,
         "p_m3": null,
         "p_m4": 0.517949,
-        "d_m1": 1,
+        "d_m1": 0,
         "d_m2": 1,
         "d_m3": null,
         "d_m4": 1,
@@ -462,7 +462,7 @@
         "ref_price": 7285.0,
         "ref_source": "dernière barre 5 min",
         "model_version": "1.4.0",
-        "p_m1": 0.533798,
+        "p_m1": 0.512736,
         "p_m2": 0.528913,
         "p_m3": null,
         "p_m4": 0.558419,
