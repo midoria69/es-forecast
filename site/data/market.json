@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-01T19:51:59.757848+01:00",
+  "generated_at": "2027-01-01T20:02:03.289447+01:00",
   "is_demo": false,
   "options": {
     "spot": 7265.6099,
-    "asof": "2027-01-01T19:51:41.721538+01:00",
+    "asof": "2027-01-01T20:01:46.090100+01:00",
     "n_options": 22145,
-    "gex_bn": -41.683742,
-    "gex_calls_bn": 164.728487,
-    "gex_puts_bn": -206.412229,
+    "gex_bn": -41.683384,
+    "gex_calls_bn": 164.72643,
+    "gex_puts_bn": -206.409814,
     "regime": "gamma négatif : mouvements amplifiés",
-    "flip": 7373.611364,
+    "flip": 7373.618378,
     "call_wall": 8000.0,
     "put_wall": 7000.0,
     "atm_iv": 0.14165,
@@ -17,10 +17,10 @@
     "pcr_oi": 1.454059,
     "odte_share_oi": 0.0,
     "greeks": {
-      "delta_bn": 4309.842759,
-      "gamma_bn_per_1pct": -41.683742,
+      "delta_bn": 4309.84275,
+      "gamma_bn_per_1pct": -41.683384,
       "vega_musd_per_volpt": -2086.724524,
-      "theta_musd_per_day": 345.566561,
+      "theta_musd_per_day": 345.566573,
       "rho_musd_per_pct": 20450.892188
     },
     "term": [
@@ -326,33 +326,33 @@
       },
       {
         "strike": 7625.0,
-        "call_gex": 0.953216,
+        "call_gex": 0.953196,
         "put_gex": -0.587155,
-        "net": 0.366061,
+        "net": 0.366042,
         "oi_call": 41057.0,
         "oi_put": 22653.0
       },
       {
         "strike": 7650.0,
-        "call_gex": 1.796355,
-        "put_gex": -0.967579,
-        "net": 0.828776,
+        "call_gex": 1.79634,
+        "put_gex": -0.967578,
+        "net": 0.828762,
         "oi_call": 81781.0,
         "oi_put": 41605.0
       },
       {
         "strike": 7675.0,
-        "call_gex": 0.771423,
+        "call_gex": 0.771375,
         "put_gex": -0.345492,
-        "net": 0.425931,
+        "net": 0.425884,
         "oi_call": 39225.0,
         "oi_put": 14651.0
       },
       {
         "strike": 7700.0,
-        "call_gex": 3.60242,
-        "put_gex": -1.714359,
-        "net": 1.888061,
+        "call_gex": 3.602403,
+        "put_gex": -1.714358,
+        "net": 1.888045,
         "oi_call": 169654.0,
         "oi_put": 77832.0
       }
@@ -361,24 +361,24 @@
     "greeks_source": "fournisseur (CBOE) + Black-Scholes pour les manquantes",
     "check": {
       "method": "Black-76 (prix à terme implicite par parité call-put)",
-      "gex_main_bn": -41.683742,
-      "gex_b76_bn": -40.415866,
-      "gex_gap_pct": 3.041656,
-      "gamma_median_gap_pct": 3.880922,
-      "delta_median_gap_pct": 0.893635,
-      "forward_vs_carry_pts": 13.585824,
+      "gex_main_bn": -41.683384,
+      "gex_b76_bn": -40.422528,
+      "gex_gap_pct": 3.024843,
+      "gamma_median_gap_pct": 3.889704,
+      "delta_median_gap_pct": 0.896162,
+      "forward_vs_carry_pts": 13.587278,
       "verdict": "cohérent"
     },
     "implied": {
       "pct": 0.007838,
       "pts": 56.95,
-      "days": 3.0891,
+      "days": 3.082105,
       "strike": 7265.0
     },
     "source": "CBOE",
     "fallback_errors": [],
     "basis": 40.3901,
-    "flip_es": 7414.001464,
+    "flip_es": 7414.008478,
     "call_wall_es": 8040.3901,
     "put_wall_es": 7040.3901
   },
@@ -894,7 +894,7 @@
     },
     {
       "time": "2027-01-06T01:00:00+01:00",
-      "name": "ISM Manuf New Orders Idx",
+      "name": "ISM Manuf Employment Idx",
       "impact": "high",
       "source": "yahoo",
       "window": null
@@ -922,15 +922,15 @@
     },
     {
       "time": "2027-01-07T16:00:00+01:00",
-      "name": "ISM N-Mfg PMI",
-      "impact": "high",
+      "name": "Durables Ex-Transpt R MM",
+      "impact": "medium",
       "source": "yahoo",
       "window": null
     },
     {
       "time": "2027-01-07T16:00:00+01:00",
-      "name": "Durable Goods, R MM",
-      "impact": "medium",
+      "name": "ISM N-Mfg New Orders Idx",
+      "impact": "high",
       "source": "yahoo",
       "window": null
     },
@@ -991,11 +991,11 @@
     {
       "id": "calendar",
       "label": "Calendrier économique",
-      "status": "degraded",
-      "detail": "Yahoo indisponible (YFException) : règles et cache utilisés",
-      "rows": null,
+      "status": "ok",
+      "detail": "7 événements à 21 jours (Yahoo)",
+      "rows": 77,
       "asof": null,
-      "fallback": "règles + cache"
+      "fallback": null
     },
     {
       "id": "options",
@@ -1003,7 +1003,7 @@
       "status": "ok",
       "detail": "22145 contrats (CBOE, différé) ; grecques : fournisseur (CBOE) + Black-Scholes pour les manquantes ; contrôle Black-76 : cohérent (écart GEX 3.0 %)",
       "rows": 22145,
-      "asof": "01/01 19:51",
+      "asof": "01/01 20:01",
       "fallback": null
     },
     {
