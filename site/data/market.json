@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-01T14:36:56.386375+01:00",
+  "generated_at": "2027-01-01T14:58:56.260122+01:00",
   "is_demo": false,
   "options": {
     "spot": 7265.6099,
-    "asof": "2027-01-01T14:36:39.206247+01:00",
+    "asof": "2027-01-01T14:58:39.078108+01:00",
     "n_options": 22145,
-    "gex_bn": -41.694618,
-    "gex_calls_bn": 164.794152,
-    "gex_puts_bn": -206.48877,
+    "gex_bn": -41.693878,
+    "gex_calls_bn": 164.789485,
+    "gex_puts_bn": -206.483362,
     "regime": "gamma négatif : mouvements amplifiés",
-    "flip": 7373.407238,
+    "flip": 7373.420556,
     "call_wall": 8000.0,
     "put_wall": 7000.0,
     "atm_iv": 0.14165,
@@ -17,10 +17,10 @@
     "pcr_oi": 1.454059,
     "odte_share_oi": 0.0,
     "greeks": {
-      "delta_bn": 4309.843046,
-      "gamma_bn_per_1pct": -41.694618,
+      "delta_bn": 4309.843025,
+      "gamma_bn_per_1pct": -41.693878,
       "vega_musd_per_volpt": -2086.724524,
-      "theta_musd_per_day": 345.566192,
+      "theta_musd_per_day": 345.566218,
       "rho_musd_per_pct": 20450.892188
     },
     "term": [
@@ -326,33 +326,33 @@
       },
       {
         "strike": 7625.0,
-        "call_gex": 0.953883,
+        "call_gex": 0.953832,
         "put_gex": -0.587156,
-        "net": 0.366727,
+        "net": 0.366677,
         "oi_call": 41057.0,
         "oi_put": 22653.0
       },
       {
         "strike": 7650.0,
-        "call_gex": 1.79687,
-        "put_gex": -0.967614,
-        "net": 0.829256,
+        "call_gex": 1.796831,
+        "put_gex": -0.967611,
+        "net": 0.82922,
         "oi_call": 81781.0,
         "oi_put": 41605.0
       },
       {
         "strike": 7675.0,
-        "call_gex": 0.773061,
-        "put_gex": -0.345494,
-        "net": 0.427568,
+        "call_gex": 0.772938,
+        "put_gex": -0.345493,
+        "net": 0.427444,
         "oi_call": 39225.0,
         "oi_put": 14651.0
       },
       {
         "strike": 7700.0,
-        "call_gex": 3.603001,
-        "put_gex": -1.714395,
-        "net": 1.888606,
+        "call_gex": 3.602958,
+        "put_gex": -1.714393,
+        "net": 1.888565,
         "oi_call": 169654.0,
         "oi_put": 77832.0
       }
@@ -361,24 +361,24 @@
     "greeks_source": "fournisseur (CBOE) + Black-Scholes pour les manquantes",
     "check": {
       "method": "Black-76 (prix à terme implicite par parité call-put)",
-      "gex_main_bn": -41.694618,
-      "gex_b76_bn": -40.205905,
-      "gex_gap_pct": 3.570516,
-      "gamma_median_gap_pct": 3.648926,
-      "delta_median_gap_pct": 0.859483,
-      "forward_vs_carry_pts": 13.540349,
+      "gex_main_bn": -41.693878,
+      "gex_b76_bn": -40.220659,
+      "gex_gap_pct": 3.533417,
+      "gamma_median_gap_pct": 3.662918,
+      "delta_median_gap_pct": 0.86031,
+      "forward_vs_carry_pts": 13.543524,
       "verdict": "cohérent"
     },
     "implied": {
       "pct": 0.007838,
       "pts": 56.95,
-      "days": 3.30788,
+      "days": 3.292603,
       "strike": 7265.0
     },
     "source": "CBOE",
     "fallback_errors": [],
     "basis": 40.3901,
-    "flip_es": 7413.797338,
+    "flip_es": 7413.810656,
     "call_wall_es": 8040.3901,
     "put_wall_es": 7040.3901
   },
@@ -894,7 +894,7 @@
     },
     {
       "time": "2027-01-06T01:00:00+01:00",
-      "name": "ISM Manuf New Orders Idx",
+      "name": "ISM Manuf Employment Idx",
       "impact": "high",
       "source": "yahoo",
       "window": null
@@ -922,15 +922,15 @@
     },
     {
       "time": "2027-01-07T16:00:00+01:00",
-      "name": "Durables Ex-Transpt R MM",
-      "impact": "medium",
+      "name": "ISM N-Mfg Price Paid Idx",
+      "impact": "high",
       "source": "yahoo",
       "window": null
     },
     {
       "time": "2027-01-07T16:00:00+01:00",
-      "name": "ISM N-Mfg PMI",
-      "impact": "high",
+      "name": "Durables Ex-Def, R MM",
+      "impact": "medium",
       "source": "yahoo",
       "window": null
     },
@@ -1001,9 +1001,9 @@
       "id": "options",
       "label": "Options SPX (gamma, murs)",
       "status": "ok",
-      "detail": "22145 contrats (CBOE, différé) ; grecques : fournisseur (CBOE) + Black-Scholes pour les manquantes ; contrôle Black-76 : cohérent (écart GEX 3.6 %)",
+      "detail": "22145 contrats (CBOE, différé) ; grecques : fournisseur (CBOE) + Black-Scholes pour les manquantes ; contrôle Black-76 : cohérent (écart GEX 3.5 %)",
       "rows": 22145,
-      "asof": "01/01 14:36",
+      "asof": "01/01 14:58",
       "fallback": null
     },
     {
