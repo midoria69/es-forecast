@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generated_at": "2027-01-01T20:02:03.289447+01:00",
+  "generated_at": "2027-01-01T20:54:01.178905+01:00",
   "source": "live",
   "is_demo": false,
   "model_version": "1.4.0",
@@ -16,7 +16,7 @@
     "excursions": "core"
   },
   "data_through": "2026-12-31T23:00:00+01:00",
-  "data_age_hours": 21.030788,
+  "data_age_hours": 21.897507,
   "stale": true,
   "market_closed": false,
   "price_ref": 7306.0,
@@ -24,7 +24,7 @@
     "price": 7306.0,
     "time": "2026-12-31T23:00:00+01:00",
     "source": "dernière barre 1 h",
-    "age_min": 1261.847276,
+    "age_min": 1313.850399,
     "bar_price": 7306.0,
     "gap_pts": 0.0,
     "fresh": false
@@ -83,7 +83,7 @@
         "poc": 7416.785417,
         "vah": 7458.447917,
         "val": 6972.385417,
-        "gex_flip": 7414.008478,
+        "gex_flip": 7414.045168,
         "gex_call_wall": 8040.3901,
         "gex_put_wall": 7040.3901
       },
@@ -133,7 +133,7 @@
         "vix1d": 14.69,
         "vix1d_move_pts": 19.516887,
         "implied_move_pts": 56.95,
-        "implied_move_days": 3.082105,
+        "implied_move_days": 3.04601,
         "realized_vol_pts": 16.128112,
         "macro_in_window": false,
         "macro_today": true,
@@ -177,7 +177,7 @@
         "poc": 7416.785417,
         "vah": 7458.447917,
         "val": 6972.385417,
-        "gex_flip": 7414.008478,
+        "gex_flip": 7414.045168,
         "gex_call_wall": 8040.3901,
         "gex_put_wall": 7040.3901
       },
@@ -227,7 +227,7 @@
         "vix1d": 14.69,
         "vix1d_move_pts": 19.516887,
         "implied_move_pts": 56.95,
-        "implied_move_days": 3.082105,
+        "implied_move_days": 3.04601,
         "realized_vol_pts": 16.128112,
         "macro_in_window": false,
         "macro_today": true,
